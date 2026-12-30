@@ -1,6 +1,6 @@
 const fields={metric:['名称','数字','单位'],steps:['步骤','说明'],lens:['标记','横向 %','纵向 %'],bars:['类别','系列 A','系列 B'],scan:['编号','内容','结果'],switch:['选项','变量值','判定','说明'],compare:['按钮','图注'],summary:['要点','说明'],refs:['名称','出处']}
 const extras={a:'系列 A',b:'系列 B',unit:'单位',hits:'重点行号（用逗号分隔）',variable:'变量名'}
-const sampleNames=[initial.saved?'我的草稿':'通用占位','材料筛选','社区书房']
+const sampleNames=[initial.saved?'我的草稿':'通用占位','材料筛选','社区书房','夜游提案',...examples.slice(4).map((d,j)=>styles[j]+' · '+d.title)]
 const options=(a,n)=>a.map((s,i)=>`<option value="${i}" ${i==n?'selected':''}>${esc(s)}</option>`).join('')
 let drafts=[]
 function matchTheme(){
@@ -14,7 +14,7 @@ function matchTheme(){
 function mountStudio(){
  let toolbar=$('#toolbar')
  if(!studio){toolbar.hidden=true;return}
- toolbar.innerHTML=`<div class="identity">◩　Cinematic Deck</div><div class="picker"><select id="themeChoice" aria-label="模板选择"><option value="auto">自动选择</option>${styles.map((x,i)=>`<option value="${i}">${x}</option>`).join("")}</select><span id="choiceNote" aria-live="polite"></span></div>
+ toolbar.innerHTML=`<button class="openRoom" data-act="screenRoom">◩　九套试映</button><div class="picker"><select id="themeChoice" aria-label="模板选择"><option value="auto">自动选择</option>${styles.map((x,i)=>`<option value="${i}">${x}</option>`).join("")}</select><span id="choiceNote" aria-live="polite"></span></div>
  <select id="sample" aria-label="切换示例内容">${options(sampleNames,activeSample)}</select>
  <div class="right"><button data-act="copy" aria-label="保存可编辑副本" title="保存可编辑副本">保存副本</button><button data-act="edit" aria-label="编辑本页">${icon('edit')}<span>编辑本页</span></button><button data-act="save" aria-label="导出演示">${icon('save')}<span>导出演示</span></button></div>`
  document.body.classList.add('studio')
@@ -23,14 +23,14 @@ function mountStudio(){
   if(locked){matchTheme();return}
   automatic=e.target.value==='auto'
   if(!automatic)style(+e.target.value)
-  matchTheme();refresh(BEATS[cur].i,BEATS[cur].j)
+  matchTheme();refresh(BEATS[cur].i,BEATS[cur].j);premiere()
   if(!panel.hidden)editor()
   e.target.blur()
  }
  $('#sample').onchange=e=>{
   if(locked){e.target.value=activeSample;return}
   drafts[activeSample]=doc;activeSample=+e.target.value;doc=drafts[activeSample]||structuredClone(examples[activeSample])
-  matchTheme();let b=BEATS[cur];resetTime();refresh(Math.min(b.i,doc.slides.length-1),b.j)
+  matchTheme();let b=BEATS[cur];resetTime();refresh(Math.min(b.i,doc.slides.length-1),b.j);premiere()
   if(!panel.hidden)editor();e.target.blur()
  }
 }
@@ -76,8 +76,8 @@ function editor(){
  all('[data-field]',panel).forEach(a=>a.oninput=()=>{
   let [obj,k]=bindings[a.dataset.field];obj[k]=a.value;update()
  })
- all('[data-effect]',panel).forEach(a=>a.onchange=()=>{Object.assign(doc.chapters[a.dataset.effect],{fx:+a.value,fixed:true})})
- all('[data-demo]',panel).forEach(a=>a.onclick=()=>transition(effectOf(doc.chapters[a.dataset.demo]),+a.dataset.demo,1,()=>{}))
+ all('[data-effect]',panel).forEach(a=>a.onchange=()=>{Object.assign(doc.chapters[a.dataset.effect],{fx:+a.value,fixed:+a.value!==8})})
+ all('[data-demo]',panel).forEach(a=>a.onclick=()=>{const n=+a.dataset.demo,cut=effectOf(doc.chapters[n]);transition(cut===8&&n%2?9+theme:cut,n,1,()=>{})})
  all('[data-pic]',panel).forEach(a=>a.onchange=async()=>{
   let file=a.files[0];if(!file)return
   try{
@@ -100,10 +100,10 @@ function packageHTML(editable){
  copy.querySelector('body').removeAttribute('style');copy.querySelector('body').className=''
  for(let id of ['stage','panel','toolbar','fxStage','qaModal','printBook'])copy.querySelector('#'+id).replaceChildren()
  for(let id of ['fxStage','panel'])copy.querySelector('#'+id).hidden=true
- copy.querySelector('#board').removeAttribute('style');copy.querySelector('#qaModal').removeAttribute('open')
- copy.querySelectorAll('.spark').forEach(a=>a.remove())
+ copy.querySelector('#qaModal').removeAttribute('class');copy.querySelector('#qaModal').removeAttribute('style');copy.querySelector('#board').removeAttribute('style');copy.querySelector('#qaModal').removeAttribute('open')
+ copy.querySelectorAll('.spark,.sigSpark').forEach(a=>a.remove())
  copy.querySelector('#model').textContent=JSON.stringify({doc:editable?doc:{...doc,audience:undefined,purpose:undefined},theme,auto:editable&&automatic,studio:editable,saved:editable}).replaceAll('<','\\u003c')
- if(!editable){copy.querySelector('#assets').textContent=JSON.stringify(plates.map((url,n)=>n===theme?url:null));copy.querySelector('#examples').textContent='[]';copy.querySelector('#authoring')?.remove()}
+ if(!editable){const ci=theme===8?19:theme,pi=theme===8?20:11+theme;copy.querySelector('#assets').textContent=JSON.stringify(plates.map((url,n)=>n===ci||n===pi||theme===7&&n>=8&&n<=10?url:null));copy.querySelector('#examples').textContent='[]';copy.querySelector('#authoring')?.remove()}
  return '<!doctype html>\n'+copy.outerHTML
 }
 function save(editable){

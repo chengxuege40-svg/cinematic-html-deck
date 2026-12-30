@@ -16,7 +16,7 @@
 dialog{background:var(--bg);color:var(--ink);width:min(970px,93vw);padding:32px;border:1px solid var(--line);max-height:90dvh;border-radius:min(var(--radius),14px)}
 dialog::backdrop{background:#07090bcc;backdrop-filter:blur(14px)}
 dialog h3{font-size:30px;margin:0}.row:has(>.ico:last-child):has(h3),#panel>.row{justify-content:space-between}.jumps{display:grid;grid-template-columns:repeat(auto-fit,minmax(202px,1fr));gap:10px;margin:24px 0}
-.jumps button{display:block;border:1px solid var(--line);padding:16px;text-align:left;overflow-wrap:anywhere;border-radius:min(var(--radius),9px)}.jumps small{display:block;color:var(--accent);font:13px var(--mono);margin-bottom:9px}.jumps .here,.jumps button:hover{border-color:var(--accent);background:var(--tint)}.jumps svg{float:right}.jumps+p{font-size:14px}
+.jumps>button{display:block;border:1px solid var(--line);padding:16px;text-align:left;overflow-wrap:anywhere;border-radius:min(var(--radius),9px)}.jumps>button>small{display:block;color:var(--accent);font:13px var(--mono);margin-bottom:9px}.jumps .here,.jumps>button:hover{border-color:var(--accent);background:var(--tint)}.jumps>button>svg{float:right}.jumps+p{font-size:14px}
 #toolbar,#panel{font:14px var(--sans);background:#191a1c;color:#ebebeb;--accent:#fff;--line:#ffffff2b;--radius:7px;--inverse:#111;--soft:#bfbfc3;z-index:20}
 #toolbar{position:fixed;inset:0 0 auto;height:54px;display:flex;align-items:center;gap:22px;padding:0 22px;border-bottom:1px solid #ffffff23}
 #toolbar button,#panel button{font-size:13px;border-radius:6px;padding:8px 12px}
@@ -36,7 +36,7 @@ details{padding:16px 0;border-top:1px solid var(--line)}summary{cursor:pointer;l
 #panel p{font-size:13px;margin-top:12px}#panel .miniRow{margin:12px 0;gap:8px}#panel .miniRow button{border:1px solid var(--line);flex:1}
 #panel button:disabled{opacity:.38}#panel .bad{position:sticky;bottom:0;padding:8px;background:#702409;color:white}
 @media(max-width:880px){.identity,#toolbar .right span{display:none}#toolbar{padding:0 8px;gap:6px}#toolbar .themes button,#toolbar .right button{padding:7px;gap:4px}#toolbar select{max-width:104px}}
-@media(max-width:650px){.themes i{display:none}#panel{width:min(100vw,350px)}.editing #desk{right:0}#toolbar{gap:0}#toolbar .themes{gap:0}.jumps{grid-template-columns:1fr 1fr}dialog{padding:18px}.jumps button{padding:10px;font-size:14px}}
+@media(max-width:650px){.themes i{display:none}#panel{width:min(100vw,350px)}.editing #desk{right:0}#toolbar{gap:0}#toolbar .themes{gap:0}.jumps{grid-template-columns:1fr 1fr}dialog{padding:18px}.jumps>button{padding:10px;font-size:14px}}
 @page{size:1440px 810px;margin:0}
 .printing #printBook{display:block!important}.printing #desk,.printing #toolbar{display:none!important}body.printing,html:has(body.printing){overflow:visible;height:auto}
 #printBook article{position:relative;width:1440px;height:810px;break-after:page;overflow:hidden}

@@ -519,7 +519,7 @@ function instrument(n){
    c.rotate(a)
    for(let i=-4;i<=4;i++){
     c.save();c.rotate(i*.022)
-    const col=['#ff946e','#ffc188','#fff8d8','#fff5ee','#fff','#b0edff','#8e9fff','#9370ff','#ea85ff'][i+4]
+    const col=['#ff946e','#ffc188','#fff8d8','#fff5ee','#ffffff','#b0edff','#8e9fff','#9370ff','#ea85ff'][i+4]
     const g=c.createLinearGradient(0,0,660,0)
     g.addColorStop(0,col+'ee');g.addColorStop(.5,col+'62');g.addColorStop(1,col+'00')
     c.globalAlpha=.48+burst*.5

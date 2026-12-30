@@ -1,4 +1,4 @@
-/* Seven studio themes, one shared content model. */
+/* Eight studio themes, one shared content model. */
 #toolbar .right button{white-space:nowrap}
 #toolbar .picker{display:flex;gap:11px;align-items:center;min-width:0}
 #toolbar #themeChoice{width:156px;font-size:14px}

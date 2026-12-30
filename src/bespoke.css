@@ -1,0 +1,875 @@
+/* ============================================================================
+ * BESPOKE 8-ARCHITECTURE DESIGN SYSTEM (src/bespoke.css)
+ * Inspired by Awwwards, 21st.dev, Recent.design, Unicorn Studio, Typewolf, SiteInspire.
+ * Zero cookie-cutter shared mold: each of the 8 themes owns its own chrome,
+ * spatial grid, tactile materiality, interactive widgets, and transition language.
+ * ============================================================================ */
+
+/* ---------- 0. GLOBAL BUG FIXES & CLEAN PRINT BASE ---------- */
+.vista2 .fragment{display:none!important}
+.collections i,.seekStrip i{background-size:cover!important}
+.inspection{clip-path:inset(0 round min(14px,var(--radius)))}
+body:not([data-theme="2"]):not([data-theme="3"]) .loupe{clip-path:circle(50% at 50% 50%)}
+[data-theme="2"] .loupe{clip-path:inset(0)}
+.garnish .flourish{opacity:.26}
+.screen-layer .ambientFX{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.screen-layer.end .ambientFX{z-index:0}
+#printBook .ambientFX,#printBook .bespokeChrome,#printBook .pullCordWrap,
+#printBook .fanHubWrap,#printBook .filmStripDock,#printBook .hwBezel,
+#printBook .constellationNav,#printBook .inkSpine,#printBook .zhuqueDock,
+#printBook .beamBar,#printBook .beamStub,#printBook .beamSpotLayer,
+#printBook .finaleTrigger,#printBook .rotaryWidget{display:none!important}
+#printBook footer{background:transparent!important}
+#printBook .bookTabs{opacity:.75}
+.bespokeFx{position:absolute;inset:0;z-index:16;pointer-events:none;overflow:hidden}
+.bespokeFx svg,.bespokeFx canvas{width:100%;height:100%;display:block}
+.sigSpark{position:fixed;pointer-events:none;z-index:65}
+
+/* Hide legacy generic nav/footer chrome on inner slides where a bespoke chrome replaces it */
+body:not(.printing) .screen-layer:not(.cover,.end) header nav{display:none!important}
+body:not(.printing) .screen-layer:not(.cover,.end) header{border-bottom:none!important;height:68px;left:42px;right:42px}
+body:not(.printing) .screen-layer:not(.cover,.end) footer{display:none!important}
+
+/* Clean utility float for Studio edit/jump/full in top-right (subtle, unobtrusive) */
+body:not(.printing) .screen-layer:not(.cover,.end) header .row{
+  gap:6px;padding:4px 6px;border-radius:999px;
+  background:color-mix(in srgb,var(--bg) 76%,transparent)!important;
+  border:1px solid var(--line);backdrop-filter:blur(14px);
+}
+body:not(.printing) .screen-layer:not(.cover,.end) header .ico{height:34px;width:34px;border-color:transparent}
+body:not(.printing) .screen-layer:not(.cover,.end) header .mapKey{padding:6px 12px;font-size:12.5px}
+
+/* ============================================================================
+ * 1. THEME 0 · 金翎 (KIN) — RADIAL FAN-ARC HUB + 3-PANEL FOLDING SCREEN
+ * ============================================================================ */
+[data-theme="0"] :is(.statement,.bars,.refs){
+  --bg:#f5ecda;--ink:#24180d;--accent:#9b5b16;--muted:#c8a472;--alt:#b4331b;--inverse:#fff7e6;
+  --soft:#5e462d;--line:#7c542230;--tint:#eadbc0;background:var(--bg);color:var(--ink);
+}
+body[data-theme="0"]:has(#stage :is(.statement,.bars,.refs)){background:#f5ecda}
+
+/* Monumental Top-Split + Centered Folding-Screen Stage (breaks 40/53 split!) */
+[data-theme="0"] .screen-layer:not(.cover,.end,.index) :is(.split,.audit){
+  inset:76px 72px 84px 72px;grid-template-columns:1fr!important;grid-template-rows:auto minmax(0,1fr);gap:24px;align-items:stretch;
+}
+[data-theme="0"] .screen-layer:not(.cover,.end,.index) :is(.split,.audit) .copy{
+  display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px 36px;
+  padding-bottom:18px;border-bottom:1px solid var(--line);
+}
+[data-theme="0"] .screen-layer:not(.cover,.end,.index) :is(.split,.audit) .copy .caption{grid-column:1 / -1;min-height:auto;margin-bottom:-6px}
+[data-theme="0"] .screen-layer:not(.cover,.end,.index) :is(.split,.audit) .copy h2{font-size:44px!important;margin:0!important}
+[data-theme="0"] .screen-layer:not(.cover,.end,.index) :is(.split,.audit) .copy>p{font-size:17px!important;max-width:540px;text-align:right}
+[data-theme="0"] .screen-layer:not(.cover,.end,.index) :is(.split,.audit) .copy :is(.reading,.condition,.findDetail,.seekRows,.collections,.archiveStrip){
+  grid-column:1 / -1;margin-top:6px!important;
+}
+[data-theme="0"] .screen-layer:not(.cover,.end,.index) :is(.split,.audit) .copy .readingBody{margin:8px 0;gap:10px}
+[data-theme="0"] .screen-layer:not(.cover,.end,.index) :is(.split,.audit) .copy .readingBody>button{padding:10px 14px}
+[data-theme="0"] .screen-layer:not(.cover,.end,.index) :is(.split,.audit) .copy .readingBody>button:before,
+[data-theme="0"] .screen-layer:not(.cover,.end,.index) :is(.split,.audit) .copy .condition i{background-size:cover!important}
+[data-theme="0"] .screen-layer:not(.cover,.end,.index) :is(.split,.audit) .copy .readingBody strong{font-size:24px}
+[data-theme="0"] .screen-layer:not(.cover,.end,.index) :is(.split,.audit) .copy .condition>button{min-height:74px;padding:10px 16px}
+[data-theme="0"] .screen-layer:not(.cover,.end,.index) :is(.split,.audit) .copy .seekStrip button{height:48px}
+[data-theme="0"] .screen-layer:not(.cover,.end,.index) :is(.split,.audit) .copy .collections{min-height:76px}
+[data-theme="0"] .screen-layer:not(.cover,.end,.index) :is(.split,.audit) .copy .archiveStrip{height:76px}
+[data-theme="0"] .bars .bar{padding:14px 0!important}
+[data-theme="0"] .scan .record{min-height:60px!important;font-size:19px!important}
+[data-theme="0"] .scan .copy .tabs{margin-top:4px!important}
+[data-theme="0"] :is(.summary,.refs) .item{padding:14px 12px!important}
+[data-theme="0"] .screen-layer:not(.cover,.end,.index) :is(.split,.audit) .metricBox{display:flex;flex-direction:column;justify-content:center;align-items:center}
+[data-theme="0"] .screen-layer:not(.cover,.end,.index) :is(.lens,.compare) .split{
+  grid-template-columns:34% 61%!important;grid-template-rows:1fr!important;align-items:center;
+}
+[data-theme="0"] .screen-layer:not(.cover,.end,.index) :is(.lens,.compare) .copy{display:block;border-bottom:none;padding-bottom:0}
+[data-theme="0"] .screen-layer:not(.cover,.end,.index) :is(.lens,.compare) .copy>p{text-align:left;max-width:none}
+
+/* Kin Steps -> 3-Panel Standing Folding Screen Triptych! */
+[data-theme="0"] .process{
+  inset:84px 74px 90px;grid-template-columns:1fr!important;grid-template-rows:auto auto minmax(0,1fr);gap:18px;
+}
+[data-theme="0"] .process .copy{display:flex;align-items:baseline;justify-content:space-between;gap:28px;border-bottom:1px solid var(--line);padding-bottom:14px}
+[data-theme="0"] .process .copy h2{font-size:42px!important;margin:0!important}
+[data-theme="0"] .process .copy .collections{display:none}
+[data-theme="0"] .process .rail{
+  flex-direction:row!important;height:auto!important;gap:14px;
+}
+[data-theme="0"] .process .rail:before,[data-theme="0"] .process .rail>i{display:none}
+[data-theme="0"] .process .rail button{
+  flex:1;padding:14px 18px;border:1px solid var(--line);
+  background:linear-gradient(155deg,color-mix(in srgb,var(--accent) 10%,var(--bg)),var(--bg));
+  border-top:3px solid var(--muted);justify-content:flex-start;
+}
+[data-theme="0"] .process .rail button[aria-pressed=true]{
+  border-color:var(--accent);border-top-width:4px;
+  box-shadow:0 12px 32px rgba(247,203,128,.16);
+}
+[data-theme="0"] .process .detail{
+  padding:28px 36px;border:3px double color-mix(in srgb,var(--accent) 55%,transparent);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 8%,var(--bg)),var(--bg));
+  display:grid;grid-template-columns:130px 1fr;grid-template-rows:auto 1fr;gap:4px 28px;align-items:center;
+}
+[data-theme="0"] .process .detail em{grid-row:1 / 3;font-size:96px;line-height:1}
+[data-theme="0"] .process .detail h3{margin:0;font-size:34px;color:var(--ink)}
+[data-theme="0"] .process .detail p{color:var(--ink);opacity:.88}
+
+[data-theme="0"] .metric .metricBox:before{width:380px!important;height:380px!important;opacity:.22}
+[data-theme="0"] .metric .engraving{opacity:.12}
+
+/* Kin Bespoke Chrome: Bottom-Right Quarter-Circle Radial Fan Hub (21st.dev Circular Dock) */
+.fanHubWrap{
+  position:absolute;right:26px;bottom:22px;z-index:24;
+  display:flex;align-items:flex-end;gap:14px;
+}
+.fanHubBtn{
+  position:relative;z-index:4;width:64px;height:64px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ffe4a3,#c48b36 70%,#6e4410);
+  color:#1a1005;border:2px solid #fff2ca;
+  box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 1px 4px #fff;
+  font:700 13px var(--song);flex-direction:column;gap:2px;
+}
+.fanHubBtn:hover{transform:scale(1.06);color:#1a1005!important}
+.fanArc{position:absolute;right:32px;bottom:32px;pointer-events:none}
+.fanRibBtn{
+  position:absolute;right:0;bottom:0;transform-origin:100% 100%;
+  padding:8px 16px;border-radius:999px 4px 4px 999px;white-space:nowrap;
+  background:linear-gradient(90deg,#1a120a,#312110);color:#f9d893;
+  border:1px solid #e6b868;box-shadow:0 8px 24px rgba(0,0,0,.42);
+  font:13px var(--song);letter-spacing:.12em;
+  opacity:0;pointer-events:none;
+  transform:rotate(0deg) translateX(0) scale(.6);
+  transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .28s;
+  transition-delay:calc(var(--i) * 26ms);
+}
+.fanHubWrap.open .fanRibBtn{
+  opacity:1;pointer-events:auto;
+  transform:rotate(calc(var(--i) * 18deg - 4deg)) translate(-112px, -16px) scale(1);
+}
+.fanRibBtn.active{background:#f5ca7a;color:#1a1005!important;font-weight:700}
+.fanMiniBar{
+  display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);border:1px solid var(--line);
+  backdrop-filter:blur(12px);font:12px var(--mono);color:var(--accent);
+}
+.fanMiniBar button{padding:4px 8px;border-radius:999px}
+
+/* ============================================================================
+ * 2. THEME 1 · 朱墨 (FOLIO) — BOUND BOOK GUTTER + RIGHT DIE-CUT FOLDER TABS
+ * ============================================================================ */
+[data-theme="1"] :is(.statement,.switch,.quote){
+  --bg:#152136;--ink:#faf0dc;--accent:#e85334;--muted:#526e94;--alt:#f4c278;--inverse:#fff8ec;
+  --soft:#d8cfbe;--line:#faf0dc2b;--tint:#1e2f4b;background:var(--bg);color:var(--ink);
+}
+body[data-theme="1"]:has(#stage :is(.statement,.switch,.quote)){background:#152136}
+[data-theme="1"] :is(.statement,.switch,.quote) h2{color:#faf0dc}
+[data-theme="1"] :is(.statement,.switch,.quote):before{opacity:.10!important;mix-blend-mode:soft-light!important;filter:invert(.92)!important}
+[data-theme="1"] :is(.statement,.switch,.quote) .scenery .fragment{opacity:.12!important;mix-blend-mode:screen!important}
+
+/* Authentic Center Book-Binding Gutter Shadow down the vertical midline! */
+[data-theme="1"] .screen-layer:not(.cover,.end,.index):after{
+  content:'';position:absolute;top:0;bottom:0;left:47%;width:6%;z-index:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(32,18,10,.09) 46%,rgba(32,18,10,.16) 50%,rgba(255,250,238,.22) 53%,transparent);
+}
+[data-theme="1"] :is(.statement,.switch,.quote):after{
+  background:linear-gradient(90deg,transparent,rgba(4,8,16,.42) 47%,rgba(4,8,16,.62) 50%,rgba(250,240,220,.08) 54%,transparent);
+}
+[data-theme="1"] .screen-layer:not(.cover,.end,.index) :is(.split,.audit){
+  grid-template-columns:47% 47%!important;gap:6%!important;
+}
+[data-theme="1"] .screen-layer:not(.cover,.end,.index):is(.lens,.compare) .split{
+  grid-template-columns:55% 39%!important;gap:6%!important;
+}
+[data-theme="1"] :is(.split,.audit) .copy:before{display:none!important}
+[data-theme="1"] .garnish .folioNo{display:none!important}
+[data-theme="1"] .screen-layer:not(.cover,.end,.index) :is(.split,.audit,.process,.manifest){
+  inset:84px 96px 66px 64px; /* Reserve clean right lane for die-cut book folder tabs! */
+}
+
+/* Right-Edge Die-Cut Protruding Paper Folder Tabs (Awwwards Folder Tab Nav!) */
+.bookTabs{
+  position:absolute;top:92px;bottom:74px;left:auto!important;right:0!important;transform:none!important;
+  width:56px;z-index:24;
+  display:flex;flex-direction:column;justify-content:center;gap:10px;
+}
+.bookTab{
+  position:relative;writing-mode:vertical-rl;width:46px;margin-left:auto;
+  padding:16px 8px;border-radius:8px 0 0 8px;
+  background:color-mix(in srgb,var(--bg) 86%,#d8c8a8);color:var(--ink);
+  border:1px solid var(--line);border-right:none;
+  box-shadow:-4px 4px 14px rgba(24,14,8,.12);
+  font:13.5px var(--song);letter-spacing:.22em;
+  transition:width .28s var(--fast),background .25s,color .25s;
+}
+.bookTab:hover{width:54px;color:var(--accent)}
+.bookTab.active{
+  width:56px;background:var(--accent);color:#fff8ec!important;border-color:var(--accent);
+  font-weight:700;box-shadow:-8px 6px 22px rgba(177,42,14,.28);
+}
+.bookFolioFoot{
+  position:absolute;left:64px;bottom:20px;z-index:22;
+  display:flex;align-items:center;gap:14px;
+  font:italic 14px var(--song);color:var(--soft);
+}
+.bookFolioFoot button{padding:4px 10px;border:1px solid var(--line);border-radius:2px;font-family:var(--mono);font-size:12px}
+
+/* Peelable Woodblock Stamp Button (Recent.design Peelable Button!) */
+.peelBtn{
+  position:relative;overflow:hidden;
+  padding:12px 22px;border:1.5px solid var(--accent)!important;
+  background:var(--accent)!important;color:var(--inverse)!important;
+  font:600 14px var(--song);letter-spacing:.1em;
+}
+.peelBtn:after{
+  content:'';position:absolute;right:0;bottom:0;width:14px;height:14px;
+  background:linear-gradient(135deg,rgba(255,255,255,.55) 48%,var(--bg) 52%);
+  box-shadow:-2px -2px 5px rgba(0,0,0,.22);
+  transition:width .28s var(--fast),height .28s var(--fast);
+}
+.peelBtn:hover:after{width:26px;height:26px}
+
+/* ============================================================================
+ * 3. THEME 2 · 错版 (OFFSET) — LEFT 188px BRUTALIST RAIL + 4-COL POSTER GRID
+ * ============================================================================ */
+[data-theme="2"] :is(.statement,.metric,.switch,.quote){
+  --bg:#091cc4;--ink:#ffffff;--accent:#eefc12;--muted:#566bf5;--alt:#ff4824;--inverse:#0a0b12;
+  --soft:#d7dfff;--line:#ffffff36;--tint:#142ad8;background:var(--bg);color:var(--ink);
+}
+body[data-theme="2"]:has(#stage :is(.statement,.metric,.switch,.quote)){background:#091cc4}
+[data-theme="2"] :is(.statement,.metric,.switch,.quote) .caption{color:#eefc12}
+[data-theme="2"] :is(.statement,.metric,.switch,.quote) .caption b{background:#eefc12;color:#080912}
+[data-theme="2"] :is(.statement,.metric,.switch,.quote) .machine{background:#0e25df;border:2px solid #eefc12;box-shadow:10px 10px 0 #070a28}
+[data-theme="2"] .metric .metricBox:before{display:none!important}
+
+/* Left-Edge 188px Brutalist Poster Index Rail (Zero Top Navbar!) */
+.risoRail{
+  position:absolute;top:0;bottom:0;left:0;width:192px;z-index:24;
+  border-right:2px solid var(--ink);
+  background:color-mix(in srgb,var(--bg) 94%,transparent);
+  display:flex;flex-direction:column;justify-content:space-between;padding:24px 16px;
+}
+.risoLogo{
+  font:900 13px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+  padding-bottom:14px;border-bottom:2px solid var(--ink);
+}
+.risoList{display:flex;flex-direction:column;gap:8px}
+.risoItem{
+  width:100%;justify-content:space-between;padding:10px 12px;text-align:left;
+  border:1.5px solid var(--line);font:800 14px var(--sans);
+  transition:transform .18s,background .18s,box-shadow .18s;
+}
+.risoItem span{font:700 11px var(--mono);opacity:.65}
+.risoItem:hover{transform:translateX(4px);border-color:var(--ink)}
+.risoItem.active{
+  background:#eefc12;color:#0a0b12!important;border-color:#0a0b12;
+  box-shadow:5px 5px 0 #0a0b12;transform:rotate(-1.5deg);
+}
+.risoFoot{display:flex;flex-direction:column;gap:8px;padding-top:14px;border-top:2px solid var(--ink);font:700 12px var(--mono)}
+.risoFoot .row{justify-content:space-between}
+.risoFoot button{padding:6px 9px;border:1.5px solid var(--ink);font-size:11.5px;font-weight:800}
+.risoFoot button:hover{background:#eefc12;color:#0a0b12!important}
+
+/* Shift all Offset inner slide content to right of the 192px Brutalist Rail + Top Banded Header! */
+body:not(.printing)[data-theme="2"] .screen-layer:not(.cover,.end) header{left:214px!important;right:34px!important;justify-content:flex-end!important}
+[data-theme="2"] .screen-layer:not(.cover,.end) header .brand{display:none!important}
+[data-theme="2"] .screen-layer:not(.cover,.end) :is(.split,.audit,.process,.manifest,.atlas){
+  inset:72px 46px 46px 226px!important;
+}
+[data-theme="2"] .screen-layer:not(.cover,.end,.index,.lens,.compare) :is(.split,.audit){
+  grid-template-columns:1fr!important;grid-template-rows:auto minmax(0,1fr);gap:18px;align-items:stretch;
+}
+[data-theme="2"] .screen-layer:not(.cover,.end,.index,.lens,.compare) :is(.split,.audit) .copy{
+  display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:10px 24px;
+  padding:14px 20px;margin-top:0!important;border:2px solid var(--ink);
+  background:color-mix(in srgb,var(--accent) 12%,var(--bg));
+  box-shadow:7px 7px 0 var(--ink);
+}
+[data-theme="2"] .screen-layer:not(.cover,.end,.index,.lens,.compare) :is(.split,.audit) .copy .caption{grid-column:1 / -1;min-height:auto}
+[data-theme="2"] .screen-layer:not(.cover,.end,.index,.lens,.compare) :is(.split,.audit) .copy h2{font-size:38px!important;margin:0!important;line-height:1.12}
+[data-theme="2"] .screen-layer:not(.cover,.end,.index,.lens,.compare) :is(.split,.audit) .copy>p{font-size:16px!important}
+[data-theme="2"] .screen-layer:not(.cover,.end,.index,.lens,.compare) :is(.split,.audit) .copy :is(.reading,.condition,.seekRows,.collections,.archiveStrip){
+  grid-column:1 / -1;margin-top:6px!important;
+}
+[data-theme="2"] .screen-layer:not(.cover,.end,.index,.lens,.compare) :is(.split,.audit) .copy .readingBody{margin:6px 0;gap:10px}
+[data-theme="2"] .screen-layer:not(.cover,.end,.index,.lens,.compare) :is(.split,.audit) .copy .readingBody>button{padding:9px 14px}
+[data-theme="2"] .screen-layer:not(.cover,.end,.index,.lens,.compare) :is(.split,.audit) .copy .readingBody>button:before,
+[data-theme="2"] .screen-layer:not(.cover,.end,.index,.lens,.compare) :is(.split,.audit) .copy .condition i{background-size:cover!important}
+[data-theme="2"] .screen-layer:not(.cover,.end,.index,.lens,.compare) :is(.split,.audit) .copy .readingBody strong{font-size:22px}
+[data-theme="2"] .screen-layer:not(.cover,.end,.index,.lens,.compare) :is(.split,.audit) .copy .condition>button{min-height:68px;padding:10px 14px}
+[data-theme="2"] .screen-layer:not(.cover,.end,.index,.lens,.compare) :is(.split,.audit) .copy .seekStrip button{height:44px}
+[data-theme="2"] .screen-layer:not(.cover,.end,.index,.lens,.compare) :is(.split,.audit) .copy .collections{min-height:70px}
+[data-theme="2"] .screen-layer:not(.cover,.end,.index,.lens,.compare) :is(.split,.audit) .copy .archiveStrip{height:70px}
+[data-theme="2"] .bars .bar{padding:14px 0!important}
+[data-theme="2"] .scan .record{min-height:56px!important;font-size:18.5px!important}
+[data-theme="2"] .scan .copy .tabs{margin-top:4px!important}
+[data-theme="2"] :is(.summary,.refs) .item{padding:14px 12px!important}
+[data-theme="2"] :is(.statement,.metric,.switch,.quote) .chapter.selected{background:#eefc12!important;color:#0a0b12!important}
+[data-theme="2"] .sigGauge{width:356px;height:356px}
+[data-theme="2"] .metric .metricBox{display:flex;flex-direction:column;justify-content:center;align-items:center}
+[data-theme="2"] .metric .metricBox .value{font-size:132px;line-height:1.2}
+[data-theme="2"] .garnish .flourish{display:none!important}
+
+/* 4-Corner Printer Registration Crosshairs */
+.cropPlus{position:absolute;width:18px;height:18px;z-index:23;pointer-events:none;color:var(--accent);font:700 18px/1 var(--mono)}
+.cropPlus.tl{top:14px;left:204px}.cropPlus.tr{top:14px;right:24px}
+.cropPlus.bl{bottom:14px;left:204px}.cropPlus.br{bottom:14px;right:24px}
+
+/* ============================================================================
+ * 4. THEME 3 · 紫晶光室 (PRISM) — FLUTED LIQUID GLASS + CONSTELLATION HUD + 3D HOLO
+ * ============================================================================ */
+[data-theme="3"]:not([data-alt="true"]) :is(.statement,.bars,.refs){
+  --bg:#f2effa;--ink:#161028;--accent:#5e2ed6;--muted:#9e88d6;--alt:#d9446e;--inverse:#ffffff;
+  --soft:#4b4068;--line:#42288228;--tint:#e6dff7;background:var(--bg);color:var(--ink);
+}
+body[data-theme="3"]:not([data-alt="true"]):has(#stage :is(.statement,.bars,.refs)){background:#f2effa}
+
+/* Unicorn Studio Fluted / Ribbed Liquid Glass Refraction Band on Far-Right Edge! */
+.flutedEdge{
+  position:absolute;top:0;bottom:0;right:0;width:86px;z-index:1;pointer-events:none;
+  display:flex;opacity:.62;
+  mask-image:linear-gradient(90deg,transparent,#000 35%);
+}
+.flutedEdge i{
+  flex:1;height:100%;
+  backdrop-filter:blur(8px) saturate(145%);
+  background:linear-gradient(90deg,rgba(126,245,220,.14) 0%,rgba(255,255,255,.16) 14%,transparent 48%,rgba(10,6,22,.22) 86%,rgba(255,140,180,.14) 100%);
+  border-right:1px solid rgba(255,255,255,.09);
+}
+
+/* Upper-Left Constellation Node-Graph Navigation (Awwwards Constellation!) */
+.constellationNav{
+  position:absolute;top:20px;left:50%;transform:translateX(-50%);z-index:24;
+  display:flex;align-items:center;gap:0;
+  padding:8px 18px;border-radius:999px;
+  background:color-mix(in srgb,var(--bg) 72%,transparent);
+  border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);
+  backdrop-filter:blur(18px);
+  box-shadow:0 12px 36px rgba(0,0,0,.28),inset 1px 1px 0 rgba(126,245,220,.26);
+}
+.cStarNode{
+  position:relative;display:inline-flex;align-items:center;gap:7px;
+  padding:5px 12px;border-radius:999px;font:500 12.5px var(--sans);color:var(--soft);
+  transition:all .25s var(--fast);
+}
+.cStarNode i{
+  width:8px;height:8px;transform:rotate(45deg);
+  border:1.5px solid var(--accent);background:transparent;transition:all .25s;
+}
+.cStarNode:hover{color:var(--ink)}
+.cStarNode.active{color:var(--ink);font-weight:700;background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.cStarNode.active i{background:var(--accent);box-shadow:0 0 14px var(--accent)}
+.cStarLine{width:22px;height:1px;background:linear-gradient(90deg,var(--accent),transparent,var(--accent));opacity:.45}
+
+/* Bottom-Right Floating Wavelength Telemetry Pill */
+.prismDock{
+  position:absolute;right:40px;bottom:22px;z-index:24;
+  display:flex;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;
+  background:color-mix(in srgb,var(--bg) 78%,transparent);
+  border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);
+  backdrop-filter:blur(18px);font:12px var(--mono);color:var(--accent);
+}
+.prismDock button{padding:4px 8px;border-radius:999px;font-size:12px}
+
+/* 3D Iridescent Holo-Tilt Surface (21st.dev Holo Card!) */
+.holoCard{
+  transform-style:preserve-3d;
+  transition:transform .22s ease-out,box-shadow .25s ease;
+  position:relative;overflow:hidden;
+}
+.holoCard:before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;
+  background:radial-gradient(circle 220px at var(--hx,50%) var(--hy,50%),rgba(126,245,220,.26),rgba(199,146,255,.16) 42%,transparent 72%);
+  mix-blend-mode:screen;transition:opacity .25s;
+}
+.holoCard:hover:before{opacity:1}
+
+/* Prism RGB Chromatic Headline Fringe */
+[data-theme="3"] .metric .value b{
+  text-shadow:-2px 0 rgba(126,245,220,.45),2px 0 rgba(255,112,162,.42);
+}
+[data-theme="3"] .screen-layer:not(.cover,.end,.index) :is(.split,.audit,.process,.manifest){
+  inset:96px 104px 76px 70px;
+}
+
+/* ============================================================================
+ * 5. THEME 4 · 青绿山河 (INK) — LEFT CALLIGRAPHY SCROLL-SPINE + PULL-CORD TASSEL
+ * ============================================================================ */
+[data-theme="4"]:not([data-alt="true"]) :is(.statement,.metric,.quote){
+  --bg:#0b211e;--ink:#f5ecd8;--accent:#efc472;--muted:#3c7b72;--alt:#e05a3e;--inverse:#0e1f1c;
+  --soft:#c7d4cb;--line:#efc47236;--tint:#13312d;background:var(--bg);color:var(--ink);
+}
+body[data-theme="4"]:not([data-alt="true"]):has(#stage :is(.statement,.metric,.quote)){background:#0b211e}
+
+/* Far-Left Continuous Vertical Ink Scroll-Spine (0–100% Brush Progress Line) */
+.inkSpine{
+  position:absolute;top:76px;bottom:64px;left:22px!important;right:auto!important;transform:none!important;
+  width:44px;z-index:24;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+}
+.inkSpineTrack{
+  position:absolute;top:16px;bottom:16px;left:50%;width:2px;margin-left:-1px;
+  background:var(--line);
+}
+.inkSpineFill{
+  position:absolute;top:0;left:0;right:0;height:var(--pct,20%);
+  background:linear-gradient(180deg,var(--accent),var(--alt));
+  transition:height .55s var(--fast);
+}
+.inkNode{
+  position:relative;z-index:2;width:30px;height:30px;border-radius:3px;
+  border:1px solid var(--line);background:var(--bg);color:var(--soft);
+  font:12px var(--song);transition:all .25s;
+}
+.inkNode:hover{border-color:var(--accent);color:var(--accent)}
+.inkNode.active{
+  background:#9f2c1b;color:#fff4dc!important;border-color:#efc472;
+  transform:rotate(-4deg) scale(1.12);box-shadow:0 6px 16px rgba(159,44,27,.35);
+}
+
+/* Tactile Light-Pull Jade Tassel Cord (21st.dev Light Pull Switcher — Drag or Click to Toggle Night Scroll!) */
+.pullCordWrap{
+  position:absolute;top:0;right:290px;z-index:25;transform-origin:top center;
+  display:flex;flex-direction:column;align-items:center;cursor:grab;touch-action:none;
+}
+.pullCordWrap:active{cursor:grabbing}
+.pullString{width:2px;height:52px;background:linear-gradient(180deg,var(--accent),#9f2c1b);transition:height .18s}
+.pullBead{
+  width:22px;height:32px;border-radius:10px 10px 4px 4px;
+  background:radial-gradient(circle at 35% 30%,#7dd1be,#1d695e 75%,#0d3832);
+  border:1.5px solid #efc472;box-shadow:0 8px 18px rgba(0,0,0,.28);
+  display:grid;place-items:center;color:#fff4dc;font:700 10px var(--song);
+}
+.pullTip{
+  margin-top:4px;font:10px var(--mono);letter-spacing:.1em;color:var(--soft);
+  opacity:.72;white-space:nowrap;pointer-events:none;
+}
+
+/* Whisper-Quiet Xuan Void Top + Horizontal River-Scroll Stage Bottom! */
+[data-theme="4"] .screen-layer:not(.cover,.end,.index) :is(.split,.audit,.process,.manifest){
+  inset:84px 72px 70px 92px;
+}
+[data-theme="4"] .screen-layer:not(.cover,.end,.index) .process{
+  grid-template-columns:1fr!important;grid-template-rows:auto auto minmax(0,1fr);gap:14px;
+}
+[data-theme="4"] .screen-layer:not(.cover,.end,.index) .process .copy{
+  display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px 24px;
+}
+[data-theme="4"] .screen-layer:not(.cover,.end,.index) .process .copy .caption{grid-column:1 / -1;min-height:auto}
+[data-theme="4"] .screen-layer:not(.cover,.end,.index) .process .copy h2{font-size:40px!important;margin:0!important}
+[data-theme="4"] .screen-layer:not(.cover,.end,.index) .process .copy>p{font-size:17px!important}
+[data-theme="4"] .screen-layer:not(.cover,.end,.index) .process .copy .collections{
+  grid-column:1 / -1;margin-top:8px!important;min-height:86px;height:86px;
+}
+[data-theme="4"] .screen-layer:not(.cover,.end,.index) .process .copy .collections i{background-size:cover!important}
+[data-theme="4"] .screen-layer:not(.cover,.end,.index) .process .rail{
+  flex-direction:row!important;height:auto!important;gap:16px;align-items:center;
+}
+[data-theme="4"] .screen-layer:not(.cover,.end,.index) .process .rail:before{
+  top:50%;bottom:auto;left:24px;right:24px;border-left:none;border-top:1.5px dashed var(--line);
+}
+[data-theme="4"] .screen-layer:not(.cover,.end,.index) .process .rail>i{
+  top:50%;bottom:auto;left:24px;right:24px;border-left:none;border-top:3px solid var(--accent);
+  transform-origin:left;transform:scaleX(var(--progress))!important;
+}
+[data-theme="4"] .screen-layer:not(.cover,.end,.index) .process .rail button{
+  flex:1;padding:12px 16px;background:var(--bg);border:1px solid var(--line);
+}
+[data-theme="4"] .screen-layer:not(.cover,.end,.index) .process .detail{
+  border-top:3px double var(--accent);padding:20px 28px;
+  background:color-mix(in srgb,var(--tint) 70%,transparent);
+  display:grid;grid-template-columns:118px 1fr;grid-template-rows:auto 1fr;gap:4px 24px;align-items:center;
+}
+[data-theme="4"] .screen-layer:not(.cover,.end,.index) .process .detail em{grid-row:1 / 3;font-size:88px;line-height:1}
+[data-theme="4"] .screen-layer:not(.cover,.end,.index) .process .detail h3{margin:0;font-size:32px}
+
+/* ============================================================================
+ * 6. THEME 5 · 磁力构成 (SWISS) — DIETER RAMS HARDWARE FACEPLATE + BOTTOM KEYCAP CONSOLE
+ * ============================================================================ */
+[data-theme="5"]:not([data-alt="true"]) :is(.statement,.metric,.switch,.quote){
+  --bg:#141619;--ink:#f3f2ee;--accent:#ff5424;--muted:#525864;--alt:#78b3ff;--inverse:#101214;
+  --soft:#b6bac2;--line:#ffffff28;--tint:#1e2126;background:var(--bg);color:var(--ink);
+}
+body[data-theme="5"]:not([data-alt="true"]):has(#stage :is(.statement,.metric,.switch,.quote)){background:#141619}
+[data-theme="5"] :is(.statement,.metric,.switch,.quote) .machine{background:#1b1e23;border-color:#ffffff44;box-shadow:10px 10px var(--accent)}
+
+/* Recessed Aluminum Bottom Instrument Console (Keyboard-Synced 3D Physical Keycaps!) */
+.hwBezel{
+  position:absolute;left:36px;right:36px;bottom:14px;height:66px;z-index:24;
+  padding:8px 16px;border:2px solid var(--ink);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 92%,#999),color-mix(in srgb,var(--bg) 82%,#666));
+  box-shadow:inset 0 2px 4px rgba(255,255,255,.22),0 8px 24px rgba(0,0,0,.22);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+.hwLcd{
+  padding:7px 14px;background:#0d1210;color:#8ef5a8;border:1.5px solid #2b3430;
+  font:700 13px var(--mono);letter-spacing:.14em;min-width:168px;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.75);
+}
+.hwKeys{display:flex;align-items:center;gap:8px}
+.hwKey{
+  padding:8px 13px;border-radius:4px;
+  border:1.5px solid var(--ink);
+  background:var(--bg);color:var(--ink);
+  font:800 12px var(--mono);letter-spacing:.06em;
+  box-shadow:0 4px 0 var(--ink);
+  transition:transform .09s ease,box-shadow .09s ease,background .15s;
+}
+.hwKey:hover{border-color:var(--accent);color:var(--accent)}
+.hwKey.active,.hwKey.depressed,.hwKey:active{
+  transform:translateY(3px)!important;box-shadow:0 1px 0 var(--ink)!important;
+}
+.hwKey.active{background:var(--accent);color:#fff!important;border-color:var(--ink)}
+.hwLed{
+  width:9px;height:9px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 10px var(--accent);display:inline-block;margin-right:6px;
+}
+
+/* 4-Corner Machined Slotted Hardware Screws on Swiss Faceplate */
+.hwScrew{
+  position:absolute;width:14px;height:14px;border-radius:50%;z-index:20;pointer-events:none;
+  border:1.5px solid var(--line);
+  background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.5),rgba(0,0,0,.25));
+}
+.hwScrew:after{content:'';position:absolute;left:2px;right:2px;top:50%;height:1.5px;background:var(--line);transform:rotate(-35deg)}
+.hwScrew.tl{top:16px;left:16px}.hwScrew.tr{top:16px;right:16px}
+.hwScrew.bl{bottom:88px;left:16px}.hwScrew.br{bottom:88px;right:16px}
+
+[data-theme="5"] .garnish .flourish{display:none!important}
+[data-theme="5"] .screen-layer:not(.cover,.end,.index) :is(.split,.audit,.process,.manifest){
+  inset:78px 66px 96px 66px;
+}
+
+/* Interactive Draggable Knurled Aluminum Rotary Dial (21st.dev Climate Dial!) */
+.rotaryWidget{
+  display:flex;align-items:center;gap:14px;margin-top:12px;padding:10px 14px;
+  border:1.5px solid var(--ink);background:color-mix(in srgb,var(--tint) 85%,transparent);
+}
+.rotaryKnob{
+  width:54px;height:54px;border-radius:50%;flex:none;cursor:grab;position:relative;
+  border:2px solid var(--ink);
+  background:conic-gradient(from 0deg,#d8d7d2,#f7f6f2,#b9b8b2,#ecebe6,#d8d7d2);
+  box-shadow:0 6px 16px rgba(0,0,0,.28),inset 0 1px 4px #fff;
+  transition:transform .25s cubic-bezier(.22,1,.36,1);
+}
+[data-theme="5"] :is(.statement,.metric,.switch,.quote) .rotaryKnob{
+  background:conic-gradient(from 0deg,#2c3038,#4d535e,#1f2228,#404650,#2c3038);
+}
+.rotaryKnob:after{
+  content:'';position:absolute;top:7px;left:50%;width:4px;height:16px;margin-left:-2px;
+  background:var(--accent);border-radius:2px;
+}
+.rotaryMeta{font:12px var(--mono);color:var(--soft);line-height:1.5}
+.rotaryMeta strong{display:block;font-size:15px;color:var(--ink)}
+
+/* ============================================================================
+ * 7. THEME 6 · 晴海放映 (SOLAR) — 35MM FILMSTRIP SCRUBBER + HORIZON BISECT + HOLD BUTTON
+ * ============================================================================ */
+[data-theme="6"]:not([data-alt="true"]) :is(.statement,.metric,.quote){
+  --bg:#132a46;--ink:#fff6e6;--accent:#ffc970;--muted:#4e7ba3;--alt:#f27252;--inverse:#132338;
+  --soft:#cad9e8;--line:#fff6e62b;--tint:#1c3b5e;background:var(--bg);color:var(--ink);
+}
+body[data-theme="6"]:not([data-alt="true"]):has(#stage :is(.statement,.metric,.quote)){background:#132a46}
+
+/* Horizon-Bisected Cinema Composition (SiteInspire: A Space Beyond!) */
+[data-theme="6"] .screen-layer:not(.cover,.end,.index) :is(.manifest){
+  inset:78px 66px 96px 66px;
+}
+[data-theme="6"] .screen-layer:not(.cover,.end,.index) .manifest:before{
+  content:'';position:absolute;left:-66px;right:-66px;top:50%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--accent) 20%,var(--accent) 80%,transparent);
+  opacity:.55;pointer-events:none;
+}
+[data-theme="6"] .screen-layer:not(.cover,.end,.index) :is(.split,.audit,.process){
+  inset:78px 66px 98px 66px;
+}
+
+/* Top-Left Monospace Projector Timecode */
+.solarTimecode{
+  position:absolute;top:24px;left:50%;transform:translateX(-50%);z-index:24;
+  display:inline-flex;align-items:center;gap:10px;padding:6px 16px;border-radius:999px;
+  background:color-mix(in srgb,var(--bg) 78%,transparent);border:1px solid var(--line);
+  backdrop-filter:blur(12px);font:600 12px var(--mono);letter-spacing:.16em;color:var(--accent);
+}
+.solarTimecode i{width:7px;height:7px;border-radius:50%;background:#ff6644;box-shadow:0 0 10px #ff6644}
+
+/* Bottom Edge-to-Edge Perforated 35mm Filmstrip Scrubber (21st.dev Filmstrip Scrub!) */
+.filmStripDock{
+  position:absolute;left:34px;right:34px;bottom:14px;height:66px;z-index:24;
+  background:#111722;color:#fff6e4;border:1px solid rgba(255,217,125,.35);border-radius:6px;
+  padding:10px 18px;display:flex;align-items:center;gap:16px;
+  box-shadow:0 12px 34px rgba(0,0,0,.38);
+}
+.filmStripDock:before,.filmStripDock:after{
+  content:'';position:absolute;left:12px;right:12px;height:4px;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(255,244,210,.4) 0 8px,transparent 8px 18px);
+}
+.filmStripDock:before{top:3px}.filmStripDock:after{bottom:3px}
+.filmTrack{
+  position:relative;flex:1;height:36px;display:grid;
+  grid-template-columns:repeat(14,1fr);gap:3px;cursor:ew-resize;
+}
+.filmFrame{
+  height:100%;border-radius:2px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.55);
+  font:10px var(--mono);display:grid;place-items:center;
+  transition:background .2s,border-color .2s;
+}
+.filmFrame:hover{background:rgba(255,201,112,.22);color:#fff}
+.filmFrame.active{background:rgba(255,201,112,.34);border-color:#ffc970;color:#fff;font-weight:700}
+.filmPlayhead{
+  position:absolute;top:-5px;bottom:-5px;width:3px;background:#ff7a3c;
+  box-shadow:0 0 12px #ff7a3c;pointer-events:none;
+  left:var(--ph,5%);transition:left .32s cubic-bezier(.22,1,.36,1);
+}
+.filmNavBtns{display:flex;gap:6px}
+.filmNavBtns button{padding:5px 10px;border:1px solid rgba(255,255,255,.22);border-radius:4px;color:#fff6e4;font:12px var(--mono)}
+.filmNavBtns button:hover{background:#ffc970;color:#111722!important}
+
+/* Hold-and-Release Tide Progress Button (21st.dev Hold & Release) */
+.holdTideBtn{
+  position:relative;overflow:hidden;isolation:isolate;
+}
+.holdTideBtn .tideFill{
+  position:absolute;inset:0;z-index:-1;background:var(--accent);
+  clip-path:inset(calc((1 - var(--hold,0)) * 100%) 0 0 0);
+  transition:clip-path .08s linear;
+}
+
+/* ============================================================================
+ * 8. THEME 7 · 朱雀 (ZHUQUE) — ASYMMETRIC CORNER LACQUER FLOATS + MOLTEN GOLD TILT
+ * ============================================================================ */
+.zhuqueDock{
+  position:absolute;left:auto!important;right:40px!important;bottom:22px;transform:none!important;
+  width:max-content!important;z-index:24;
+  display:flex;align-items:center;gap:6px;padding:6px 10px;
+  border-radius:40px 4px 40px 4px;
+  background:linear-gradient(135deg,rgba(26,10,6,.9),rgba(54,14,8,.88));
+  border:1px solid rgba(250,198,120,.52);
+  box-shadow:0 16px 40px rgba(0,0,0,.46);
+  backdrop-filter:blur(16px);
+}
+.zqNode{
+  padding:6px 12px;border-radius:30px 2px 30px 2px;
+  color:#f5d59c;font:13px var(--song);letter-spacing:.14em;
+  transition:all .26s var(--fast);
+}
+.zqNode:hover{color:#fff;transform:translateY(-2px)}
+.zqNode.active{background:#b8240c;color:#fff4dc!important;font-weight:700;box-shadow:0 0 18px rgba(217,45,16,.48)}
+.zqSep{width:1px;height:14px;background:rgba(250,198,120,.3)}
+.zqMini{padding:5px 8px;color:#fac678;font:12px var(--mono)}
+
+[data-theme="7"] .screen-layer:not(.cover,.end,.index) :is(.split,.audit,.process,.manifest){
+  inset:84px 72px 86px 72px;
+}
+
+/* ============================================================================
+ * 8B. THEME 8 · 蓝手电 (BEAM) — HAND-DRAWN COBALT NOTEBOOK + LIVE TORCH SPOTLIGHT
+ * ============================================================================ */
+body[data-theme="8"]{
+  --bg:#fefefe;--ink:#1e2255;--accent:#231ccb;--muted:#a2a4e8;--alt:#c4372d;--inverse:#ffffff;
+  --soft:#40457a;--line:rgba(35,28,203,.20);--tint:rgba(35,28,203,.055);
+  --face:var(--song);--weight:600;--radius:10px;
+}
+body[data-theme="8"][data-alt="true"] :is(.cover,.end){
+  --bg:#f8f9ff;--ink:#1c179e;--accent:#231ccb;--inverse:#ffffff;--soft:#3c4076;--line:rgba(35,28,203,.24);
+}
+body[data-theme="8"][data-alt="true"] :is(.cover,.end) .poster .wash{filter:invert(.94) hue-rotate(192deg) saturate(1.18) brightness(1.06)}
+body[data-theme="8"]:not([data-alt="true"]) :is(.cover,.end,.statement,.quote){
+  --bg:#1c16b8;--ink:#fefefe;--accent:#d7d6ff;--muted:#6e6ae8;--alt:#ff7b6b;--inverse:#120e6e;
+  --soft:#d7d8f7;--line:rgba(255,255,255,.26);--tint:rgba(255,255,255,.10);
+  background:var(--bg);color:var(--ink);
+}
+body[data-theme="8"]:not([data-alt="true"]):has(#stage :is(.cover,.end,.statement,.quote)){background:#1c16b8}
+
+/* Cover & End: Hand-Drawn Electric Cobalt Flashlight Hero */
+[data-theme="8"] .poster .wash{background:var(--art) center/cover no-repeat}
+[data-theme="8"] .poster .optics{z-index:0;mix-blend-mode:screen}
+[data-theme="8"] .poster .coverText{left:6.2%;top:49%;width:45%;z-index:2;text-align:left}
+[data-theme="8"] .poster h1{font-size:clamp(46px,calc(560px / var(--len)),96px);line-height:1.22;letter-spacing:-.02em;margin:24px 0 18px;font-weight:700}
+[data-theme="8"] .poster .signature{letter-spacing:.16em;font-size:15px}
+[data-theme="8"] .poster .signature:before{width:32px;height:2px}
+[data-theme="8"] .poster p{font-size:21px;line-height:1.7;max-width:560px}
+[data-theme="8"] .poster .pill{
+  margin-top:34px;padding:14px 28px;border-radius:999px;font-weight:700;
+  background:#fefefe;color:#231ccb!important;border:2px solid #fefefe;
+  box-shadow:0 12px 30px rgba(10,8,70,.35);gap:18px;
+}
+[data-theme="8"] .poster .pill:hover{background:#c5c4f1;border-color:#c5c4f1;color:#120e6e!important;transform:translateX(6px)}
+[data-theme="8"][data-alt="true"] .poster .pill{background:#231ccb;color:#ffffff!important;border-color:#231ccb}
+[data-theme="8"] .sceneTools{
+  background:rgba(18,14,110,.78);color:#fefefe;border:1px solid rgba(197,196,241,.42);border-radius:999px;
+}
+[data-theme="8"] .sceneTools span{color:#d7d6ff}
+[data-theme="8"] .sceneTools button{border-color:rgba(197,196,241,.35);color:#fefefe;border-radius:999px}
+[data-theme="8"] .sceneTools button:hover{background:#fefefe;color:#231ccb!important}
+
+/* Inner Slides: Crisp Riso Drafting Paper + Subtle Blueprint Dot Matrix */
+[data-theme="8"] .screen-layer:not(.cover,.end,.statement,.quote){
+  background-color:#fefefe;
+  background-image:radial-gradient(rgba(35,28,203,.13) 1px,transparent 1px);
+  background-size:22px 22px;
+}
+[data-theme="8"] .screen-layer:not(.cover,.end):before{
+  opacity:.07;mask-image:linear-gradient(125deg,transparent 48%,#000 100%);
+}
+[data-theme="8"] .screen-layer:not(.cover,.end,.index) :is(.split,.audit,.process,.manifest){
+  inset:92px 68px 74px 68px;
+}
+
+/* Top Floating Electric-Cobalt Pill Chapter Bar + Live Torch Toggle */
+.beamBar{
+  position:absolute;top:18px;left:50%!important;right:auto!important;transform:translateX(-50%)!important;
+  z-index:24;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  border:1.5px solid var(--line);backdrop-filter:blur(14px);
+  box-shadow:0 8px 24px rgba(24,20,140,.10);
+}
+.beamPill{
+  padding:6px 14px;border-radius:999px;font:600 13px var(--sans);color:var(--soft);
+  transition:all .22s var(--fast);white-space:nowrap;
+}
+.beamPill:hover{color:var(--accent);background:var(--tint)}
+.beamPill.active{
+  background:#231ccb;color:#ffffff!important;box-shadow:0 4px 14px rgba(35,28,203,.32);
+}
+[data-theme="8"] :is(.statement,.quote) .beamPill.active{background:#fefefe;color:#231ccb!important}
+.beamTorchBtn{
+  margin-left:4px;padding:6px 13px;border-radius:999px;
+  border:1.5px dashed var(--accent);color:var(--accent);
+  font:700 12px var(--mono);letter-spacing:.04em;
+}
+.beamTorchBtn[aria-pressed="true"]{background:#231ccb;color:#ffffff!important;border-style:solid;box-shadow:0 0 18px rgba(35,28,203,.42)}
+
+/* Bottom-Right Crisp Sketchbook Page Stub */
+.beamStub{
+  position:absolute;right:40px;bottom:18px;z-index:24;
+  display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  border:1.5px solid var(--line);backdrop-filter:blur(12px);
+  font:600 12px var(--mono);color:var(--accent);
+}
+.beamStub button{padding:3px 8px;border-radius:999px}
+
+/* Interactive Real-Time Blue Flashlight Spotlight Overlay (toggled via beamTorchBtn!) */
+.beamSpotLayer{
+  position:absolute;inset:0;z-index:22;pointer-events:none;opacity:0;transition:opacity .28s;
+  background:radial-gradient(circle 210px at var(--bx,50%) var(--by,50%),rgba(255,255,255,.04) 0%,rgba(35,28,203,.12) 48%,rgba(18,14,110,.68) 100%);
+}
+.screen-layer.torchOn .beamSpotLayer{opacity:1}
+
+/* Hand-Drawn Editorial Sketchbook Cards + Red Audit Stamps */
+[data-theme="8"] .machine,[data-theme="8"] .process .detail{
+  background:#ffffff;border:1.5px solid rgba(35,28,203,.28);border-radius:12px;
+  box-shadow:7px 7px 0 rgba(35,28,203,.10);
+}
+[data-theme="8"] .rail:before{border-left:2px dashed rgba(35,28,203,.28)}
+[data-theme="8"] .rail>i{border-left:3.5px solid #231ccb}
+[data-theme="8"] .rail span{border:2px solid rgba(35,28,203,.32);background:#fefefe;color:#231ccb;font-weight:700}
+[data-theme="8"] .rail button[aria-pressed=true] span{background:#231ccb;color:#ffffff;border-color:#231ccb;box-shadow:0 0 0 5px rgba(35,28,203,.14)}
+[data-theme="8"] .bar i{border-radius:4px}
+[data-theme="8"] .readingBody>button,[data-theme="8"] .condition>button{
+  border:1.5px solid rgba(35,28,203,.24);border-radius:10px;
+}
+[data-theme="8"] :is(.readingBody,.condition)>button[aria-pressed=true]{
+  border-color:#231ccb;box-shadow:4px 4px 0 rgba(35,28,203,.16);
+}
+[data-theme="8"] .collections button{border:1.5px solid rgba(35,28,203,.24);border-radius:8px}
+[data-theme="8"] .collections button[aria-pressed=true]{border-color:#231ccb;box-shadow:4px 4px 0 rgba(35,28,203,.18)}
+[data-theme="8"] .manifest .slice{
+  width:42%;right:-48px;top:6%;bottom:6%;border-radius:18px 0 0 18px;
+  border:2px solid rgba(255,255,255,.32);mask-image:none;opacity:.92;
+}
+[data-theme="8"] .themeSeal .sealTag{
+  writing-mode:horizontal-tb;background:#c4372d;color:#ffffff;border:2px solid #ffffff;
+  font:700 13px var(--sans);letter-spacing:.14em;padding:6px 14px;border-radius:6px;
+  transform:rotate(-3deg);box-shadow:3px 3px 0 rgba(18,14,110,.3);
+}
+[data-theme="8"] .routeView{border:2px solid rgba(35,28,203,.28);border-radius:12px;box-shadow:6px 6px 0 rgba(35,28,203,.08)}
+[data-theme="8"] .waypoint i{
+  display:grid;place-items:center;width:36px;height:36px;border-radius:50%;flex:none;
+  font:700 16px var(--mono);border:1.5px solid #231ccb;color:#231ccb;background:#fefefe;
+}
+[data-theme="8"] .waypoint.lit i{background:#231ccb;color:#ffffff}
+[data-theme="8"] .loupe{box-shadow:0 0 0 3px #231ccb,0 0 0 6px #fefefe,0 0 0 8px #231ccb,0 16px 40px rgba(18,14,110,.28)}
+[data-theme="8"] .cut{background:#1c16b8;--bg:#1c16b8;--accent:#c5c4f1;--ink:#fefefe;color:#fefefe}
+
+/* ============================================================================
+ * 9. SHARED BESPOKE COMPONENTS (GAUGES, SEALS, MAGNETIZE BUTTONS, SWITCH CONSOLE)
+ * ============================================================================ */
+.themeSeal{position:absolute;top:14px;right:10px;z-index:3;pointer-events:none}
+.themeSeal .sealTag{
+  writing-mode:vertical-rl;padding:12px 7px;
+  font:600 17px/1 var(--face);letter-spacing:.26em;
+  border:1.5px solid var(--accent);color:var(--accent);
+  background:color-mix(in srgb,var(--bg) 82%,transparent);
+}
+[data-theme="1"] .themeSeal .sealTag{background:#b52b14;color:#fff4dc;border-color:#b52b14}
+[data-theme="2"] .themeSeal .sealTag{writing-mode:horizontal-tb;background:#eefc12;color:#0a0b12;border:2px solid #0a0b12;font:900 13px var(--mono);padding:6px 13px;transform:rotate(-4deg)}
+[data-theme="3"] .themeSeal .sealTag{writing-mode:horizontal-tb;font:600 11.5px var(--mono);letter-spacing:.2em;padding:6px 14px;border-radius:999px}
+[data-theme="4"] .themeSeal .sealTag{background:#9f2c1b;color:#fff2d6;border:1px solid #efc472}
+[data-theme="5"] .themeSeal .sealTag{writing-mode:horizontal-tb;font:800 12px var(--mono);padding:7px 13px;background:var(--accent);color:var(--inverse);border:0}
+[data-theme="6"] .themeSeal .sealTag{writing-mode:horizontal-tb;border-radius:999px;padding:6px 15px;font:600 12px var(--mono);border:1.5px dashed var(--accent)}
+
+/* Sculpted statement & quote apertures */
+[data-theme="3"] .manifest .slice{width:46%;right:-66px;top:4%;bottom:4%;clip-path:polygon(24% 0,100% 0,100% 100%,6% 100%,0 52%);mask-image:none;opacity:.92}
+[data-theme="4"] .manifest .slice{width:46%;right:-54px;top:6%;bottom:6%;clip-path:ellipse(78% 49% at 88% 50%);mask-image:none;opacity:.92}
+[data-theme="5"] .manifest .slice{width:42%;right:-40px;top:8%;bottom:8%;clip-path:circle(48% at 72% 50%);mask-image:none;opacity:.9}
+[data-theme="6"] .manifest .slice{width:45%;right:-56px;top:5%;bottom:5%;border-radius:260px 0 0 260px;mask-image:none;opacity:.94}
+
+/* Signature Hero Gauges */
+.sigGauge{position:absolute;inset:50% auto auto 50%;width:430px;height:430px;transform:translate(-50%,-50%);z-index:-1;pointer-events:none}
+.sigGauge svg{width:100%;height:100%;overflow:visible}
+.sigNeedle{transform-origin:225px 225px;transition:transform .9s cubic-bezier(.18,.84,.26,1)}
+.sigArc{transition:stroke-dashoffset .9s cubic-bezier(.18,.84,.26,1)}
+.sigSunRise{transition:transform .9s cubic-bezier(.18,.84,.26,1)}
+.sigFanBlade{transform-origin:225px 380px;transition:transform .85s cubic-bezier(.18,.84,.26,1)}
+.metric .metricBox .value{position:relative;z-index:2;text-shadow:0 6px 26px color-mix(in srgb,var(--bg) 82%,transparent)}
+.metric .metricBox .note{position:relative;z-index:2;font-weight:600;letter-spacing:.14em}
+body:not([data-theme="7"]) .metric .metricBox .dial{opacity:.12}
+
+/* Switch Console */
+.switchBadge{
+  display:inline-flex;align-items:center;gap:10px;margin-bottom:16px;padding:6px 14px;
+  border-radius:var(--radius);border:1px solid var(--line);font:600 11.5px var(--mono);
+  letter-spacing:.16em;color:var(--accent);background:color-mix(in srgb,var(--bg) 68%,transparent);
+}
+.switchBadge i{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);transition:.35s}
+.switch[data-step="1"] .switchBadge i{background:var(--alt);box-shadow:0 0 14px var(--alt);transform:scale(1.25)}
+.switchArtAccent{
+  position:absolute;right:-16px;bottom:-16px;width:220px;height:220px;opacity:.2;pointer-events:none;z-index:0;
+  background:var(--art) 76% 62%/cover;mask-image:radial-gradient(circle at 75% 75%,#000 18%,transparent 72%);
+  transition:transform .7s var(--fast),opacity .5s;
+}
+.switch[data-step="1"] .switchArtAccent{transform:scale(1.12) rotate(4deg);opacity:.34}
+
+/* Magnetize Particle Dots around Prism Cover CTA (21st.dev Magnetize Button) */
+.magWrap{position:relative;display:inline-block}
+.magDot{
+  position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;
+  background:var(--accent);pointer-events:none;opacity:.65;
+  transform:translate(var(--ox),var(--oy));
+  transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .35s;
+}
+.magWrap:hover .magDot{transform:translate(0,0);opacity:.15}
+
+/* Finale Trigger */
+.finaleTrigger{
+  margin-left:12px;padding:15px 22px;border-radius:var(--radius);
+  border:1px solid color-mix(in srgb,var(--accent) 62%,transparent);
+  background:color-mix(in srgb,var(--bg) 78%,transparent);
+  color:var(--accent);font-size:16px;backdrop-filter:blur(12px);vertical-align:bottom;
+}
+.finaleTrigger:hover{background:var(--accent);color:var(--inverse)!important;transform:translateY(-3px)}
+
+/* Pixel-Grid Transition Container */
+.pxGrid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(16,1fr);grid-template-rows:repeat(9,1fr)}
+.pxCell{background:var(--accent)}
+
+@media print{
+  .bespokeFx,.sigSpark,.ambientFX,.finaleTrigger,.flutedEdge{display:none!important}
+  [data-theme="2"] .screen-layer:not(.cover,.end) :is(.split,.audit,.process,.manifest,.atlas){inset:92px 66px 66px 66px!important}
+  [data-theme="2"] .risoRail,.cropPlus{display:none!important}
+  [data-theme="4"] .screen-layer:not(.cover,.end,.index) :is(.split,.audit,.process,.manifest){inset:96px 66px 66px 66px!important}
+  [data-theme="5"] .screen-layer:not(.cover,.end,.index) :is(.split,.audit,.process,.manifest){inset:96px 66px 66px 66px!important}
+  [data-theme="6"] .screen-layer:not(.cover,.end,.index) :is(.split,.audit,.process,.manifest){inset:96px 66px 66px 66px!important}
+  [data-theme="8"] .screen-layer:not(.cover,.end,.index) :is(.split,.audit,.process,.manifest){inset:96px 66px 66px 66px!important}
+  .hwScrew{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){.bespokeFx,.sigSpark,.ambientFX{display:none!important}}

@@ -3,27 +3,34 @@ name: cinematic-html-deck
 description: >-
   Create reusable offline interactive HTML presentations, thesis defenses, research
   talks, portfolios and product pitches. Use for HTML slides, 翻页笔演示, 答辩,
-  金翎, 朱墨, 错版, 紫晶光室, 青绿山河, 磁力构成, 晴海放映, timed speaking scripts and printable 16:9 handouts.
+  金翎, 朱墨, 错版, 紫晶光室, 青绿山河, 磁力构成, 晴海放映, 朱雀, 蓝手电, timed speaking scripts and printable 16:9 handouts.
 ---
 
 # Cinematic HTML Deck
 
 Create a single-file presentation that works offline. Preserve the user's language, audience and substantive claims. Use the user's supplied evidence. Label illustrative data clearly, and remove template filler before delivering a final talk.
 
+## Director edition
+
+Use the shared renderer for all nine looks. Let the chapter names and the supplied argument drive the index, steps and quantitative figures. Preserve the chapter links, units, evidence and original order on a theme switch. The nine scripts in src/editions.cjs are fictional QA fixtures only. Never copy their claims or numbers into a user’s talk. Preview the index, process and charts in the studio using 九套试映 → 沿用当前讲稿. The V key opens the separate overview.
+
 ## Select a visual system
 
-Use the [studio](templates/Cinematic-Deck.html) and its [model reference](references/studio.md). The studio contains seven styles, with one active at a time. Honor a requested style. Otherwise automatically choose one style based on topic, audience, evidence and mood. Do not ask the user to pick. Include audience and purpose in your local working model if known. Use the offline auto selector by default. If its keywords miss the meaning of the source, use the matching explicit style name. Preserve the recognizable silhouette, readable negative space and accessible interactive controls.
+Use the [studio](templates/Cinematic-Deck.html) and its [model reference](references/studio.md). The studio contains nine styles, with one active at a time. Honor a requested style. Otherwise automatically choose one style based on topic, audience, evidence and mood. Do not ask the user to pick. Include audience and purpose in your local working model if known. Use the offline auto selector by default. If its keywords miss the meaning of the source, use the matching explicit style name. Preserve the recognizable silhouette, readable negative space and accessible interactive controls.
 
-| Style | Build name | Direction |
+| Style | Build name | Bespoke architecture, chrome & transitions |
 | --- | --- | --- |
-| 朱墨 | folio | Warm editorial paper, vermilion and indigo, a torn edge controlled by the presenter. Default for narrative and general decks. |
-| 金翎 | kin | Gold leaf, lacquer and flying cranes. A folding fan opens across chapter changes. Use short vertical Chinese titles where possible. |
-| 错版 | offset | Cobalt, halftone sculpture and acid-yellow strips. Use bold headlines and a light data layout. |
+| 金翎 | kin | Monumental top-split layout, 3-panel standing folding-screen steps, bottom-right quarter-circle radial gold fan-arc dock, 15-blade opening fan gauge, and gilded radial fan transitions. |
+| 朱墨 | folio | Symmetrical 50/50 bound book spread with vertical center binding gutter shadow, right-edge die-cut vertical paper folder tabs, peelable woodblock stamp buttons, and 3D book-spine hinge & page-flip transitions. |
+| 错版 | offset | Left-edge 192px brutalist poster index rail, 4-corner `+` printer registration marks, boxed cobalt/acid-yellow headers, peelable sticker controls, and 16×9 dithered pixel-grid risograph dissolves. |
+| 紫晶光室 | prism | Top constellation node-graph HUD, right-edge fluted liquid-glass refraction strips, 3D iridescent holo-tilt cards, magnetize particle CTA, wavelength telemetry dock, and chromatic prism laser sweeps. |
+| 青绿山河 | ink | Far-left vertical calligraphy ink scroll-spine with red seal progress, top-right draggable jade light-pull cord (day/night scroll switch), horizontal river-scroll process track, and organic ink-bleed reveals. |
+| 磁力构成 | swiss | Dieter Rams machined aluminum faceplate with 4 corner slotted screws, recessed bottom keyboard-synced 3D physical keycap console, interactive draggable knurled rotary dial, 60-tick perimeter chronometer, and 1px light-line breaker transitions. |
+| 晴海放映 | solar | Top monospace projector timecode, horizon-bisected cinema composition, bottom edge-to-edge perforated 35mm filmstrip scrubber with live playhead, hold-to-fill tide CTA, and 8-blade 35mm camera aperture shutters. |
+| 朱雀 | zhuque | Unobstructed lacquer/silk stage with compact bottom-right lacquer corner dock, 3D molten-gold tilt surfaces, eclipse eye premiere, curl-wind ember particle scatter, and vermilion wing-trace cuts. |
+| 蓝手电 | beam | Electric cobalt riso hand-drawn notebook + live aimable flashlight cover beam, top floating blue pill chapter bar with interactive page spotlight toggle (`🔦 聚光`), 5 hand-drawn blue-pencil sketches panorama, and 3D isometric cubes flip wave transitions. |
 
-| 紫晶光室 | prism | Faceted crystal and a movable beam for science or technical research. |
-| 青绿山河 | ink | Mineral landscapes and spreading ink for ecology, art and nature. |
-| 磁力构成 | swiss | Brushed metal dial and magnetic needle for engineering and business metrics. |
-| 晴海放映 | solar | Silkscreen coastline with draggable sun for photography and personal stories. |
+In addition to the 9-theme unified studio (`templates/Cinematic-Deck.html`) and the four standalone flagship galleries (`01`–`04`), a full 21-beat desensitized academic defense edition preserving the original hand-drawn blue-flashlight notebook layout, dual magnifying loupe, smooth vertical timeline, 3D counterfactual switch, and 5 bespoke Anime.js transitions is provided at [cobalt-flashlight-defense.html](templates/cobalt-flashlight-defense.html).
 
 The four [standalone examples](templates) retain their own controls. For the optical bench, folding letter, mechanical dial or cassette specifically, customize a copy of its standalone HTML. Use the shared editor when switching a deck across visual systems.
 
@@ -34,7 +41,7 @@ For a fully bespoke layout, a minimal [starter shell](templates/deck-shell.html)
 1. Extract the main question, evidence, limitations, takeaway and next action. Use the supplied time limit and audience. Ask only for essential missing information.
 2. Map each screen to one point. Separate slide count from click count. Follow [clicker beats](references/clicker-beats.md). Allow extra presses for a data reveal, inspection, switch or comparison. Make the references traceable to the supplied documents.
 3. Choose two to four interactions that expose evidence. Use the [interaction guide](references/micro-interactions.md). For example, a loupe can inspect a figure and a scan can pinpoint discrepant rows. Retain navigation, keyboard controls and reduced motion. Remove nonessential examples.
-4. Plan a distinct chapter change for each major boundary. Use the eight local effects described in [studio.md](references/studio.md). Keep the title hold and input timeout. For a custom Anime.js implementation, see [transition notes](references/transitions-anime-v4.md).
+4. Plan a distinct chapter change for each major boundary. Prefer the automatic motif sequence. For a fixed cue, choose one of the seventeen manual effects in [studio.md](references/studio.md). Keep the title hold and input timeout. For a custom Anime.js implementation, see [transition notes](references/transitions-anime-v4.md).
 
 ## Build the artifact
 

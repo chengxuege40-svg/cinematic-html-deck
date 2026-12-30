@@ -3,9 +3,13 @@ const alternateNames=[['冰晶白室','折射暗室'],['黑漆金山','青绿宣
 
 const hasAlt=n=>Boolean(doc.variants?.[n])
 function sceneControls(){
+ if(theme===7)return birdControls()
+ if(theme===8)return beamControls()
  return `<div class="sceneTools"><span>${backdropNames[theme-3]}</span><button data-act="variant" title="切换明暗场景 T">◐　${alternateNames[theme-3][Number(hasAlt(theme))]}</button><button data-act="pauseScene" title="暂停或继续背景"></button></div>`
 }
 function sceneArtwork(el,print){
+ if(theme===7)return birdLight(el,print)
+ if(theme===8)return beamLight(el,print)
  const cv=$('.optics',el),poster=$('.poster',el),n=theme
  const handlers={}
  let draw

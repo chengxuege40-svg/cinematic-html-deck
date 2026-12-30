@@ -2,12 +2,14 @@
 function transition(which,sec,dir,swap){
  if(locked)return
  if(reduced()||prints){swap();return}
+ if(which===8)return chapterCut(sec,dir,swap)
  locked=true;stopTour()
  let swapped=false,done=false
  function commit(){if(!swapped){swapped=true;swap()}}
  function finish(){if(done)return;done=true;clearTimeout(guardTimer);try{commit()}finally{locked=false;fx.replaceChildren();fx.hidden=true}}
  const guardTimer=setTimeout(finish,2600)
  fx.hidden=false
+ if(which>=9&&which<18)return signatureCut(which-9,sec,dir,commit,finish)
  const chapter=doc.chapters[sec]
  const part=doc.slides.find(s=>s.sec===sec)
  fx.innerHTML=`<div class="tiles"></div><div class="seal"><div class="stamp"><span class="mono">${num(sec)}　 /　${esc(chapter.en)}</span><strong>${esc(chapter.name)}</strong><span>${esc(part?pageTitle(part):doc.title)}</span></div></div>`
@@ -67,11 +69,14 @@ function fit(){
  $('#board').style.setProperty('--fit',Math.min(w/1440,h/high))
 }
 function style(n){
- theme=n;document.body.dataset.theme=n;document.body.dataset.live=n>=3;document.body.dataset.alt=hasAlt(n)
- document.body.style.setProperty('--art','url("'+picture(n)+'")')
+ document.body.style.setProperty('--panorama','url("'+picture(n===8?20:11+n)+'")')
+ theme=n;document.body.dataset.theme=n;document.body.dataset.live=n>=3&&n<7;document.body.dataset.alt=hasAlt(n)
+ document.body.style.setProperty('--art','url("'+picture(n===8?19:n)+'")')
+ for(const [j,key] of ['plume','eye','dusk'].entries())document.body.style.setProperty('--'+key,n===7?'url("'+picture(j+8)+'")':'none')
  all('[data-theme-btn]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.themeBtn===n))
 }
 function fitText(el){
+ fitDetails(el)
  for(let node of all('h1,h2,.value,.verdict,.detail h3',el)){
   node.style.fontSize=''
   let size=parseFloat(getComputedStyle(node).fontSize)
@@ -90,8 +95,10 @@ function show(k,force=false,auto=false){
  if(!auto)stopTour()
  let el=stage.firstElementChild
  if(force||!el||+el.dataset.i!==b.i){
-  el=render(b.i);stage.replaceChildren(el)
+  el=render(b.i);stage.replaceChildren(el);syncFilm()
   if(!reduced()&&!force){
+   entrance(el,b.i,prev&&prev.i>b.i?-1:1)
+   if(!locked)pageTurn(el,b.i,prev&&prev.i>b.i?-1:1)
    let main=$('section',el)
    main.animate([{opacity:0,translate:(prev&&prev.i>b.i?'-':'')+'34px 0'},{opacity:1,translate:'0 0'}],{duration:280,easing:'ease-out'})
    $('h1,h2',el)?.animate([{clipPath:'inset(0 0 100% 0)',translate:'0 16px'},{clipPath:'inset(0 0 0 0)',translate:'0 0'}],{duration:425,easing:'ease-out'})
@@ -103,7 +110,11 @@ function show(k,force=false,auto=false){
 function go(k,direct=false,auto=false){
  if(locked||!BEATS[k])return
  let prev=BEATS[cur],to=BEATS[k]
- if(!direct&&prev.sec!==to.sec)return transition(effectOf(doc.chapters[Math.max(prev.sec,to.sec)]),to.sec,k>cur?1:-1,()=>show(k))
+ if(!direct&&prev.sec!==to.sec){
+  const selected=effectOf(doc.chapters[Math.max(prev.sec,to.sec)])
+  const which=selected===8&&to.sec%2===1?9+theme:selected
+  return transition(which,to.sec,k>cur?1:-1,()=>show(k))
+ }
  show(k,false,auto)
 }
 function refresh(i=BEATS[cur]?.i||0,j=0){
@@ -118,10 +129,12 @@ function clock(){
 function resetTime(){clearInterval(interval);interval=0;time=doc.minutes*60;clock()}
 function timing(){if(interval){clock();clearInterval(interval);interval=0}else{deadline=Date.now()+time*1000;interval=setInterval(clock,240)}clock()}
 function jump(isFX=false){
+ dialog.classList.remove('atlasDialog')
  stopTour();if(dialog.open){dialog.close();return}
- dialog.innerHTML=`<div class="row"><h3>${isFX?'转场试映':'画面目录'}</h3>${btn('close','关闭')}</div><div class="jumps">${isFX?effects.map((x,j)=>`<button data-fx="${j}"><small>0${j+1}</small>${x}${icon('play')}</button>`).join(''):doc.slides.map((s,i)=>`<button data-go="${first(i)}" class="${i===BEATS[cur].i?'here':''}"><small>${num(i+1)}　/　${names[s.type]}　·　${count(s)} 拍</small>${esc(pageTitle(s))}</button>`).join('')}</div>
- <p>${isFX?'播放后回到当前页。编辑本页时可指定章节转场。':'← → 逐拍　 G 目录　 N 计时　 R 重置　 F 全屏　 P 打印　 Esc 关闭'}</p>`
+ dialog.innerHTML=`<div class="row"><h3>${isFX?'转场试映':'画面目录'}</h3>${btn('close','关闭')}</div><div class="jumps">${isFX?effects.map((x,j)=>`<button data-fx="${j}"><small>${num(j+1)}</small>${x}${icon('play')}</button>`).join(''):doc.slides.map((s,i)=>`<button data-go="${first(i)}" class="${i===BEATS[cur].i?'here':''}"><small>${num(i+1)}　/　${names[s.type]}　·　${count(s)} 拍</small>${esc(pageTitle(s))}</button>`).join('')}</div>
+ <p>${isFX?'播放后回到当前页。编辑本页时可指定章节转场。':'A 自动放映　 ← → 逐拍　 G 分镜　 V 长卷　 N 计时　 R 重置　 F 全屏　 P 打印　 Esc 关闭'}</p>`
  dialog.showModal()
+ if(!isFX)storyboard()
 }
 function printBook(){
  if(book.children.length)return
@@ -131,7 +144,7 @@ function printBook(){
 }
 function paintPrint(){printBook();all('.screen-layer',book).forEach(fitText)}
 addEventListener('beforeprint',paintPrint)
-const actions={variant,
+const actions={variant,atlas:openAtlas,runFilm:toggleFilm,reprise:premiere,
  next:()=>go(cur+1),prev:()=>go(cur-1),reset:()=>go(0,true),menu:()=>jump(),close:()=>dialog.close(),fx:()=>jump(true),
  edit:()=>togglePanel(),timer:timing,save:()=>save(false),copy:()=>save(true),print:()=>{printBook();window.print()},
  full:async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{alert('请在独立窗口中按 F11 全屏。')}},
@@ -146,23 +159,26 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button')
  if(!b||locked||b.disabled)return
  let d=b.dataset
+ if(d.take!=null){const k=+d.take,sec=BEATS[k].sec,fxn=effectOf(doc.chapters[sec]);transition(fxn===8?9+theme:fxn,sec,1,()=>show(k));return}
  if(d.go!=null){if(dialog.open)dialog.close();go(+d.go,true)}
  if(d.step!=null){go(first(BEATS[cur].i)+ +d.step,true);spark(b)}
- if(d.fx!=null){dialog.close();transition(+d.fx,+d.fx%6+1,1,()=>{})}
+ if(d.fx!=null){dialog.close();transition(+d.fx,Math.max(1,BEATS[cur].sec),1,()=>{})}
  
  if(d.act)actions[d.act]?.()
  if(e.detail)b.blur()
 })
 document.addEventListener('keydown',e=>{
+ if(locked&&playing&&['Escape','a','A'].includes(e.key)){stopFilm();return}
  if(e.metaKey||e.ctrlKey||e.altKey||locked)return
  let k=e.key.toLowerCase()
+ if(k==='a'&&e.repeat)return
  if($('.exploring',stage)){if(k==='escape'){$('[data-light=cancel]',stage).click();e.preventDefault()}return}
- if(dialog.open){if(k==='g')dialog.close();return}
+ if(dialog.open){if(k==='g'||k==='v')dialog.close();return}
  if(k==='escape'&&!panel.hidden){togglePanel();return}
  if(e.target.matches?.('input:not([type=range]),textarea,select,[contenteditable]'))return
  if(e.target.type==='range'&&['arrowleft','arrowright','home','end'].includes(k))return
  if(e.target.tagName==='BUTTON'&&[' ','enter'].includes(k))return
- const keys={t:variant,g:actions.menu,n:timing,r:resetTime,f:actions.full,p:actions.print,e:()=>{if(studio)togglePanel()},home:actions.reset,end:()=>go(BEATS.length-1,true)}
+ const keys={v:openAtlas,a:toggleFilm,t:variant,g:actions.menu,n:timing,r:resetTime,f:actions.full,p:actions.print,e:()=>{if(studio)togglePanel()},home:actions.reset,end:()=>go(BEATS.length-1,true)}
  if(Object.hasOwn(keys,k)){if(!e.repeat)keys[k]();return}
  if(['arrowright','arrowleft','pagedown','pageup','enter','backspace',' '].includes(k)){
   e.preventDefault();if(!e.repeat)go(cur+(['arrowleft','pageup','backspace'].includes(k)?-1:1))
