@@ -93,7 +93,7 @@ function aperture(shape,open,reverse=false){
 }
 function entrance(el,i,dir){
  const t=doc.slides[i].type
- const local={index:'[data-place]',steps:'.sequence button',metric:'.dial',lens:'.inspection',compare:'.diff',bars:'.meterPair u',scan:'.record',switch:'.machine',summary:'.item',refs:'.item',quote:'.slice',statement:'.slice',end:'.wash',cover:'.wash'}
+ const local={index:'[data-place]',steps:'.sequence button',metric:'.xNumber',lens:'.inspection',compare:'.diff',bars:'.meterPair u',scan:'.xRow',switch:'.xChoice button',summary:'.item',refs:'.xRow',quote:'.slice',statement:'.slice',end:'.wash',cover:'.wash'}
  const shape=theme===7?([5,7,6,5,2,3,4,7,1,2,6,0,4,5][Object.keys(names).indexOf(t)]??7):theme
  const ease='cubic-bezier(.17,.76,.22,1)'
  const tr=$('.tracing',el)

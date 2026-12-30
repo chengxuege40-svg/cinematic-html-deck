@@ -97,6 +97,7 @@ function show(k,force=false,auto=false){
  if(force||!el||+el.dataset.i!==b.i){
   el=render(b.i);stage.replaceChildren(el);syncFilm()
   if(!reduced()&&!force){
+   unfoldPlate(el,prev&&prev.i>b.i?-1:1)
    entrance(el,b.i,prev&&prev.i>b.i?-1:1)
    if(!locked)pageTurn(el,b.i,prev&&prev.i>b.i?-1:1)
    let main=$('section',el)

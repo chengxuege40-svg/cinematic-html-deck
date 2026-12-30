@@ -45,7 +45,7 @@ For a fully bespoke layout, a minimal [starter shell](templates/deck-shell.html)
 
 ## Build the artifact
 
-- For a reusable editor, deliver a copy of `templates/Cinematic-Deck.html`. Its `model` JSON contains `theme` and `doc`. Set auto to true for automatic choice. For an explicit style set auto to false and theme to its 0–6 index in the table.
+- For a reusable editor, deliver a copy of `templates/Cinematic-Deck.html`. Its `model` JSON contains `theme` and `doc`. Set auto to true for automatic choice. For an explicit style set auto to false and theme to its 0–8 index in the table.
 - For a finished presentation, clone the first example from `src/data.cjs`, replace its content, and write a UTF-8 JSON file outside the source tree. Preserve all required chapter and slide keys. Use local PNG, JPEG or WebP data URLs for custom figures. Do not copy unrelated files or external scripts into the artifact.
 - Run `node scripts/build.cjs talk.json auto talk.html` from this skill directory, substituting the intended paths and style. It embeds only the chosen art and removes the authoring panel. With no Node.js runtime, edit the model in a working copy of the offline HTML and use its export control. Escape less-than characters in model strings as `\u003c` before inline insertion.
 - To change the shared source, edit `src/` and `assets/`, then run `node scripts/build.cjs` followed by `node scripts/check.cjs`. Avoid modifying the user's installed copy for a one-off talk.
@@ -55,3 +55,15 @@ For a fully bespoke layout, a minimal [starter shell](templates/deck-shell.html)
 Open the resulting HTML in a browser offline. Verify every beat at 1280×720 and 1440×900. Confirm image rendering, active chapter, first and last screens, clicker navigation, direct jumps, timer, transitions and no stuck input on repeated presses. Check long headings, subtitles, units and source labels for overlap. Split dense screens as needed.
 
 For a PDF, use print mode `?print=1` or the [Windows PDF script](scripts/export-pdf.ps1). Expect exactly one 16:9 page per screen. For a timed script or Q&A handout, use the [script guide](references/print-and-script.md), label each advance and allow for transitions and pauses. Report which files were produced and any untested behavior.
+
+## Chapter plates
+
+Statement and quote screens use the live section name, title and body. The first three other screens in that section become direct links in document order. Use a short heading and one spoken paragraph. Avoid placing essential content only in a link. Links are omitted on paper. Closing credits link back to index, summary and references when available, except for the dedicated Zhuque finale. Preserve the seven chapter records, including opening and closing. Keep artwork in assets and private material outside this tree. Rebuild after modifying src/interlude.js or src/interlude.css. Test the real HTML with and without reduced motion in addition to the simulated clock.
+
+## Reading paired evidence
+
+Use bars for up to four paired numeric observations on one scale. Set a, b, unit and items as [label, first, second] rows. Keep units outside the two plain decimal fields. Use a single short line for series names. Split larger sets into several slides. The guide control overlays a theme-specific reading aid. Absolute-difference sorting changes the view only. Select a row to hear or read the original values. Percent differences are percentage points. For summary, supply three [heading, detail] pairs and keep each detail to two short lines. The all-notes switch reveals the complete summary and the printed copy always includes all notes. For mobile presentation prefer landscape. Check new custom content in the real exported HTML before delivery.
+
+## V3 演示说明
+
+沿用原数据结构。单数字页可逐步切换两项读数，扫描表建议每页至多五行，参考资料建议至多三项。蓝手电可逐条或全部显影，晴海放映可前后逐条检查，磁力构成可用方向键调节读数选择。双图对照支持拖动、键盘微调与居中。导出前应核对实际内容在目标字体下的排版，尤其留意长数字和长来源。

@@ -349,12 +349,12 @@ function attachHoldTide(btn, onComplete) {
 
 function mountSwissRotary(el, s, print) {
   if (theme !== 5 || print || !['metric','switch'].includes(s.type)) return
-  const copy = $('.copy', el)
+  const copy = $('.xTitle', el) || $('.copy', el)
   if (!copy) return
   const box = document.createElement('div')
   box.className = 'rotaryWidget'
   box.innerHTML = `<div class="rotaryKnob" role="slider" tabindex="0" aria-label="滚花铝制调校旋钮"></div>
-    <div class="rotaryMeta"><strong>ROTARY DETENT · 拖拽或点击切换</strong><span>拨动铝制旋钮切换当前对比态与表盘指针</span></div>`
+    <div class="rotaryMeta"><strong>ROTARY DETENT · 拖拽或点击切换</strong><span>拨动旋钮切换两组条件</span></div>`
   copy.append(box)
   const knob = $('.rotaryKnob', box)
   let deg = -60
@@ -366,12 +366,21 @@ function mountSwissRotary(el, s, print) {
     go(first(Number(el.dataset.i)) + nextStep, true)
     spark(knob)
   }
-  knob.onclick = flip
+  let dragged=false
+  knob.onclick = ()=>{if(!dragged)flip();dragged=false}
+  knob.onkeydown=e=>{
+    if(!['ArrowLeft','ArrowRight','Enter',' '].includes(e.key))return
+    e.preventDefault();e.stopPropagation()
+    if(e.key.startsWith('Arrow'))go(first(+el.dataset.i)+(e.key==='ArrowRight'?1:0),true)
+    else flip()
+  }
   knob.onpointerdown = e => {
+    dragged=false
     const r = knob.getBoundingClientRect()
     const cx = r.left + r.width / 2, cy = r.top + r.height / 2
     knob.setPointerCapture(e.pointerId)
     const mv = ev => {
+      dragged=true
       const a = Math.atan2(ev.clientY - cy, ev.clientX - cx) * 180 / Math.PI + 90
       const q = Math.round(a / 15) * 15
       knob.style.transform = `rotate(${q}deg)`
@@ -672,7 +681,7 @@ const _origApply = typeof apply === 'function' ? apply : () => {}
 apply = function bespokeApply(el, i, j, print = false) {
   _origApply(el, i, j, print)
   const s = doc.slides[i]
-  if (s.type === 'metric') { rollMetric(el, s.items[j][1], print); syncGauge(el, s, j) }
+  if (!isExhibit(s) && s.type === 'metric') { rollMetric(el, s.items[j][1], print); syncGauge(el, s, j) }
 }
 
 // Upgrade Chapter Cuts for Themes 0–6 with Awwwards-grade Transitions

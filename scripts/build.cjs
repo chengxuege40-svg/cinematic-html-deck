@@ -28,7 +28,7 @@ ${read('LICENSE').trim()}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cinematic HTML Deck</title>
 <style>
-${['main','ui','direction','print','scenes','motif','film','details','bespoke','venues','sequences'].map(file=>read('src/'+file+'.css')).join('\n')}
+${['main','ui','direction','print','scenes','motif','film','details','bespoke','venues','interlude','plates','exhibits','sequences'].map(file=>read('src/'+file+'.css')).join('\n')}
 </style>
 </head>
 <body>
@@ -44,7 +44,7 @@ const plates=JSON.parse(document.getElementById('assets').textContent)
 ${read('src/choose.cjs')}
 ${read('src/atelier.js')}
 const renderers=[${require('./scenes.cjs')(read)}]
-${['art','render','engine','scenes','motif','film','montage','details','bespoke','venues','sequences','cuts'].map(file=>read('src/'+file+'.js')).join('\n')}
+${['art','render','engine','scenes','motif','film','montage','details','bespoke','venues','interlude','plates','exhibits','sequences','cuts'].map(file=>read('src/'+file+'.js')).join('\n')}
 </script>
 ${studio?'<script id="authoring">\n'+read('src/studio.js')+'\n'+read('src/screening.js')+'\n</script>':''}
 <script>

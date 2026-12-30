@@ -1,0 +1,204 @@
+/* Paired readings and takeaways. Reserve the outer rails for the live controls. */
+:is(.observatory,.findings){position:absolute;inset:0;isolation:isolate;overflow:hidden;background:var(--paper);color:var(--fg);font-family:var(--face);--a:var(--fg);--b:var(--spot)}
+.design0{--paper:#16120e;--fg:#fff4d6;--spot:#e6b55b}
+.design1{--paper:#f8eed9;--fg:#27231d;--spot:#a51d11}
+.design2{--paper:#1023c6;--fg:white;--spot:#eeff05}
+.design3{--paper:#0e0a1b;--fg:#f6ebff;--spot:#e0a2ff;--a:#87eaf8}
+.design4{--paper:#f4ecd9;--fg:#153d37;--spot:#962711;--a:#127363}
+.design5{--paper:#dddcd4;--fg:#1a1a1a;--spot:#b12909}
+.design6{--paper:#10263b;--fg:#fff6d5;--spot:#ffad69;--a:#8fdee8}
+.design7{--paper:#1c0503;--fg:#ffe4b2;--spot:#ff7252}
+.design8{--paper:#fffef8;--fg:#18239c;--spot:#b42b1e}
+.obHead,.obKey,.obRead,.obGraph,.obImage,.obNotes{position:absolute}
+.obHead{left:8%;top:17%;width:60%}
+body .screen-layer .obHead h2{font:var(--weight) 48px/1.2 var(--face)!important;color:var(--fg)!important;text-wrap:balance}
+body .screen-layer .obHead p{font:22px/1.5 var(--face)!important;margin-top:15px;color:var(--fg)!important}
+.obImage{inset:0;z-index:-1;background:var(--panorama) center/100% 100%;pointer-events:none}
+.obKey,.obRead{display:flex;align-items:center;gap:10px;z-index:2}
+.obKey{right:8%;top:19%}
+.obKey button,.obAll{font-size:18px;padding:10px 14px;border:1px solid currentColor}
+.obAll{margin-top:22px}
+.obKey [data-step="0"],.ink0{color:var(--a)}
+.obKey [data-step="1"],.ink1{color:var(--b)}
+.obKey [aria-pressed=true],.obAll[aria-pressed=true]{box-shadow:inset 0 -4px currentColor}
+.obRead{bottom:17%;left:8%;font:23px var(--face)}
+.obRead button{width:48px;height:46px;border:1px solid;border-radius:100%;font:32px serif}
+.obGraph{inset:35% 8% 28%;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:16px}
+.obGraph button{display:flex;flex-direction:column;gap:8px;font-size:23px;border-block:1px solid color-mix(in srgb,currentColor 30%,transparent);min-height:0;position:relative}
+.obGraph button[aria-pressed=true]{border-color:var(--spot);background:color-mix(in srgb,var(--spot) 9%,transparent)}
+.obGraph svg{width:95%;max-width:290px;height:56%;stroke:none;fill:currentColor;overflow:visible}
+.obGraph em{font:21px var(--mono)}
+.obGraph g{transition:opacity .35s}
+[data-step="0"] .obGraph g.ink1,[data-step="1"] .obGraph g.ink0{opacity:.44}
+:is(.observatory,.findings) button:is(:hover,:focus-visible){color:var(--spot)!important;outline:2px solid var(--spot);outline-offset:2px}
+.obNotes{inset:37% 9% 19%;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:24px}
+.obNotes button{flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;position:relative;padding:20px;min-height:0;transition:transform .45s,background .4s}
+.obNotes i{display:block;background:var(--panorama) var(--pos) center/500% 100%;width:100%;height:44%;flex-shrink:1;min-height:0}
+.obNotes strong{font-size:31px;line-height:1.25;font-weight:600}
+.obNotes b{font:21px var(--mono);color:var(--spot)}
+.obNotes span{font:22px/1.45 var(--face);transition:opacity .3s}
+#stage .summary:not(.allNotes) .obNotes button[aria-pressed=false] span{opacity:.13}
+.obNotes [aria-pressed=true]{transform:translateY(-10px);box-shadow:inset 0 -4px var(--spot)}
+.findings .obImage{display:none}
+.design0 .obImage{inset:0 0 0 56%;opacity:.45;mask-image:linear-gradient(90deg,transparent,black)}
+.design0 .obKey{top:auto;bottom:17%;right:14%;background:#16120e}
+.design0 .obGraph{right:14%;background:#16120eda}
+.design0 .obNotes button{border:1px solid #aa8749;rotate:var(--angle);transform-origin:50% 120%}
+.design0 .obNotes i{height:54%}
+.design1{background:linear-gradient(90deg,transparent 46%,#73521d33 50%,#fff9 50.1%,transparent 54%),var(--paper)}
+.design1 .obHead{width:36%;left:9%;top:21%}
+.design1 .obKey{left:9%;right:auto;top:52%}
+.design1 .obRead{left:9%;bottom:33%;font-size:20px}
+.design1 .obImage{display:block;inset:70% 54% 15% 7%}
+.design1 .obGraph,.design1 .obNotes{inset:17% 9% 17% 54%;grid-template-columns:1fr 1fr}
+.design1 .obNotes{grid-template-columns:1fr;gap:0}
+.design1 .obNotes button{border-top:1px solid;justify-content:center;padding-left:70px}
+.design1 .obNotes b{position:absolute;left:5px;font-size:36px}
+.design2 .obHead{left:17%;width:43%}
+.design2 .obImage{inset:65% -4% 10% 59%;rotate:-7deg}
+.design2 .obGraph{inset:36% 7% 22% 17%;transform:rotate(-2deg);background:#1023c6eb;gap:0}
+.design2 .obGraph button{border:2px solid;letter-spacing:-.04em}
+.design2 .obRead{left:17%;bottom:14%}
+.design2 .obNotes{left:17%;gap:0}
+.design2 .obNotes button{border:2px solid;rotate:var(--angle);background:var(--paper)}
+.design2 .obNotes b{position:absolute;top:0;right:14px;font:bold 78px Arial;color:#eeff05}
+.design2 .obNotes i{order:-1}
+.design3 .obImage{inset:12% 62% 13% 0;mask-image:linear-gradient(90deg,black,transparent);background-size:500% 100%;opacity:.58}
+.design3 .obHead{width:30%;top:27%}
+.design3 .obGraph{inset:16% 8% 24% 43%;grid-template-columns:1fr 1fr}
+.design3 .obKey{left:8%;top:59%;right:auto}
+.design3 .obRead{left:47%;bottom:15%}
+.design3 .obNotes{inset:19% 9% 19% 42%;grid-template-columns:1fr;gap:12px}
+.design3 .obNotes button{padding-left:30%;justify-content:center;border-bottom:1px solid #ae85ff66}
+.design3 .obNotes i{position:absolute;inset:0 auto 0 0;width:26%;height:100%;clip-path:polygon(22% 0,100% 0,78% 100%,0 100%)}
+.design3 .obNotes b{position:absolute;right:4%;top:10%}
+.design4 .obImage{display:block;inset:64% 0 0;mask-image:linear-gradient(transparent,black)}
+.design4 .obHead{left:12%;width:50%}
+.design4 .obGraph{left:12%;gap:0}
+.design4 .obRead{bottom:20%;left:auto;right:9%;background:#f4ecd9ed;padding:4px}
+.design4 .obNotes{left:12%;bottom:29%}
+.design4 .obNotes button{border-left:1px solid;justify-content:center}
+.design4 .obNotes b{border:1px solid;padding:4px}
+.design5 .obImage{inset:17% 7% 73% 61%}
+.design5 .obHead{top:22%;width:31%}
+.design5 .obRead{background:#242520;color:#ffb781;bottom:33%;padding:10px;left:8%;font-size:20px}
+.design5 .obKey{top:49%;left:8%;right:auto}
+.design5 .obKey button,.design5 .obAll{background:#f7f7f0;box-shadow:0 5px #999;border:0}
+.design5 .obKey [aria-pressed=true]{transform:translateY(4px);box-shadow:0 1px #999;background:#272724;color:white}
+.design5 .obGraph{inset:30% 7% 24% 43%;background:#cbc9c1;box-shadow:inset 0 3px 12px #0003;padding:12px;gap:2px}
+.design5 .obGraph button{font-size:20px}
+.design5 .obGraph em{font-size:17px}
+.design5 .obNotes{inset:19% 7% 25% 44%;grid-template-columns:1fr;gap:13px}
+.design5 .obNotes button{padding-left:16%;background:#f3f2ec;box-shadow:0 6px #aaa;justify-content:center}
+.design5 .obNotes b{position:absolute;left:4%;font-size:29px}
+.design5 .obNotes [aria-pressed=true]{background:#222;color:white;transform:translateY(4px)}
+.design6 .obImage{inset:12% 0 45%;opacity:.32}
+.design6 .obHead{top:59%;width:49%}
+.design6 .obGraph{inset:15% 8% 46%;background:#10263bb5}
+.design6 .obKey{top:60%}
+.design6 .obRead{left:auto;right:8%;bottom:22%}
+.design6 .obNotes{inset:14% 8% 43%;gap:10px;border-block:9px dashed #eed59f}
+.design6 .obNotes button{padding:9px}
+.design6 .obNotes b{display:none}
+.design6 .obAll{position:absolute;left:126%;top:5%;width:150px}
+.design7 .obImage{inset:13% 53% 10% 0;background:var(--dusk) center/cover;opacity:.6;mask-image:linear-gradient(90deg,black,transparent)}
+.design7 .obHead{width:36%;top:26%}
+.design7 .obKey{left:8%;right:auto;top:54%}
+.design7 .obRead{bottom:27%}
+.design7 .obGraph{inset:16% 8% 17% 49%;grid-template-columns:1fr;gap:0}
+.design7 .obGraph button{flex-direction:row;justify-content:space-between;border-top:0}
+.design7 .obGraph svg{height:100%;width:45%}
+.design7 .obNotes{inset:19% 8% 18% 49%;grid-template-columns:1fr}
+.design7 .obNotes button{justify-content:center;padding-left:100px;border-bottom:1px solid #f96a47}
+.design7 .obNotes b{position:absolute;left:6px;font:62px var(--song)}
+.findings:is(.design3,.design7) .obImage{display:block}
+.design8{background:radial-gradient(#2734c321 1px,transparent 1px) 0 0/17px 17px,var(--paper)}
+.design8 .obImage{inset:15% 40% 70% 50%;background-size:500% 100%;mix-blend-mode:multiply}
+.design8 .obHead{width:41%}
+.design8 .obGraph{gap:0;border:2px solid;border-radius:9px;background:#fff}
+.design8 .obGraph button{border:1px dashed}
+.design8 .obGraph button[aria-pressed=true]:after{content:'';position:absolute;bottom:2%;width:72%;height:21%;border:3px solid var(--spot);border-radius:50%;rotate:-5deg}
+.design8 .obNotes button{background:white;rotate:var(--angle);box-shadow:0 4px 15px #16235e22;border:1px solid #2734c34d}
+.design8 .obNotes b{position:absolute;right:7%;top:4%;border:2px solid;border-radius:50%;padding:7px}
+.design8 .obNotes i{background-size:500% 130%}
+.findings:is(.design0,.design2,.design4,.design8) .obAll{position:absolute;left:107%;top:0;width:160px}
+#printBook :is(.obAll,.obRead,[data-gap]){display:none}
+#printBook .obGraph g{opacity:1}
+@media(prefers-reduced-motion:reduce){.obGraph g,.obNotes button,.obNotes span{transition:none}}
+.obGuide{opacity:0;stroke-dasharray:4 2;color:var(--spot)}
+.guiding .obGuide{opacity:1}
+.obKey button{font-size:17px;padding:10px}
+.obRead{font-size:21px}
+.design2 .obRead{bottom:13%}
+.design2 .obHead{width:42%;top:14.5%}
+.design2 .obGraph{top:38%}
+.design2 .obNotes button{rotate:0deg;background:transparent;border:0;border-top:8px solid}
+.design2 .obNotes button:nth-child(2){translate:0 36px}
+.design2 .obNotes b{-webkit-text-stroke:2px #1023c6}
+.design0 .obNotes{top:34%;right:15%}
+.design0 .obNotes i,.design6 .obNotes i,.design8 .obNotes i{background-size:500% auto}
+.design4 .obNotes{top:35%}
+.design4 .obNotes button:nth-child(2){translate:0 40px}
+.design4 .obNotes button:nth-child(3){translate:0 -22px}
+.design4 .obNotes b{position:absolute;top:6%;writing-mode:vertical-rl;background:var(--spot);color:white}
+.design4 .obNotes strong{margin-top:34px}
+.design5 .obKey{top:53%}
+.design5 .obRead{bottom:29%}
+.design5 .obGraph em{font-size:16px;white-space:nowrap}
+.design5 .obGraph svg{height:70%}
+.design6 .obHead{width:46%}
+.design6 .obNotes i{height:50%}
+.design7 .obGraph svg{max-width:none;width:50%}
+.design7 .obNotes button{border-bottom:0}
+.design7 .obNotes button:after{content:'';position:absolute;inset:auto 0 0 0;height:3px;background:var(--spot);clip-path:polygon(0 50%,78% 0,100% 80%)}
+.design7 .obNotes button[aria-pressed=true]{box-shadow:none;background:linear-gradient(90deg,#bd280830,transparent)}
+.design8 .obGraph{top:37%}
+.design8 .obNotes button{border-radius:2px;rotate:0deg}
+.design8 .obNotes button:before{content:'';position:absolute;top:-11px;left:35%;width:110px;height:26px;background:#e8debec9;rotate:-5deg}
+.design8 .obNotes i{mix-blend-mode:multiply}
+#stage .summary:not(.allNotes) .obNotes button[aria-pressed=false] span{opacity:.38}
+#printBook .obGraph .obGuide,#printBook [data-guide]{display:none}
+@media print{.obNotes button{transform:none!important}.obGraph button{break-inside:avoid}}
+/* Keep longer research captions clear of the ruled evidence grid. */
+.observatory.design8 .obHead{top:15%;width:42%}
+body .observatory.design8 .obHead h2{font-size:43px!important}
+body .observatory.design8 .obHead p{margin-top:9px;font-size:21px!important}
+.observatory.design8 .obGraph{top:39%}
+.obRead button.obMode{border-radius:2px;font:18px var(--face);width:auto;white-space:nowrap;padding:0 12px}
+.obRead .obMode[aria-pressed=true]{background:var(--spot);color:var(--paper)!important}
+.obRead output{font-size:19px;white-space:nowrap}
+.obDelta,#printBook .obMode{display:none}
+.obDelta{font:19px var(--face);color:var(--spot)}
+.obGraph button{transition:transform .46s var(--fast),opacity .38s,background .36s}
+.design0 .obGraph{perspective:1100px}
+.design0 .obGraph button{background:linear-gradient(90deg,#bc984611,transparent 45%,#130d0799);border-inline:1px solid #d7b45e52}
+.obInspect .design0 .obGraph button[aria-pressed=false]{transform:rotateY(48deg);opacity:.55}
+.obInspect .design0 .obGraph button[aria-pressed=true]{transform:translateZ(75px);background:#30220e;border-color:#ffdf91}
+.design1 .obMode{border:2px solid var(--spot);color:var(--spot);rotate:-3deg}
+.design1 .flyleaf:before{content:"";position:absolute;left:49.65%;width:10px;top:18%;height:64%;background:radial-gradient(ellipse at center,#3d2719 28%,transparent 40%) center/100% 25%;border-inline:1px solid #6b471e44}
+.obInspect .design1 .obDelta{display:block;position:absolute;right:3%;top:12%;border-bottom:2px solid;rotate:-9deg}
+.obInspect .design2 .obGraph{grid-template-columns:1fr;transform:none;gap:0;background:#f8f4df;color:#152276;--a:#152276;--b:#152276;--spot:#ba2f17}
+.obInspect .design2 .obGraph button{flex-direction:row;justify-content:space-around;border:0;border-bottom:1px solid}
+.obInspect .design2 .obGraph svg{display:none}
+.obInspect .design2 .obDelta{display:block}
+.obInspect .design3{--paper:#f0eef7;--fg:#25133a;--a:#065571;--b:#72209b;--spot:#72209b}
+.obInspect .design3 .obImage{opacity:.13}
+.obInspect .design4 .obImage{opacity:0}
+.obInspect .design4 .obGraph svg g:is(.ink0,.ink1) path[opacity]{display:none}
+.obInspect .design4 .obGraph svg g:is(.ink0,.ink1){opacity:1}
+.design5 .obRead{font-size:17px;gap:5px}
+.design5 .obRead output{font-size:17px}
+.obInspect .design5 .obGraph button:not([aria-pressed=true]){opacity:.48}
+.obInspect .design5 .obGraph button[aria-pressed=true]{outline:2px solid var(--spot);background:#fffef5}
+.obInspect .design5 .obGuide{opacity:1}
+.obInspect .design6 .obGraph{grid-template-columns:1fr 1fr;border-block:6px dashed #ffda9c}
+.obInspect .design6 .obGraph button:not(.pinned,[aria-pressed=true]){display:none}
+.obInspect .design6 .obGraph button.pinned{order:-1!important;background:#101b2ddb}
+.obInspect .design6 .obGraph button.pinned:before{content:"已钉住";position:absolute;left:4%;top:7%;font-size:15px;color:var(--spot)}
+.obInspect .design7 .obGraph button[aria-pressed=false]{opacity:.35}
+.obInspect .design7 .obGraph button[aria-pressed=true]{background:radial-gradient(circle at center,#c31a0a 0 49px,transparent 50px);transform:scale(1.06)}
+.obInspect .design7 .obGraph button[aria-pressed=true] .ink1{color:#ffc671}
+.obInspect .design8 .obDelta{display:block;position:absolute;right:8%;top:21%;rotate:-6deg;border:2px solid;border-radius:50%;padding:5px 9px}
+.obInspect .design8 .obGraph button{background:linear-gradient(115deg,#e5eaff88,white)}
+.obInspect .design8 .obGraph .ink1{opacity:1}
+@media(prefers-reduced-motion:reduce){.obGraph button{transition:none}}

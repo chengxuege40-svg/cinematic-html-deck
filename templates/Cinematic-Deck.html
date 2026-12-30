@@ -2076,6 +2076,594 @@ body:not([data-theme="7"]) .metric .metricBox .dial{opacity:.12}
 
 .index .beamTorchBtn{display:none}
 
+.interlude{position:absolute;inset:0;overflow:hidden;background:var(--paper);color:var(--type);isolation:isolate}
+.interlude i{display:block;background:var(--panorama) var(--crop) center/500% 100%;height:100%}
+.interlude>div:not(.writing),.interlude strong{position:absolute;z-index:-1}
+.interlude .writing{position:absolute;top:49%;transform:translateY(-50%);left:10%;width:48%;max-height:68%;overflow:auto;scrollbar-width:thin}
+.interlude small{font:20px var(--face);letter-spacing:.15em;color:var(--spot)}
+.interlude h2{font:var(--weight) var(--pt)/1.18 var(--face)!important;margin:24px 0;text-wrap:balance}
+.interlude p{font:24px/1.65 var(--face);text-wrap:pretty}
+.returns{margin-top:29px;display:flex;flex-wrap:wrap;gap:8px}
+.returns button{font-size:17px;padding:10px;border-block:1px solid currentColor;max-width:46%}
+.returns button span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.returns button b{font:14px var(--mono);color:var(--spot)}
+.returns button:is(:hover,:focus-visible){color:var(--paper)!important;background:var(--type)}
+.returns button:hover b{color:inherit}
+.set0{--paper:#110f0a;--type:#f8ebcb;--spot:#e8bc6b}
+.triptych{inset:13% 7% 18% 55%;display:flex;gap:11px;perspective:900px}
+.triptych i{flex:1;border:1px solid #ba9457;transform:translateY(calc((var(--j) - 1)*35px)) rotateY(-12deg);background-size:840% 100%;box-shadow:inset 0 0 36px #150900}
+.set0 .writing{width:41%;font-family:var(--song)}
+.set0 .returns button{border:1px solid #c3a060;border-radius:50px}
+.set1{--paper:#f7edda;--type:#221914;--spot:#b72913;background:linear-gradient(90deg,#ecdcc1,transparent 46%,#54301b33 49.9%,#fff8 50%,transparent 54%),var(--paper)}
+.frontis{inset:18% 56% 18% 10%;border:1px solid;padding:11px}
+.frontis strong{right:-20px;bottom:-16px;background:#ac210f;color:white;padding:14px;font:32px var(--song);z-index:1;rotate:-4deg}
+.set1 .writing{left:55%;width:36%}
+.set2{--paper:#0925d2;--type:#fff;--spot:#efff00}
+.set2>strong{font:900 480px/.9 Arial;color:#efff00;right:6%;top:15%;letter-spacing:-.09em}
+.rip{inset:47% -3% 11% 54%;rotate:-9deg;clip-path:polygon(0 3%,38% 0,41% 4%,64% 1%,100% 4%,100% 91%,65% 96%,42% 94%,0 100%)}
+.set2 .writing{left:17%;width:39%}
+.set2 .returns button{border:2px solid;rotate:-3deg}
+.set3{--paper:#0d0b18;--type:#f8edff;--spot:#c99eff}
+.splitRay{inset:12% 0 15% 52%;display:flex;transform:skew(-17deg);gap:9px}
+.splitRay i{width:32%;background-size:860% 100%;mask-image:linear-gradient(transparent,#000 18% 82%,transparent)}
+.splitRay i:nth-child(2){transform:scaleY(-1)}
+.set3 .writing{left:8%;width:42%}
+.set4{--paper:#eeead9;--type:#123e37;--spot:#a42711}
+.rangeView{inset:41% 0 0}
+.rangeView i{background-size:100% 100%;mask-image:linear-gradient(transparent,#000 44%)}
+.set4 .writing{top:34%;left:16%;width:72%;text-align:center}
+.set4 .returns,.set6 .returns{justify-content:center}
+.set5{--paper:#dfdbd0;--type:#191a18;--spot:#c12d07}
+.rack{inset:15% 7% 24%;display:flex;gap:12px;align-items:flex-end}
+.rack strong{position:static;font:bold 134px/1 Arial;background:#242423;color:#ff541d;padding:15px}
+.rack i{height:100%;width:24%;margin-left:auto;border:8px solid #b3afa6}
+.rack i:last-child{width:7%;margin:0}
+.set5 .writing{left:8%;top:35%;width:47%}
+.set5 .returns button{border:0;background:#f5f3eb;box-shadow:0 4px #9e9b91}
+.set6{--paper:#101c28;--type:#ffeed2;--spot:#ffb069}
+.scope{inset:11% 0 49%}
+.scope i{background-size:100% 150%;background-position:center}
+.set6 .writing{top:67%;width:86%;left:7%;text-align:center}
+.set6 h2,.set4 h2{font-size:min(var(--pt),55px)!important;margin:10px 0}
+.set6 .returns{margin-top:10px}
+.set7{--paper:#170201;--type:#ffeac2;--spot:#ff9f53}
+.orbit{width:690px;height:690px;right:-1%;top:7%;border-radius:50%;overflow:hidden;background:#be1206}
+.orbit i{background:var(--plume) center/cover;mix-blend-mode:multiply}
+.set7 .writing{width:43%}
+.set8{--paper:#faf9f0;--type:#15228c;--spot:#b53525;background:radial-gradient(#202db21f 1px,transparent 1px) 0 0/18px 18px,var(--paper)}
+.proof{inset:20% 10% 22% 57%;rotate:5deg;border:2px solid;padding:12px;background:white;box-shadow:6px 9px #161d7c20}
+.proof:before{content:'';position:absolute;width:160px;height:39px;background:#e3d5adbb;top:-15px;left:33%;rotate:-11deg}
+.proof strong{bottom:6%;left:-7%;border:3px solid;border-radius:50%;color:#b53525;font:italic 47px var(--song);padding:8px 17px;rotate:-18deg;z-index:1}
+.set8 .writing{width:43%}
+.set8 .returns button{border:2px dashed}
+.quote .interlude i{background-position-y:65%}
+.end .interlude i{filter:sepia(.32)}
+@media print{.returns{display:none}.interlude .writing{overflow:visible}}
+body #board .interlude .writing :is(h2,p),body #printBook .interlude .writing :is(h2,p){color:var(--type)!important;opacity:1!important}
+.interlude .writing p{font-size:23px!important}
+.set5 .rack strong{position:absolute;bottom:0;left:53%;font-size:72px}
+.set5 .writing{top:46%}
+.set5 .rack i:last-child{margin-left:10px}
+.set7 .orbit i{mix-blend-mode:normal;filter:contrast(1.28);background-position:right}
+.end .triptych{inset:18% 5% 17% 56%;transform:rotate(-7deg)}
+.end .triptych i{transform:rotate(calc((var(--j) - 1)*13deg));transform-origin:50% 105%}
+.end .frontis{border-radius:50%;overflow:hidden;aspect-ratio:1;height:auto}
+.end .set2>strong{color:transparent;-webkit-text-stroke:4px #efff00}
+.end .splitRay{transform:skew(17deg);right:4%}
+.end .rangeView{transform:scaleX(-1)}
+.end .scope i{background-position:bottom}
+.end .proof{rotate:-6deg}
+.end .rack{transform:scaleY(-1)}
+.end .rack strong{transform:scaleY(-1)}
+.set8 .writing h2{text-decoration:underline;text-decoration-color:#224adc38;text-underline-offset:.12em;text-decoration-thickness:6px}
+body[data-theme="2"] .cover .poster h1{transform:rotate(-5deg);font-weight:950;letter-spacing:-.05em}
+body[data-theme="1"] .cover .poster h1{border-block:2px solid;padding-block:18px;width:fit-content}
+body[data-theme="6"] .cover .poster h1{text-shadow:0 2px #fff9;font-family:var(--song);letter-spacing:.08em}
+body[data-theme="5"] .cover .poster h1{border-left:14px solid #d32d08;padding-left:26px}
+body[data-theme="8"] .cover .poster h1{width:fit-content;border-bottom:4px dashed #fff9;padding-bottom:12px}
+
+/* Paired readings and takeaways. Reserve the outer rails for the live controls. */
+:is(.observatory,.findings){position:absolute;inset:0;isolation:isolate;overflow:hidden;background:var(--paper);color:var(--fg);font-family:var(--face);--a:var(--fg);--b:var(--spot)}
+.design0{--paper:#16120e;--fg:#fff4d6;--spot:#e6b55b}
+.design1{--paper:#f8eed9;--fg:#27231d;--spot:#a51d11}
+.design2{--paper:#1023c6;--fg:white;--spot:#eeff05}
+.design3{--paper:#0e0a1b;--fg:#f6ebff;--spot:#e0a2ff;--a:#87eaf8}
+.design4{--paper:#f4ecd9;--fg:#153d37;--spot:#962711;--a:#127363}
+.design5{--paper:#dddcd4;--fg:#1a1a1a;--spot:#b12909}
+.design6{--paper:#10263b;--fg:#fff6d5;--spot:#ffad69;--a:#8fdee8}
+.design7{--paper:#1c0503;--fg:#ffe4b2;--spot:#ff7252}
+.design8{--paper:#fffef8;--fg:#18239c;--spot:#b42b1e}
+.obHead,.obKey,.obRead,.obGraph,.obImage,.obNotes{position:absolute}
+.obHead{left:8%;top:17%;width:60%}
+body .screen-layer .obHead h2{font:var(--weight) 48px/1.2 var(--face)!important;color:var(--fg)!important;text-wrap:balance}
+body .screen-layer .obHead p{font:22px/1.5 var(--face)!important;margin-top:15px;color:var(--fg)!important}
+.obImage{inset:0;z-index:-1;background:var(--panorama) center/100% 100%;pointer-events:none}
+.obKey,.obRead{display:flex;align-items:center;gap:10px;z-index:2}
+.obKey{right:8%;top:19%}
+.obKey button,.obAll{font-size:18px;padding:10px 14px;border:1px solid currentColor}
+.obAll{margin-top:22px}
+.obKey [data-step="0"],.ink0{color:var(--a)}
+.obKey [data-step="1"],.ink1{color:var(--b)}
+.obKey [aria-pressed=true],.obAll[aria-pressed=true]{box-shadow:inset 0 -4px currentColor}
+.obRead{bottom:17%;left:8%;font:23px var(--face)}
+.obRead button{width:48px;height:46px;border:1px solid;border-radius:100%;font:32px serif}
+.obGraph{inset:35% 8% 28%;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:16px}
+.obGraph button{display:flex;flex-direction:column;gap:8px;font-size:23px;border-block:1px solid color-mix(in srgb,currentColor 30%,transparent);min-height:0;position:relative}
+.obGraph button[aria-pressed=true]{border-color:var(--spot);background:color-mix(in srgb,var(--spot) 9%,transparent)}
+.obGraph svg{width:95%;max-width:290px;height:56%;stroke:none;fill:currentColor;overflow:visible}
+.obGraph em{font:21px var(--mono)}
+.obGraph g{transition:opacity .35s}
+[data-step="0"] .obGraph g.ink1,[data-step="1"] .obGraph g.ink0{opacity:.44}
+:is(.observatory,.findings) button:is(:hover,:focus-visible){color:var(--spot)!important;outline:2px solid var(--spot);outline-offset:2px}
+.obNotes{inset:37% 9% 19%;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:24px}
+.obNotes button{flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;position:relative;padding:20px;min-height:0;transition:transform .45s,background .4s}
+.obNotes i{display:block;background:var(--panorama) var(--pos) center/500% 100%;width:100%;height:44%;flex-shrink:1;min-height:0}
+.obNotes strong{font-size:31px;line-height:1.25;font-weight:600}
+.obNotes b{font:21px var(--mono);color:var(--spot)}
+.obNotes span{font:22px/1.45 var(--face);transition:opacity .3s}
+#stage .summary:not(.allNotes) .obNotes button[aria-pressed=false] span{opacity:.13}
+.obNotes [aria-pressed=true]{transform:translateY(-10px);box-shadow:inset 0 -4px var(--spot)}
+.findings .obImage{display:none}
+.design0 .obImage{inset:0 0 0 56%;opacity:.45;mask-image:linear-gradient(90deg,transparent,black)}
+.design0 .obKey{top:auto;bottom:17%;right:14%;background:#16120e}
+.design0 .obGraph{right:14%;background:#16120eda}
+.design0 .obNotes button{border:1px solid #aa8749;rotate:var(--angle);transform-origin:50% 120%}
+.design0 .obNotes i{height:54%}
+.design1{background:linear-gradient(90deg,transparent 46%,#73521d33 50%,#fff9 50.1%,transparent 54%),var(--paper)}
+.design1 .obHead{width:36%;left:9%;top:21%}
+.design1 .obKey{left:9%;right:auto;top:52%}
+.design1 .obRead{left:9%;bottom:33%;font-size:20px}
+.design1 .obImage{display:block;inset:70% 54% 15% 7%}
+.design1 .obGraph,.design1 .obNotes{inset:17% 9% 17% 54%;grid-template-columns:1fr 1fr}
+.design1 .obNotes{grid-template-columns:1fr;gap:0}
+.design1 .obNotes button{border-top:1px solid;justify-content:center;padding-left:70px}
+.design1 .obNotes b{position:absolute;left:5px;font-size:36px}
+.design2 .obHead{left:17%;width:43%}
+.design2 .obImage{inset:65% -4% 10% 59%;rotate:-7deg}
+.design2 .obGraph{inset:36% 7% 22% 17%;transform:rotate(-2deg);background:#1023c6eb;gap:0}
+.design2 .obGraph button{border:2px solid;letter-spacing:-.04em}
+.design2 .obRead{left:17%;bottom:14%}
+.design2 .obNotes{left:17%;gap:0}
+.design2 .obNotes button{border:2px solid;rotate:var(--angle);background:var(--paper)}
+.design2 .obNotes b{position:absolute;top:0;right:14px;font:bold 78px Arial;color:#eeff05}
+.design2 .obNotes i{order:-1}
+.design3 .obImage{inset:12% 62% 13% 0;mask-image:linear-gradient(90deg,black,transparent);background-size:500% 100%;opacity:.58}
+.design3 .obHead{width:30%;top:27%}
+.design3 .obGraph{inset:16% 8% 24% 43%;grid-template-columns:1fr 1fr}
+.design3 .obKey{left:8%;top:59%;right:auto}
+.design3 .obRead{left:47%;bottom:15%}
+.design3 .obNotes{inset:19% 9% 19% 42%;grid-template-columns:1fr;gap:12px}
+.design3 .obNotes button{padding-left:30%;justify-content:center;border-bottom:1px solid #ae85ff66}
+.design3 .obNotes i{position:absolute;inset:0 auto 0 0;width:26%;height:100%;clip-path:polygon(22% 0,100% 0,78% 100%,0 100%)}
+.design3 .obNotes b{position:absolute;right:4%;top:10%}
+.design4 .obImage{display:block;inset:64% 0 0;mask-image:linear-gradient(transparent,black)}
+.design4 .obHead{left:12%;width:50%}
+.design4 .obGraph{left:12%;gap:0}
+.design4 .obRead{bottom:20%;left:auto;right:9%;background:#f4ecd9ed;padding:4px}
+.design4 .obNotes{left:12%;bottom:29%}
+.design4 .obNotes button{border-left:1px solid;justify-content:center}
+.design4 .obNotes b{border:1px solid;padding:4px}
+.design5 .obImage{inset:17% 7% 73% 61%}
+.design5 .obHead{top:22%;width:31%}
+.design5 .obRead{background:#242520;color:#ffb781;bottom:33%;padding:10px;left:8%;font-size:20px}
+.design5 .obKey{top:49%;left:8%;right:auto}
+.design5 .obKey button,.design5 .obAll{background:#f7f7f0;box-shadow:0 5px #999;border:0}
+.design5 .obKey [aria-pressed=true]{transform:translateY(4px);box-shadow:0 1px #999;background:#272724;color:white}
+.design5 .obGraph{inset:30% 7% 24% 43%;background:#cbc9c1;box-shadow:inset 0 3px 12px #0003;padding:12px;gap:2px}
+.design5 .obGraph button{font-size:20px}
+.design5 .obGraph em{font-size:17px}
+.design5 .obNotes{inset:19% 7% 25% 44%;grid-template-columns:1fr;gap:13px}
+.design5 .obNotes button{padding-left:16%;background:#f3f2ec;box-shadow:0 6px #aaa;justify-content:center}
+.design5 .obNotes b{position:absolute;left:4%;font-size:29px}
+.design5 .obNotes [aria-pressed=true]{background:#222;color:white;transform:translateY(4px)}
+.design6 .obImage{inset:12% 0 45%;opacity:.32}
+.design6 .obHead{top:59%;width:49%}
+.design6 .obGraph{inset:15% 8% 46%;background:#10263bb5}
+.design6 .obKey{top:60%}
+.design6 .obRead{left:auto;right:8%;bottom:22%}
+.design6 .obNotes{inset:14% 8% 43%;gap:10px;border-block:9px dashed #eed59f}
+.design6 .obNotes button{padding:9px}
+.design6 .obNotes b{display:none}
+.design6 .obAll{position:absolute;left:126%;top:5%;width:150px}
+.design7 .obImage{inset:13% 53% 10% 0;background:var(--dusk) center/cover;opacity:.6;mask-image:linear-gradient(90deg,black,transparent)}
+.design7 .obHead{width:36%;top:26%}
+.design7 .obKey{left:8%;right:auto;top:54%}
+.design7 .obRead{bottom:27%}
+.design7 .obGraph{inset:16% 8% 17% 49%;grid-template-columns:1fr;gap:0}
+.design7 .obGraph button{flex-direction:row;justify-content:space-between;border-top:0}
+.design7 .obGraph svg{height:100%;width:45%}
+.design7 .obNotes{inset:19% 8% 18% 49%;grid-template-columns:1fr}
+.design7 .obNotes button{justify-content:center;padding-left:100px;border-bottom:1px solid #f96a47}
+.design7 .obNotes b{position:absolute;left:6px;font:62px var(--song)}
+.findings:is(.design3,.design7) .obImage{display:block}
+.design8{background:radial-gradient(#2734c321 1px,transparent 1px) 0 0/17px 17px,var(--paper)}
+.design8 .obImage{inset:15% 40% 70% 50%;background-size:500% 100%;mix-blend-mode:multiply}
+.design8 .obHead{width:41%}
+.design8 .obGraph{gap:0;border:2px solid;border-radius:9px;background:#fff}
+.design8 .obGraph button{border:1px dashed}
+.design8 .obGraph button[aria-pressed=true]:after{content:'';position:absolute;bottom:2%;width:72%;height:21%;border:3px solid var(--spot);border-radius:50%;rotate:-5deg}
+.design8 .obNotes button{background:white;rotate:var(--angle);box-shadow:0 4px 15px #16235e22;border:1px solid #2734c34d}
+.design8 .obNotes b{position:absolute;right:7%;top:4%;border:2px solid;border-radius:50%;padding:7px}
+.design8 .obNotes i{background-size:500% 130%}
+.findings:is(.design0,.design2,.design4,.design8) .obAll{position:absolute;left:107%;top:0;width:160px}
+#printBook :is(.obAll,.obRead,[data-gap]){display:none}
+#printBook .obGraph g{opacity:1}
+@media(prefers-reduced-motion:reduce){.obGraph g,.obNotes button,.obNotes span{transition:none}}
+.obGuide{opacity:0;stroke-dasharray:4 2;color:var(--spot)}
+.guiding .obGuide{opacity:1}
+.obKey button{font-size:17px;padding:10px}
+.obRead{font-size:21px}
+.design2 .obRead{bottom:13%}
+.design2 .obHead{width:42%;top:14.5%}
+.design2 .obGraph{top:38%}
+.design2 .obNotes button{rotate:0deg;background:transparent;border:0;border-top:8px solid}
+.design2 .obNotes button:nth-child(2){translate:0 36px}
+.design2 .obNotes b{-webkit-text-stroke:2px #1023c6}
+.design0 .obNotes{top:34%;right:15%}
+.design0 .obNotes i,.design6 .obNotes i,.design8 .obNotes i{background-size:500% auto}
+.design4 .obNotes{top:35%}
+.design4 .obNotes button:nth-child(2){translate:0 40px}
+.design4 .obNotes button:nth-child(3){translate:0 -22px}
+.design4 .obNotes b{position:absolute;top:6%;writing-mode:vertical-rl;background:var(--spot);color:white}
+.design4 .obNotes strong{margin-top:34px}
+.design5 .obKey{top:53%}
+.design5 .obRead{bottom:29%}
+.design5 .obGraph em{font-size:16px;white-space:nowrap}
+.design5 .obGraph svg{height:70%}
+.design6 .obHead{width:46%}
+.design6 .obNotes i{height:50%}
+.design7 .obGraph svg{max-width:none;width:50%}
+.design7 .obNotes button{border-bottom:0}
+.design7 .obNotes button:after{content:'';position:absolute;inset:auto 0 0 0;height:3px;background:var(--spot);clip-path:polygon(0 50%,78% 0,100% 80%)}
+.design7 .obNotes button[aria-pressed=true]{box-shadow:none;background:linear-gradient(90deg,#bd280830,transparent)}
+.design8 .obGraph{top:37%}
+.design8 .obNotes button{border-radius:2px;rotate:0deg}
+.design8 .obNotes button:before{content:'';position:absolute;top:-11px;left:35%;width:110px;height:26px;background:#e8debec9;rotate:-5deg}
+.design8 .obNotes i{mix-blend-mode:multiply}
+#stage .summary:not(.allNotes) .obNotes button[aria-pressed=false] span{opacity:.38}
+#printBook .obGraph .obGuide,#printBook [data-guide]{display:none}
+@media print{.obNotes button{transform:none!important}.obGraph button{break-inside:avoid}}
+/* Keep longer research captions clear of the ruled evidence grid. */
+.observatory.design8 .obHead{top:15%;width:42%}
+body .observatory.design8 .obHead h2{font-size:43px!important}
+body .observatory.design8 .obHead p{margin-top:9px;font-size:21px!important}
+.observatory.design8 .obGraph{top:39%}
+.obRead button.obMode{border-radius:2px;font:18px var(--face);width:auto;white-space:nowrap;padding:0 12px}
+.obRead .obMode[aria-pressed=true]{background:var(--spot);color:var(--paper)!important}
+.obRead output{font-size:19px;white-space:nowrap}
+.obDelta,#printBook .obMode{display:none}
+.obDelta{font:19px var(--face);color:var(--spot)}
+.obGraph button{transition:transform .46s var(--fast),opacity .38s,background .36s}
+.design0 .obGraph{perspective:1100px}
+.design0 .obGraph button{background:linear-gradient(90deg,#bc984611,transparent 45%,#130d0799);border-inline:1px solid #d7b45e52}
+.obInspect .design0 .obGraph button[aria-pressed=false]{transform:rotateY(48deg);opacity:.55}
+.obInspect .design0 .obGraph button[aria-pressed=true]{transform:translateZ(75px);background:#30220e;border-color:#ffdf91}
+.design1 .obMode{border:2px solid var(--spot);color:var(--spot);rotate:-3deg}
+.design1 .flyleaf:before{content:"";position:absolute;left:49.65%;width:10px;top:18%;height:64%;background:radial-gradient(ellipse at center,#3d2719 28%,transparent 40%) center/100% 25%;border-inline:1px solid #6b471e44}
+.obInspect .design1 .obDelta{display:block;position:absolute;right:3%;top:12%;border-bottom:2px solid;rotate:-9deg}
+.obInspect .design2 .obGraph{grid-template-columns:1fr;transform:none;gap:0;background:#f8f4df;color:#152276;--a:#152276;--b:#152276;--spot:#ba2f17}
+.obInspect .design2 .obGraph button{flex-direction:row;justify-content:space-around;border:0;border-bottom:1px solid}
+.obInspect .design2 .obGraph svg{display:none}
+.obInspect .design2 .obDelta{display:block}
+.obInspect .design3{--paper:#f0eef7;--fg:#25133a;--a:#065571;--b:#72209b;--spot:#72209b}
+.obInspect .design3 .obImage{opacity:.13}
+.obInspect .design4 .obImage{opacity:0}
+.obInspect .design4 .obGraph svg g:is(.ink0,.ink1) path[opacity]{display:none}
+.obInspect .design4 .obGraph svg g:is(.ink0,.ink1){opacity:1}
+.design5 .obRead{font-size:17px;gap:5px}
+.design5 .obRead output{font-size:17px}
+.obInspect .design5 .obGraph button:not([aria-pressed=true]){opacity:.48}
+.obInspect .design5 .obGraph button[aria-pressed=true]{outline:2px solid var(--spot);background:#fffef5}
+.obInspect .design5 .obGuide{opacity:1}
+.obInspect .design6 .obGraph{grid-template-columns:1fr 1fr;border-block:6px dashed #ffda9c}
+.obInspect .design6 .obGraph button:not(.pinned,[aria-pressed=true]){display:none}
+.obInspect .design6 .obGraph button.pinned{order:-1!important;background:#101b2ddb}
+.obInspect .design6 .obGraph button.pinned:before{content:"已钉住";position:absolute;left:4%;top:7%;font-size:15px;color:var(--spot)}
+.obInspect .design7 .obGraph button[aria-pressed=false]{opacity:.35}
+.obInspect .design7 .obGraph button[aria-pressed=true]{background:radial-gradient(circle at center,#c31a0a 0 49px,transparent 50px);transform:scale(1.06)}
+.obInspect .design7 .obGraph button[aria-pressed=true] .ink1{color:#ffc671}
+.obInspect .design8 .obDelta{display:block;position:absolute;right:8%;top:21%;rotate:-6deg;border:2px solid;border-radius:50%;padding:5px 9px}
+.obInspect .design8 .obGraph button{background:linear-gradient(115deg,#e5eaff88,white)}
+.obInspect .design8 .obGraph .ink1{opacity:1}
+@media(prefers-reduced-motion:reduce){.obGraph button{transition:none}}
+
+/* Each proscenium is framed inside the existing 1440-unit stage. */
+.exhibit{position:absolute;inset:0;isolation:isolate;overflow:hidden;background:var(--paper);color:var(--fg);font-family:var(--face);--rule:color-mix(in srgb,var(--fg) 25%,transparent);--wash:color-mix(in srgb,var(--spot) 10%,var(--paper))}
+.exhibit :is(button,strong,span,p,i,b){overflow-wrap:anywhere}
+.exhibit button{color:inherit;transition:background .32s,color .25s,transform .44s var(--fast),opacity .35s}
+.exhibit button:is(:hover,:focus-visible){outline:2px solid var(--spot);outline-offset:3px;color:var(--fg)!important}
+.xTitle,.xArt,.xNumber,.xPair,.xFolio,.xLedger,.xChoice,.xLight{position:absolute}
+.xTitle{left:8%;width:34%;top:25%;z-index:1}
+body .exhibit .xTitle h2{font:var(--weight) 57px/1.22 var(--face)!important;color:var(--fg)!important;text-wrap:balance;letter-spacing:-.02em}
+body .exhibit .xTitle p{font:24px/1.55 var(--face)!important;margin-top:21px;color:var(--fg)!important;text-wrap:pretty}
+.xPick{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.xPick button,.xReveal,.xJog button{font-size:19px;border:1px solid var(--rule);padding:11px 20px}
+.xPick button[aria-pressed=true],.exhibit .xReveal[aria-pressed=true]{background:var(--spot);color:var(--paper)!important}
+.xArt{inset:0;pointer-events:none;z-index:-2}
+.xFolio{display:none;pointer-events:none}
+.xNumber{inset:13% 6% 16% 43%;display:grid;place-items:center;isolation:isolate}
+.xEtch{position:absolute;inset:0;width:100%;height:100%;color:var(--spot);z-index:-1}
+.xValue{display:flex;align-items:baseline;gap:14px;line-height:1;white-space:nowrap}
+.xValue strong{font:500 min(var(--size,250px),calc(690px / var(--chars)))/.95 var(--face);letter-spacing:-.05em}
+.xValue small{font:30px var(--face)}
+.xCaption{position:absolute;top:77%;font-size:24px;letter-spacing:.12em}
+.xPair{display:none;gap:20px;left:8%;bottom:20%;font-size:20px}
+.xPair button{display:flex;flex-flow:column;align-items:flex-start;border-left:2px solid var(--spot);padding-left:16px}
+.xPair b{font:27px var(--mono)}
+.xLedger{inset:19% 8% 20% 45%;display:grid;grid-template-rows:repeat(var(--lines),minmax(0,1fr))}
+.xLedger .xRow{display:grid;grid-template-columns:18% 54% 24%;gap:2%;text-align:left;align-items:center;justify-content:stretch;border-top:1px solid var(--rule);font-size:24px;padding:0 16px;position:relative;min-height:0}
+.xLedger .xRow:last-child{border-bottom:1px solid var(--rule)}
+.xLedger i{color:var(--spot);font:22px var(--mono)}
+.xLedger strong{font-weight:550}
+.xLedger span{font-size:21px}
+.x-scan .xLedger span{text-align:right}
+.x-refs .xLedger .xRow{grid-template-columns:10% 22% 64%}
+.xLedger button[aria-pressed=true]{background:var(--wash);box-shadow:inset 4px 0 var(--spot)}
+.xChoice{inset:19% 8% 19% 44%;display:flex;gap:22px}
+.xChoice button{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;text-align:left;gap:22px;padding:22px 25px;border-block:1px solid var(--rule);opacity:.62}
+.xChoice button[aria-pressed=true]{background:var(--wash);border-color:var(--spot);opacity:1;transform:translateY(-10px)}
+.xChoice i{font:24px var(--face)}
+.xChoice div{display:flex;flex-wrap:wrap;gap:10px;font:19px var(--face)}
+.xChoice strong{font:600 56px/1.14 var(--face);color:var(--spot)}
+body .exhibit .xChoice p{font:21px/1.5 var(--face)!important;margin:0;color:inherit!important}
+.xLight{width:51%;right:7%;top:49%;transform:translateY(-50%)}
+.exhibit .xLight .diff{border-radius:0;box-shadow:none;outline:1px solid var(--rule);max-height:49vh}
+#board .exhibit .diff,#printBook .exhibit .diff{max-height:none}
+.xLegend{display:flex;justify-content:space-between;gap:30px;font-size:20px;padding:17px 0;border-bottom:1px solid var(--rule)}
+.xLight:focus-within{outline:3px solid var(--spot)}
+/* Gilt facets */
+.design0.exhibit{--paper:#110f0c;--fg:#fff2ce;--spot:#e9bd68}
+.design0 .xArt{background:var(--art) right center/cover;opacity:.49;mask-image:linear-gradient(105deg,transparent 9%,#000 80%)}
+.design0.x-metric .xNumber{inset:13% 5% 11% 39%;clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%);background:#151008ad}
+.design0 .xValue{color:#ffe0a0;text-shadow:0 4px 17px #0d0802;transform:translateY(-35px)}
+.design0 .xValue strong{font-family:Georgia,serif;--size:230px}
+.design0 .xCaption{top:66%;padding:6px 16px;background:#8d260f;color:#fff7df}
+.design0 .xPick button{border-radius:50px}
+.design0 .xLedger{background:#120e09ed;inset:17% 14% 20% 42%;padding-inline:28px;border-inline:1px solid var(--spot)}
+.design0 .xLedger .xRow[aria-pressed=true]{box-shadow:none;background:linear-gradient(90deg,#e3b45b3b,transparent);border-color:var(--spot)}
+.design0 .xChoice{right:14%;perspective:1300px}
+.design0 .xChoice button{background:#15110bf5;border:1px solid #d9ad64;transform:rotateY(-17deg);opacity:.82}
+.design0 .xChoice button[aria-pressed=true]{transform:rotateY(0);background:#2d2113}
+.design0 .xLight{width:47%;right:11%;padding:12px;background:var(--paper);border:1px solid var(--spot)}
+/* Stitched leaves */
+.design1.exhibit{background:linear-gradient(90deg,#e9dbbb,transparent 9% 47%,#9b804645 49.9%,#fff9 50%,transparent 54%),var(--paper)}
+.design1 .xTitle{left:55%;top:27%;width:34%}
+.design1 .xArt{inset:17% 50.2% 17% 49.1%;border-inline:1px solid var(--rule);background:radial-gradient(ellipse,#583013 25%,transparent 32%) center/100% 25%}
+.design1 .xNumber{inset:15% 53% 16% 6%;background:#efe4c691}
+.design1 .xValue{color:var(--spot);transform:rotate(-5deg);background:var(--paper);padding:8px 25px;border:9px double;outline:3px solid;outline-offset:5px}
+.design1 .xValue strong{font-family:var(--song);font-weight:700;--size:188px}
+.design1 .xCaption{top:83%;background:var(--paper);padding-inline:12px}
+.design1 .xLedger,.design1 .xChoice{inset:18% 53% 18% 6%;border-block:4px double var(--fg)}
+.design1 .xLedger .xRow{padding:0 7px}
+.design1 .xLedger .xRow[aria-pressed=true]{box-shadow:none}
+.design1 .xLedger .xRow[aria-pressed=true]:before{content:'';position:absolute;right:-8px;width:26%;height:58%;border:3px solid var(--spot);border-radius:50%;rotate:-7deg}
+.design1.x-refs .xLedger .xRow{grid-template-columns:11% 19% 66%}
+.design1 .xChoice{flex-direction:column;gap:0}
+.design1 .xChoice button{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+.design1 .xChoice button[aria-pressed=true]{transform:none}
+.design1 .xChoice strong{grid-row:1/3;grid-column:2;text-align:center;font-family:var(--song)}
+.design1 .xChoice p{grid-column:span 2}
+.design1 .xLight{width:41%;left:6%;outline:4px double;padding:12px}
+/* Register, trim, overprint */
+.design2 .xTitle{left:17%;width:31%;top:24%}
+.design2 .xArt{inset:0 0 0 65%;background:radial-gradient(#fbff672e 1.8px,transparent 2px) 0 0/8px 8px;transform:skew(-12deg)}
+.design2 .xNumber{inset:14% 5% 14% 45%}
+.design2 .xValue strong{font-family:Arial,sans-serif;font-weight:1000;--size:336px;letter-spacing:-.095em;text-shadow:9px 8px #fa3831,-9px -5px #0dd1e1}
+.design2 .xValue{rotate:-9deg;color:var(--spot)}
+.design2 .xCaption{top:76%;color:var(--paper);background:var(--spot);padding:8px 26px;rotate:-6deg;font-weight:bold}
+.design2 .xPick button{border:2px solid var(--fg)}
+.design2 .xLedger{inset:19% 6% 19% 50%;rotate:-2deg;background:#fffbe9;color:#14152a;--fg:#14152a;--spot:#142ad5;--rule:#111;--wash:#eaff00;box-shadow:-14px 16px #e52e28}
+.design2 .xLedger .xRow{border-top:3px solid;letter-spacing:-.02em}
+.design2 .xLedger i{font-weight:bold}
+.design2 .xChoice{inset:23% 6% 21% 50%;gap:0;rotate:4deg}
+.design2 .xChoice button{border:3px solid;opacity:1}
+.design2 .xChoice button[aria-pressed=true]{background:var(--spot);color:var(--paper)!important;transform:translateY(-22px) rotate(-6deg);box-shadow:8px 9px #fa492d}
+.design2 .xChoice button[aria-pressed=true] strong{color:inherit}
+.design2 .xLight{width:44%;right:6%;padding:13px;background:#fffded;color:#1922a2;rotate:-2deg;box-shadow:10px 13px #eeff00}
+/* Optical bench */
+.design3 .xArt{inset:8% 40% 10% 0;background:var(--art) right/cover;opacity:.67;mask-image:linear-gradient(90deg,#000,transparent)}
+.design3 .xNumber{inset:15% 5% 12% 40%}
+.design3 .xEtch{filter:drop-shadow(0 0 9px #ce79ff)}
+.design3 .xValue strong{font-family:Arial;font-weight:200;--size:174px;color:#fff;text-shadow:-3px 0 #a86bad,3px 0 #55a0bf}
+.design3 .xCaption{top:73%;color:var(--a)}
+.design3 .xTitle{top:28%;width:31%}
+.design3 .xLedger{inset:18% 8% 18% 43%;border-left:1px solid #82ddfe;padding-left:15px}
+.design3 .xLedger .xRow[aria-pressed=true]{box-shadow:none;background:linear-gradient(98deg,#74c5ff40,#ce89ff29,transparent);border-color:var(--a)}
+.design3 .xChoice{flex-direction:column;gap:7px}
+.design3 .xChoice button{display:grid;grid-template-columns:46% 54%;gap:12px;transform:skewX(-8deg);background:linear-gradient(90deg,#74c5ff22,transparent)}
+.design3 .xChoice button>*{transform:skewX(8deg)}
+.design3 .xChoice strong{grid-column:2;grid-row:1/3;color:var(--a);font-weight:300}
+.design3 .xChoice p{grid-column:span 2}
+.design3 .xLight{border-left:4px solid #acccfe;padding-left:20px}
+/* Continuous mountains */
+.design4 .xArt{background:var(--panorama) center/100% 100%;inset:44% 0 0;mask-image:linear-gradient(transparent,black 60%)}
+.design4 .xTitle{left:12%;top:21%;width:39%}
+.design4 .xNumber{inset:13% 9% 12% 52%;background:linear-gradient(90deg,transparent 9%,#f6eedb 9% 91%,transparent 91%);mask-image:linear-gradient(#000 80%,transparent)}
+.design4 .xEtch{color:#126e56;opacity:.63}
+.design4 .xValue{transform:translateY(-46px);color:#164b3d}
+.design4 .xValue strong{font-family:var(--song);--size:209px}
+.design4 .xCaption{writing-mode:vertical-rl;right:16%;top:13%;background:#9e2a15;color:#fff7dd;padding:13px 6px}
+.design4 .xLedger,.design4 .xChoice{inset:17% 9% 25% 51%;background:#f6efdbed;padding:0 16px;border-inline:3px double var(--fg)}
+.design4 .xChoice button{justify-content:center;transform:none}
+.design4 .xChoice i{border-bottom:2px solid var(--spot);padding-bottom:7px}
+.design4 .xLight{width:44%;right:7%;padding:14px;background:#f6efdb;border-inline:5px double}
+.design4.x-refs .xLedger{inset:34% 9% 27% 12%;display:flex;gap:15px;padding:20px}
+.design4.x-refs .xRow{display:flex;flex:1;flex-direction:column;align-items:flex-start;justify-content:center;gap:17px;border:0;border-left:1px solid}
+.design4.x-refs .xTitle{top:14%;width:74%}
+/* Machined decimal register */
+.design5 .xTitle{top:24%;left:8%;width:32%}
+.design5 .xNumber{inset:18% 7% 24% 45%;background:linear-gradient(160deg,#f4f3eb,#c4c2b9);box-shadow:inset 1px 2px white,0 8px #92918c,0 14px 20px #0003;border:1px solid #999}
+.design5 .xEtch{color:#34342e}
+.xLCD{background:#22231e;color:#ff7142;box-shadow:inset 0 8px 18px #000,0 2px 1px #fff;padding:11px 36px;transform:translateY(-25px)}
+.xLCD strong{font-family:var(--mono);--size:175px;letter-spacing:.04em}
+.design5 .xCaption{top:65%;background:#efede4;padding:5px 16px;font:20px var(--mono)}
+.design5 .xLedger{inset:16% 7% 24% 44%;background:#cecec6;padding:12px;gap:6px}
+.design5 .xLedger .xRow{background:#f5f4ed;box-shadow:0 3px #aaa;border:none}
+.design5 .xLedger .xRow[aria-pressed=true]{background:#222;color:#fff!important;--spot:#ff6944}
+.design5 .xChoice{inset:19% 7% 25% 43%}
+.design5 .xChoice button{background:#fbfaf1;box-shadow:0 8px #999}
+.design5 .xChoice button[aria-pressed=true]{transform:translateY(6px);background:#292927;color:#fff!important;--spot:#ff8052;box-shadow:0 2px #111}
+.design5 .xLight{top:46%;border:10px solid #b7b6ac;box-shadow:inset 0 5px #0003;padding:9px}
+/* 35 mm */
+.design6 .xArt{inset:10% 0 22%;background:var(--art) center/cover;opacity:.8}
+.design6 .xNumber{inset:16% 8% 26% 48%;background:#0e171d;rotate:3deg;box-shadow:0 12px 25px #0006}
+.design6 .xEtch{color:#fff6dd}
+.design6 .xValue strong{font-family:var(--mono);--size:183px}
+.design6 .xCaption{top:83%;left:11%;font:22px var(--mono)}
+.design6 .xTitle{top:20%;width:37%;color:#0e2632;--fg:#0e2632;--spot:#0e2632;--paper:#fff5dc;background:#fff4dadb;padding:23px}
+.design6 .xLedger{inset:14% 7% 25% 48%;padding:10px 28px;background:#112333f5;border-inline:9px dashed #eadbc1}
+.design6 .xRow[aria-pressed=true]{background:#fecc83;color:#0f2031!important;--spot:#9c2f13}
+.xJog{position:absolute;bottom:22%;left:9%;display:flex;align-items:center;gap:14px;background:#101b28;padding:5px 9px;font:20px var(--mono)}
+.design6 .xChoice{inset:15% 7% 25% 48%;border-block:9px dashed;background:var(--paper);gap:0}
+.design6 .xChoice button{opacity:.85}
+.design6 .xChoice button[aria-pressed=true]{transform:none;background:#f6e6bc;color:#192638!important;--spot:#a1361c}
+.design6 .xLight{width:45%;top:45%;padding:10px 16px;background:var(--paper);border-block:9px dashed}
+/* Lacquer */
+.design7 .xArt{inset:9% 50% 10% 0;background:var(--dusk) center/cover;mask-image:linear-gradient(90deg,#000,transparent);opacity:.74}
+.design7 .xNumber{inset:12% 7% 14% 42%}
+.xSun{position:absolute;height:86%;aspect-ratio:1;background:linear-gradient(160deg,#ff4924,#a60405 61%,#420201);border-radius:50%;z-index:-2}
+.design7 .xValue strong{color:#ffeda9;font-family:Georgia;--size:245px}
+.design7 .xValue{transform:translateY(-32px)}
+.design7 .xEtch{color:#ffd079}
+.design7 .xCaption{top:66%;color:#fff5db}
+.design7 .xLedger{inset:17% 8% 16% 43%;border-block:4px double #dda954}
+.design7 .xLedger .xRow{border-color:#b48a4a;--spot:#ffcf77}
+.design7 .xLedger .xRow[aria-pressed=true]{background:linear-gradient(110deg,#a70804,transparent);box-shadow:none}
+.design7 .xChoice{flex-direction:column;gap:16px}
+.design7 .xChoice button{display:grid;grid-template-columns:1fr 1fr;gap:13px;border-color:#ca8f44;transform:none}
+.design7 .xChoice button[aria-pressed=true]{background:linear-gradient(100deg,#900900,transparent);--spot:#ffcf77}
+.design7 .xChoice strong{grid-column:2;grid-row:1/3}
+.design7 .xChoice p{grid-column:span 2}
+.design7 .xLight{outline:1px solid #f3bd62;outline-offset:10px}
+/* Inspection desk */
+.design8 .xTitle{top:23%;width:35%}
+.design8 .xArt{background:var(--panorama) left/500% 100%;inset:57% 67% 15% 8%;mix-blend-mode:multiply;opacity:.78}
+.design8 .xNumber{inset:18% 9% 17% 44%;background:#dcd3b9;box-shadow:5px 15px 32px #22336729;rotate:3deg}
+.xPaper{position:absolute;inset:16px 18px;background:repeating-linear-gradient(0deg,#fffefa 0 38px,#d3d8eb 39px 40px);display:grid;place-items:center;isolation:isolate;rotate:-6deg;box-shadow:0 1px 4px #11336640}
+.xPaper:before{content:'';position:absolute;top:-10px;width:170px;height:37px;background:#dfd3a6aa;rotate:6deg}
+.xPaper .xEtch{stroke:#ac231d;z-index:1;pointer-events:none}
+.xPaper strong{font-family:var(--mono);--size:195px}
+.design8 .xCaption{top:72%;background:#fffefa}
+.design8 .xFolio{display:block;right:10%;top:18%;font:26px var(--mono);color:#173298;z-index:1}
+.design8 .xLedger{inset:20% 8% 19% 45%;background:#fff;border:2px solid;padding:9px;box-shadow:6px 7px #2840ab23}
+.design8 .xLedger .xRow{border-top:1px dashed}
+.design8 .xLedger .xRow[aria-pressed=true]:after{content:'';position:absolute;right:1%;width:21%;height:67%;border:3px solid #af211a;border-radius:50%;rotate:-6deg}
+.design8 .xLedger .xRow[aria-pressed=true]{color:var(--spot);box-shadow:none}
+.xReveal{position:absolute;left:45%;bottom:12%;background:#1324a3;color:white!important}
+.xUV .xRow[aria-pressed=false] span{visibility:hidden}
+.xUV .xRow[aria-pressed=true]{background:#e7edff}
+.design8 .xChoice{inset:21% 8% 17% 45%}
+.design8 .xChoice button{background:white;border:1px solid;box-shadow:3px 6px #243ba32b;rotate:3deg}
+.design8 .xChoice button[aria-pressed=true]{rotate:-3deg;color:var(--spot)!important}
+.design8 .xLight{background:white;padding:12px;box-shadow:6px 9px #1024931c;border:2px solid}
+#printBook .exhibit :is(.xPick,.xReveal,.xJog){display:none}
+#printBook .xPair{display:flex}
+#printBook .xChoice button{opacity:1}
+@media(prefers-reduced-motion:reduce){.exhibit button{transition:none}}
+/* Evidence is laid out independently of the number plates. */
+.exhibit .xEndmark{display:none;position:absolute;pointer-events:none;z-index:-1}
+.exhibit .xEndmark svg{width:100%;height:100%}
+.x-scan .xLedger .xRow[aria-pressed=true] strong{font-weight:750}
+.x-refs .xRow span{line-height:1.45}
+.exhibit.design0:not(.x-metric) .xArt{background:var(--panorama) var(--index) center/500% 100%;inset:0 59% 0 0;mask-image:linear-gradient(90deg,#000,transparent);opacity:.4}
+.design0.x-refs .xTitle{top:15%;width:77%}
+.design0.x-refs .xLedger{inset:38% 14% 21% 9%;display:flex;gap:17px;padding:0;border:0;background:none;perspective:1350px}
+.design0.x-refs .xRow{flex:1;display:flex;flex-direction:column;gap:21px;align-items:flex-start;text-align:left;justify-content:center;border:1px solid #ad8c4e;background:linear-gradient(90deg,#18150d,#302010);padding:25px;transform:rotateY(-9deg)}
+.design0.x-refs .xRow[aria-pressed=true]{transform:rotateY(0) translateY(-18px);background:#53391b}
+.design0.x-refs .xRow strong{font:38px var(--song)}
+.design0.x-refs .xEndmark{display:block;inset:0 0 0 53%;opacity:.6}
+.design1.x-refs .xTitle{top:19%;width:35%}
+.design1.x-refs .xArt{background:var(--panorama) 75% center/500% 100%;inset:49% 9% 15% 55%;border:9px double var(--paper)}
+.design1.x-refs .xRow strong{writing-mode:vertical-rl;max-height:135px;justify-self:center;color:var(--spot)}
+.design1.x-refs .xRow[aria-pressed=true]:before{left:9%;width:20%;height:72%}
+.design1.x-scan .xTitle{top:20%}
+.design1.x-scan .xArt{inset:62% 9% 18% 55%;background:var(--panorama) center/cover}
+.design2.x-scan .xTitle,.design2.x-refs .xTitle{left:18%;top:15%;width:71%}
+.design2.x-scan .xPick{position:absolute;right:0;top:0;margin:0}
+.design2.x-scan .xLedger,.design2.x-refs .xLedger{inset:35% 8% 16% 18%;rotate:-1deg}
+.design2.x-refs .xRow{grid-template-columns:15% 24% 57%;border-top:6px solid}
+.design2.x-refs .xRow i{font:bold 60px Arial;letter-spacing:-.09em}
+.design2.x-refs .xRow strong{font-size:34px}
+.design2.x-refs .xRow:nth-child(even){background:var(--paper);color:white;--spot:white}
+.design2.x-refs .xRow[aria-pressed=true]{background:#edff00;color:#171620!important;--spot:#142ad5}
+.design3.x-refs .xEndmark{display:block;inset:16% 56% 12% 2%;opacity:.5}
+.design3.x-refs .xArt{opacity:.16}
+.design3.x-refs .xTitle{top:33%;left:9%}
+.design3.x-refs .xLedger{border-left:0;gap:12px}
+.design3.x-refs .xRow{transform:skewX(-11deg);border-left:3px solid var(--a);background:linear-gradient(90deg,#80cefa2e,transparent)}
+.design3.x-refs .xRow>*{transform:skewX(11deg)}
+.design3.x-refs .xRow:nth-child(2){translate:-37px 0}
+.design3.x-refs .xRow:nth-child(3){translate:-74px 0}
+.design3.x-scan .xLedger{inset:15% 9% 18% 9%;grid-template-rows:1fr;grid-template-columns:repeat(var(--lines),1fr);gap:2px;border:0;top:41%}
+.design3.x-scan .xTitle{top:16%;width:77%;left:10%}
+.design3.x-scan .xPick{position:absolute;right:0;top:0}
+.design3.x-scan .xRow{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:34px;border-left:1px solid #acddff;transform:skewX(-6deg);background:#110f20ca}
+.design3.x-scan .xRow>*{transform:skewX(6deg)}
+.design3.x-scan .xRow i{font-size:34px}
+.design3.x-scan .xRow[aria-pressed=true]{transform:skewX(-6deg) translateY(-14px)}
+.design3.x-compare .xArt{background:var(--panorama) 0% center/500% 100%;opacity:.38}
+.design4.x-scan .xLedger{inset:17% 10% 24% 50%;background:#fbf5e9ed}
+.design4.x-scan .xRow i{border:1px solid;width:fit-content;padding:4px 6px}
+.design4.x-scan .xRow[aria-pressed=true] i{background:var(--spot);color:#fff}
+.design4.x-refs .xTitle{top:13%}
+.design4.x-refs .xLedger{top:36%}
+.design4.x-refs .xRow strong{font:32px var(--song)}
+.design5.exhibit .rotaryWidget{background:#f5f4ef;color:#24241e;border:1px solid #a7a69c;width:94%}
+.design5.exhibit .rotaryMeta span{color:#3e3d39}
+.design5 .xPick{margin-top:15px}
+.design5.x-refs .xTitle{top:15%;left:8%;width:70%}
+.design5.x-refs .xLedger{inset:35% 8% 22% 8%;background:transparent;display:flex;padding:0;gap:22px}
+.design5.x-refs .xRow{display:flex;flex:1;flex-direction:column;justify-content:center;align-items:flex-start;padding:28px;gap:24px;border-top:12px solid #1c1c19}
+.design5.x-refs .xRow:nth-child(2){border-top-color:#bd270b}
+.design5.x-refs .xRow:nth-child(3){border-top-color:#d5a322}
+.design5.x-refs .xRow i{font-size:45px}
+.design5.x-refs .xRow strong{font-size:30px}
+.design6.exhibit:not(.x-metric) .xArt{background:var(--panorama) var(--index) center/500% auto;inset:10% 0 19%;opacity:.62}
+.design6.x-refs .xTitle{width:36%;top:28%}
+.design6.x-refs .xLedger{background:#091926ea;inset:13% 6% 21% 46%;border-block:9px dashed #ffe7b2;border-inline:none}
+.design6.x-refs .xRow{grid-template-columns:10% 29% 57%}
+.design6.x-refs .xRow strong{text-align:right;padding-right:11px}
+.design7.x-refs .xArt{background:var(--plume) center/cover;inset:0 0 0 50%;opacity:.55;mask-image:linear-gradient(90deg,transparent,#000)}
+.design7.x-refs .xLedger{inset:33% 24% 17% 10%;background:#1c0503de}
+.design7.x-refs .xTitle{top:13%;width:68%;left:10%}
+.design7.x-refs .xEndmark{display:block;inset:8% -10% 0 52%;opacity:.9}
+.design7.x-scan .xRow[aria-pressed=true]{background:linear-gradient(90deg,#8c1107,transparent);transform:translateX(-24px)}
+.design8.exhibit .xArt{background-position:var(--index) center}
+.design8.x-refs .xLedger{inset:37% 8% 17% 8%;display:flex;border:0;box-shadow:none;background:transparent;gap:22px}
+.design8.x-refs .xRow{display:flex;flex:1;flex-direction:column;align-items:flex-start;justify-content:center;gap:22px;background:#fff;border:1px solid #2032a865;box-shadow:4px 6px #2032a81a;padding:30px;rotate:-2deg}
+.design8.x-refs .xRow:nth-child(2){rotate:3deg}
+.design8.x-refs .xRow:before{content:'';position:absolute;width:110px;height:30px;background:#e2d3a9ad;left:32%;top:-15px;rotate:-7deg}
+.design8.x-refs .xRow[aria-pressed=true]{transform:translateY(-12px)}
+.design8.x-refs .xRow[aria-pressed=true]:after{left:3%;top:15%;width:28%;height:24%}
+.design8.x-refs .xTitle{top:15%;width:66%}
+.design8.x-refs .xArt{inset:12% 8% 67% 76%}
+.design8.x-scan .xFolio,.design8.x-refs .xFolio{display:none}
+.design8.x-scan .xArt{inset:62% 72% 16% 8%}
+#printBook .exhibit .xPair{font-size:17px;bottom:18%}
+#printBook .design1 .xPair{left:55%;bottom:24%}
+#printBook .design2 .xPair{left:17%}
+#printBook .design4 .xPair{left:12%;background:#f6efdf;padding:9px}
+#printBook .design5 .xPair{bottom:26%}
+#printBook .design6 .xPair{bottom:27%;background:#10263b;padding:8px}
+#printBook .design8 .xPair{bottom:20%;background:#fff;padding:12px}
+.xCenter{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);padding:7px 10px;font-size:16px;z-index:2;background:var(--paper);color:var(--fg)!important;border:1px solid var(--rule)}
+.xCenter output{font:16px var(--mono)}
+.xLegend span{max-width:34%}
+.xLegend span:last-child{text-align:right}
+.design2 .xCenter,.design4 .xCenter,.design8 .xCenter,.design6 .xCenter,.design5 .xCenter,.design0 .xCenter,.design1 .xCenter{bottom:22px}
+.design2 .xCenter{--fg:#13229b;--paper:#fffded}
+.design8 .xReveal:hover{color:#fff!important}
+.design0.exhibit:not(.x-metric) .xArt{opacity:.29}
+.design7 .xChoice button{opacity:.83}
+.design6 .xChoice button{padding:17px}
+.design5 .rotaryMeta strong{color:#222}
+.design8 .xFolio{font-size:21px}
+#printBook .exhibit .xCenter{display:none}
+@media print{.exhibit button{transform:none}.exhibit .xChoice button{opacity:1}}
+/* Keep the divider reset target fixed through pointer-down. */
+.exhibit .xCenter,.exhibit .xCenter:active{translate:-50% 0;transform:none}
+.xCenter output,.xLegend{pointer-events:none}
+
 
 .sequence{display:grid;gap:26px;align-items:center}
 .sequence .seqHead .caption{margin-bottom:15px}
@@ -6420,8 +7008,11 @@ const h=s=>`<h2>${esc(s.title)}</h2>`,p=s=>`<p>${esc(s.body)}</p>`
 const sq=n=>Math.min(100,Math.max(0,Number(n)||0))
 function layout(s,i,printsOnly=false){
  const txt=esc(s.title),rows=s.items,t=s.type
+ if(isExhibit(s))return exhibit(s,i)
+ if(t==='summary')return findings(s)
  const aside=(tools='')=>`<div class="copy">${caption(s)}${h(s)}${p(s)}${tools}</div>`
  const split=(content,tools='')=>`<section class="split">${aside(tools)}<div class="figure">${content}</div></section>`
+ if(t==='statement'||t==='quote'||(t==='end'&&theme!==7))return chapterPlate(s,i)
  if(t==='cover'||t==='end'){
   let cover=t==='cover',title=cover?doc.title:s.title
   return `<section class="poster"><div class="wash"></div><canvas class="optics" aria-hidden="true"></canvas><div class="coverText ${/[\u3400-\u9fff]/.test(title)&&title.length<=20&&(cover?doc.by:doc.chapters[6].en).length<18&&(cover?doc.sub:s.body).length<34?"portrait":"wide"}">
@@ -6431,19 +7022,10 @@ function layout(s,i,printsOnly=false){
   ${theme<3?lightControls():sceneControls()}</section>`
  }
  if(t==='index')return venue(s)
- if(t==='statement'||t==='quote')return `<section class="manifest"><div class="slice"></div><div class="copy">${t==='quote'?'<div class="qm">“</div>':caption(s)}${h(s)}${p(s)}</div></section>`
- if(t==='metric')return split(`<div class="metricBox"><div class="value"><b></b><small></small></div><div class="scale"></div><div class="note"></div></div>`,tabs(labels(s)))
  if(t==='steps'&&!printsOnly)return sequence(s)
  if(t==='steps')return `<section class="process">${aside()}<div class="rail"><i></i>${rows.map(([x],n)=>`<button data-step="${n}"><span>${num(n+1)}</span>${esc(x)}</button>`).join('')}</div><div class="detail"><em></em><h3></h3><p></p></div></section>`
- if(t==='bars'){
-  let max=Math.max(1,...rows.flatMap(a=>a.slice(1).map(x=>Math.abs(+x)||0)))
-  return split(instruments(s,max),tabs([s.a,s.b]))
- }
+ if(t==='bars')return observation(s)
  if(t==='lens')return split(`<div class="inspection"><div class="loupe"><i></i></div></div><div class="imgTools">${tabs(labels(s))}<button class="small" data-act="tour">自动巡览</button><button class="small" data-act="zoom">2.1 ×</button></div>`)
- if(t==='scan')return `<section class="audit">${aside(tabs(['全览',...hits(s).map(v=>'第 '+v+' 行')]))}<div class="table">${rows.map(a=>`<div class="record"><span class="mono">${esc(a[0])}</span><strong>${esc(a[1])}</strong><b>${esc(a[2])}<svg viewBox="0 0 180 58" preserveAspectRatio="none"><path d="M162 11C111 -3 4 5 5 31S168 63 175 30Q178 8 116 4"/></svg></b></div>`).join('')}<i class="beam"></i></div></section>`
- if(t==='switch')return split(`<div class="machine"><div class="variable"><span>${esc(s.variable)}</span><strong></strong></div><div class="verdict"></div><p></p></div>`,tabs(labels(s)))
- if(t==='compare')return split(`<div class="diff"><div></div><b>↔</b><input type="range" aria-label="图片对照" min="0" max="100"></div><div class="legend">${rows.map(a=>`<span>${esc(a[1])}</span>`).join('')}</div>`,tabs(labels(s)))
- if(t==='summary'||t==='refs')return split(`<div class="list">${rows.map(([x,y],n)=>`<button class="item" ${t==='summary'?'data-step="'+n+'"':'disabled'}><small class="mono">${num(n+1)}</small><div><strong>${esc(x)}</strong><p>${esc(y)}</p></div></button>`).join('')}</div>`)
 }
 function render(i,print=false){
  let s=doc.slides[i],el=document.createElement('article')
@@ -6469,7 +7051,9 @@ function render(i,print=false){
  if(s.type==='index')mountVenue(el,s,print)
  if(theme===7)composeBird(el,s,print)
  decorate(el,s,print)
- wireDetails(el,s,i,print)
+ if(isExhibit(s))wireExhibit(el,s,print)
+ else if(['summary','bars'].includes(s.type))mountObservation(el,s,print)
+ else if(s.type!=='quote'&&s.type!=='statement')wireDetails(el,s,i,print)
  return el
 }
 function moveLens(el,x,y){
@@ -6491,15 +7075,12 @@ function spark(el){
 function apply(el,i,j,print=false){
  const s=doc.slides[i],k=first(i)+j,r=s.items[j],q=sel=>$(sel,el)
  const fxIn=(node,y=15)=>{if(!print&&!reduced())node.animate([{opacity:.2,translate:'0 '+y+'px'},{opacity:1,translate:'0 0'}],{duration:350,easing:'ease-out'})}
- cue(el,s,j,print);el.dataset.step=j;el.style.setProperty('--step',j)
+ if(!isExhibit(s))cue(el,s,j,print);el.dataset.step=j;el.style.setProperty('--step',j)
  all('[data-step]',el).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.step===j))
  q('.counter').textContent=num(k+1)+' / '+num(BEATS.length)
  all('.ticks button',el).forEach((b,n)=>b.classList.toggle('past',n<=k))
  q('[data-act="prev"]').disabled=k===0;q('[data-act="next"]').disabled=k===BEATS.length-1
- if(s.type==='metric'){
-  q('.value b').textContent=r[1];q('.value small').textContent=r[2];q('.note').textContent=r[0];fxIn(q('.value'))
-  q('.scale').style.setProperty('--fill',(Math.abs(+r[1]||0)/Math.max(1,...s.items.map(a=>Math.abs(+a[1])||0))*100)+'%')
- }
+ if(isExhibit(s))return applyExhibit(el,s,j,print)
  if(s.type==='steps'&&!print)playStep(el,s,j)
  else if(s.type==='steps'){
   q('.rail').style.setProperty('--progress',j/Math.max(1,s.items.length-1))
@@ -6507,16 +7088,7 @@ function apply(el,i,j,print=false){
  }
  if(s.type==='lens'){q('.inspection').classList.remove('moving');moveLens(el,+r[1],+r[2])}
  if(s.type==='bars')all('.measure',el).forEach((bar,n)=>{$('b',bar).textContent=s.items[n][j+1]+s.unit})
- if(s.type==='scan'){
-  all('.record',el).forEach((row,n)=>row.classList.toggle('hit',print?hits(s).includes(n+1):hits(s)[j-1]===n+1))
-  if(j&&!print&&!reduced())q('.beam').animate([{left:'-40%'},{left:'125%'}],{duration:780})
- }
- if(s.type==='switch'){
-  q('.variable strong').textContent=r[1];q('.verdict').textContent=r[2];q('.machine p').textContent=r[3]
-  if(!print&&!reduced()){q('.verdict').animate([{scale:.87},{scale:1.045},{scale:1}],{duration:400});if(el.isConnected&&panel.hidden)spark(q('.variable strong'))}
- }
- if(s.type==='compare'){let v=print?50:j===0?78:22;q('.diff').style.setProperty('--cut',v+'%');q('.diff input').value=v}
- updateDetails(el,s,j,print)
+ if(!['summary','bars'].includes(s.type))updateDetails(el,s,j,print)
  if(s.type==='summary')all('.item',el).forEach((e,n)=>e.classList.toggle('done',n<=j))
 }
 
@@ -6621,6 +7193,7 @@ function show(k,force=false,auto=false){
  if(force||!el||+el.dataset.i!==b.i){
   el=render(b.i);stage.replaceChildren(el);syncFilm()
   if(!reduced()&&!force){
+   unfoldPlate(el,prev&&prev.i>b.i?-1:1)
    entrance(el,b.i,prev&&prev.i>b.i?-1:1)
    if(!locked)pageTurn(el,b.i,prev&&prev.i>b.i?-1:1)
    let main=$('section',el)
@@ -6884,7 +7457,7 @@ function aperture(shape,open,reverse=false){
 }
 function entrance(el,i,dir){
  const t=doc.slides[i].type
- const local={index:'[data-place]',steps:'.sequence button',metric:'.dial',lens:'.inspection',compare:'.diff',bars:'.meterPair u',scan:'.record',switch:'.machine',summary:'.item',refs:'.item',quote:'.slice',statement:'.slice',end:'.wash',cover:'.wash'}
+ const local={index:'[data-place]',steps:'.sequence button',metric:'.xNumber',lens:'.inspection',compare:'.diff',bars:'.meterPair u',scan:'.xRow',switch:'.xChoice button',summary:'.item',refs:'.xRow',quote:'.slice',statement:'.slice',end:'.wash',cover:'.wash'}
  const shape=theme===7?([5,7,6,5,2,3,4,7,1,2,6,0,4,5][Object.keys(names).indexOf(t)]??7):theme
  const ease='cubic-bezier(.17,.76,.22,1)'
  const tr=$('.tracing',el)
@@ -7801,12 +8374,12 @@ function attachHoldTide(btn, onComplete) {
 
 function mountSwissRotary(el, s, print) {
   if (theme !== 5 || print || !['metric','switch'].includes(s.type)) return
-  const copy = $('.copy', el)
+  const copy = $('.xTitle', el) || $('.copy', el)
   if (!copy) return
   const box = document.createElement('div')
   box.className = 'rotaryWidget'
   box.innerHTML = `<div class="rotaryKnob" role="slider" tabindex="0" aria-label="滚花铝制调校旋钮"></div>
-    <div class="rotaryMeta"><strong>ROTARY DETENT · 拖拽或点击切换</strong><span>拨动铝制旋钮切换当前对比态与表盘指针</span></div>`
+    <div class="rotaryMeta"><strong>ROTARY DETENT · 拖拽或点击切换</strong><span>拨动旋钮切换两组条件</span></div>`
   copy.append(box)
   const knob = $('.rotaryKnob', box)
   let deg = -60
@@ -7818,12 +8391,21 @@ function mountSwissRotary(el, s, print) {
     go(first(Number(el.dataset.i)) + nextStep, true)
     spark(knob)
   }
-  knob.onclick = flip
+  let dragged=false
+  knob.onclick = ()=>{if(!dragged)flip();dragged=false}
+  knob.onkeydown=e=>{
+    if(!['ArrowLeft','ArrowRight','Enter',' '].includes(e.key))return
+    e.preventDefault();e.stopPropagation()
+    if(e.key.startsWith('Arrow'))go(first(+el.dataset.i)+(e.key==='ArrowRight'?1:0),true)
+    else flip()
+  }
   knob.onpointerdown = e => {
+    dragged=false
     const r = knob.getBoundingClientRect()
     const cx = r.left + r.width / 2, cy = r.top + r.height / 2
     knob.setPointerCapture(e.pointerId)
     const mv = ev => {
+      dragged=true
       const a = Math.atan2(ev.clientY - cy, ev.clientX - cx) * 180 / Math.PI + 90
       const q = Math.round(a / 15) * 15
       knob.style.transform = `rotate(${q}deg)`
@@ -8124,7 +8706,7 @@ const _origApply = typeof apply === 'function' ? apply : () => {}
 apply = function bespokeApply(el, i, j, print = false) {
   _origApply(el, i, j, print)
   const s = doc.slides[i]
-  if (s.type === 'metric') { rollMetric(el, s.items[j][1], print); syncGauge(el, s, j) }
+  if (!isExhibit(s) && s.type === 'metric') { rollMetric(el, s.items[j][1], print); syncGauge(el, s, j) }
 }
 
 // Upgrade Chapter Cuts for Themes 0–6 with Awwwards-grade Transitions
@@ -8251,6 +8833,262 @@ function mountVenue(el,s,print){
   const lamp=$('.vLamp',v)
   lamp.onclick=()=>{let on=v.classList.toggle('uv');lamp.setAttribute('aria-pressed',on);lamp.textContent=on?'切换白光':'打开蓝光'}
   v.onpointermove=e=>{let r=v.getBoundingClientRect();v.style.setProperty('--tx',(e.clientX-r.left)/r.width*100+'%');v.style.setProperty('--ty',(e.clientY-r.top)/r.height*100+'%')}
+ }
+}
+
+// Chapter frontispieces and closing credits. Resolve links against live slides.
+function chapterPlate(s,i){
+ const closing=s.type==='end',quote=s.type==='quote'
+ const destinations=doc.slides.map((v,k)=>({v,k})).filter(({v,k})=>closing?['index','summary','refs'].includes(v.type):v.sec===s.sec&&k!==i)
+ const link=({v,k})=>`<button data-go="${first(k)}" title="${esc(pageTitle(v))}"><b>${num(k+1)}</b><span>${esc(pageTitle(v))}</span> ↗</button>`
+ const route=`<div class="returns">${destinations.slice(0,3).map(link).join('')}${closing?'<button data-act="reset">↺ 重播</button>':''}</div>`
+ const title=`<div class="writing"><small>${esc(closing?doc.title:doc.chapters[s.sec].name)}</small><h2 style="--pt:${Math.max(34,Math.min(84,Math.floor(710/Math.sqrt(Math.max(1,[...s.title].length)*5))))}px">${esc(s.title)}</h2><p>${esc(s.body)}</p>${route}</div>`
+ const panel=(j=0)=>`<i aria-hidden="true" style="--j:${j};--crop:${((s.sec+(closing?1:3)+j+(quote?1:0))%5)*25}%"></i>`
+ const group=n=>Array.from({length:n},(_,j)=>panel(j)).join('')
+ const serial=`<strong aria-hidden="true">${num(i+1)}</strong>`
+ const scene=[
+  ()=>'<div class="triptych">'+group(3)+'</div>'+title,
+  ()=>'<div class="frontis">'+panel()+serial+'</div>'+title,
+  ()=>serial+'<div class="rip">'+panel(1)+'</div>'+title,
+  ()=>'<div class="splitRay">'+group(3)+'</div>'+title,
+  ()=>'<div class="rangeView">'+panel()+'</div>'+title,
+  ()=>'<div class="rack">'+serial+group(2)+'</div>'+title,
+  ()=>'<div class="scope">'+panel()+'</div>'+title,
+  ()=>'<div class="orbit">'+panel()+'</div>'+title,
+  ()=>'<div class="proof">'+panel()+serial+'</div>'+title
+ ][theme]()
+ return `<section class="interlude set${theme}">${scene}</section>`
+}
+function unfoldPlate(el,dir){
+ const pose=['rotateY(74deg)','rotateY(-64deg)','rotate(-10deg) scale(1.18)','skewX(17deg)','scale(1.12)','translateY(55px)','scaleY(.04)','scale(.72)','rotate(-12deg)'][theme]
+ all('.interlude i',el).forEach((n,j)=>n.animate([{opacity:.12,transform:pose,translate:dir*23+'px 0'},{}],{duration:640,delay:55*j,easing:'cubic-bezier(.2,.76,.25,1)',fill:'backwards'}))
+}
+
+// Paired observations. All marks share a zero point and a common magnitude scale.
+function observation(s){
+ const data=s.items, max=Math.max(1,...data.flatMap(a=>a.slice(1).map(x=>Math.abs(Number(x)||0))))
+ const signed=data.some(r=>r.slice(1).some(x=>+x<0))
+ const scale=x=>signed? .5+.5*x/max:x/max
+ const dot=(x,y,r=5)=>`<circle cx="${x}" cy="${y}" r="${r}"/>`
+ const stroke=(d,w=2)=>`<path d="${d}" fill="none" stroke="currentColor" stroke-width="${w}"/>`
+ const point=(f,r)=>[100-r*Math.cos(f*Math.PI),100-r*Math.sin(f*Math.PI)]
+ function mark(v,j){
+  const f=scale(v),z=scale(0),x=16+168*f,x0=16+168*z,y=104-90*f,y0=104-90*z,a=42+37*j,b=62+j*76
+  const [u,w]=point(f,86-17*j),[g,h]=point(z,86-17*j)
+  return `<g class="ink${j}">${[
+   ()=>stroke('M'+g+' '+h+' A'+(86-17*j)+' '+(86-17*j)+' 0 0 '+(f>z?1:0)+' '+u+' '+w,9)+dot(u,w,6),
+   ()=>dot(26+j*148,y,6)+stroke(`M${26+j*148} ${y}h${j?18:-18}`),
+   ()=>`<path d="M${x0} ${a-15}H${x}v30H${x0}Z"/>`,
+   ()=>`<path opacity=".55" d="M${b-38} ${y0}L${b} ${y}L${b+38} ${y0}Z"/>`+stroke(`M${b} ${y0}V${y}l38 ${y0-y}`)+dot(b,y,3),
+   ()=>`<path opacity=".77" d="M${b-62} ${y0}Q${b-19} ${y0} ${b-9} ${y+3}Q${b} ${y-3} ${b+9} ${y+3}T${b+66} ${y0}Z"/>`+dot(b,y,4),
+   ()=>stroke(`M${b} 10V104`,6)+`<rect x="${b-23}" y="${y-7}" width="46" height="14" rx="2"/>`+stroke(`M${b+29} ${y}h10`),
+   ()=>stroke(`M${b} ${y0}V${y}`,2)+dot(b,y,14)+stroke(`M${b-24} ${y0}h48`),
+   ()=>`<path d="M${x0} ${a}Q${(x+x0)/2} ${a-32} ${x} ${a}Q${(x+x0)/2} ${a+10} ${x0} ${a}"/>`+stroke(`M${x0} ${a+4}L${x} ${a}`),
+   ()=>dot(x,62,j?7:10)+stroke(`M${x} 62v${j?26:-26}`)
+  ][theme]()}</g>`
+ }
+ function chart(r,i){
+  const values=r.slice(1,3).map(x=>String(x).trim()===''?NaN:Number(x))
+  const [a,b]=values.map(scale)
+  const base=theme===1?stroke(`M26 ${104-90*a}L174 ${104-90*b}`,2):theme===8?stroke(`M${16+168*a} 62H${16+168*b}`,3):''
+  const grid=theme===0?Array.from({length:31},(_,k)=>stroke('M'+point(k/30,91)+'L'+point(k/30,96),1)).join(''):Array.from({length:5},(_,k)=>stroke([2,7,8].includes(theme)?`M${16+k*42} 12v95`:`M10 ${14+k*22.5}h180`,1)).join('')
+  const x=16+168*a,X=16+168*b,y=104-90*a,Y=104-90*b
+  const guide=[
+   ()=>stroke('M'+point(a,89)+'L100 100L'+point(b,74),2)+dot(100,100,5),
+   ()=>stroke('M26 '+y+'H174V'+Y)+dot(174,y,3),
+   ()=>stroke('M'+x+' 10V106M'+X+' 10V106')+stroke('M'+x+' 61H'+X,5),
+   ()=>stroke('M12 '+y+'H188M12 '+Y+'H188'),
+   ()=>Array.from({length:4},(_,k)=>stroke('M10 '+(14+k*22.5)+'h180')).join(''),
+   ()=>Array.from({length:21},(_,k)=>stroke('M94 '+(14+k*4.5)+'h'+(k%5?9:18))).join(''),
+   ()=>stroke('M8 '+((y+Y)/2)+'H192',3),
+   ()=>stroke('M'+x+' 42L'+X+' 79',2)+dot(x,42,4)+dot(X,79,4),
+   ()=>'<ellipse cx="'+(x+X)/2+'" cy="62" rx="'+(Math.abs(x-X)/2+15)+'" ry="20" fill="none" stroke="var(--spot)" stroke-width="3"/>'
+  ][theme]()
+  const svg=values.every(Number.isFinite)?`<svg viewBox="0 0 200 120" aria-hidden="true"><g opacity=".2">${grid}</g>${base}${values.map(mark).join('')}<g class="obGuide">${guide}</g></svg>`:''
+  return `<button data-measure="${i}" aria-label="${esc(r[0])} ${esc(s.a)} ${esc(r[1])} ${esc(s.b)} ${esc(r[2])}"><span>${esc(r[0])}</span>${svg}<em><b class="ink0">${esc(r[1])}</b> / <b class="ink1">${esc(r[2])}</b> ${esc(s.unit)}</em><small class="obDelta">${esc(difference(r[1],r[2],s.unit))}</small></button>`
+ }
+ const lead=`<div class="obHead"><h2>${esc(s.title)}</h2><p>${esc(s.body)}</p></div>`
+ const key=`<div class="obKey"><button data-step="0">● ${esc(s.a)}</button><button data-step="1">● ${esc(s.b)}</button><button data-gap title="按差值绝对值从大到小排列" aria-pressed="false">按差值排序</button><button data-guide aria-pressed="false">${['扇骨指针','对齐首值','套印线','投射线','等高线','刻度尺','组内均线','连羽尖','圈出差异'][theme]}</button></div>`
+ const chartArea=`<div class="obGraph" style="--cols:${data.length}">${data.map(chart).join('')}</div>`
+ const mode=['折屏聚焦','朱批','原表','明室','剥色','对齐尺','钉住此帧','聚光','显影'][theme]
+ const read=`<div class="obRead"><button class="obMode" aria-pressed="false">${mode}</button><button data-ob="-1" aria-label="上一组">‹</button><output aria-live="polite"></output><button data-ob="1" aria-label="下一组">›</button></div>`
+ const image='<div class="obImage"></div>'
+ return `<section class="observatory design${theme}">${[
+ lead+image+key+chartArea+read,
+ '<div class="flyleaf">'+lead+image+key+read+'</div>'+chartArea,
+ image+lead+chartArea+read+key,
+ lead+key+image+chartArea+read,
+ image+lead+chartArea+key+read,
+ '<div class="obPanel">'+lead+read+key+'</div>'+chartArea+image,
+ image+chartArea+lead+key+read,
+ image+lead+key+read+chartArea,
+ lead+image+chartArea+key+read
+ ][theme]}</section>`
+}
+function findings(s){
+ const cards=s.items.map(([label,detail],n)=> {
+  const art=`<i style="--pos:${n%5*25}%"></i>`,id=`<b>${num(n+1)}</b>`,name=`<strong>${esc(label)}</strong>`,body=`<span>${esc(detail)}</span>`
+  return `<button data-step="${n}" style="--n:${n};--angle:${(n-(s.items.length-1)/2)*4}deg">${[art+id+name+body,id+name+body,id+art+name+body,art+name+id+body,name+body+id,id+name+body,art+id+name+body,id+name+body,art+name+body+id][theme]}</button>`
+ }).join('')
+ return `<section class="findings design${theme}"><div class="obImage"></div><div class="obHead"><h2>${esc(s.title)}</h2><p>${esc(s.body)}</p><button class="obAll" aria-pressed="false">展开全部</button></div><div class="obNotes" style="--cols:${s.items.length}">${cards}</div></section>`
+}
+function mountObservation(el,s,print){
+ if(print)return
+ if(s.type==='summary'){
+  const btn=$('.obAll',el)
+  btn.onclick=()=>{const on=el.classList.toggle('allNotes');btn.setAttribute('aria-pressed',!!on);btn.textContent=on?'逐条讲解':'展开全部'}
+  return
+ }
+ const cells=all('[data-measure]',el),gap=$('[data-gap]',el)
+ const guide=$('[data-guide]',el)
+ guide.onclick=()=>guide.setAttribute('aria-pressed',!!el.classList.toggle('guiding'))
+ let current=0,sorted=false,pin=-1
+ const mode=$('.obMode',el),modeName=mode.textContent
+ const modeOff=['平展','收批','看图','暗室','复色','收尺','解锁','散光','收起'][theme]
+ mode.onclick=()=>{
+  const on=el.classList.toggle('obInspect')
+  mode.setAttribute('aria-pressed',!!on)
+  mode.textContent=on?modeOff:modeName
+  if(theme===6){
+   pin=on?current:-1
+   cells.forEach((c,i)=>c.classList.toggle('pinned',i===pin))
+   if(on&&cells.length>1)select((pin+1)%cells.length)
+  }
+  if(theme===2){guide.disabled=!!on;if(on){el.classList.remove('guiding');guide.setAttribute('aria-pressed',false)}}
+ }
+ const delta=i=>Number(s.items[i][2])-Number(s.items[i][1])
+ function select(n){
+  if(theme===6&&pin>=0&&n===pin&&cells.length>1){
+   const o=order(),direction=(o.indexOf(n)+1)%o.length===o.indexOf(current)?-1:1
+   n=o[(o.indexOf(n)+direction+o.length)%o.length]
+  }
+  current=n
+  cells.forEach((cell,i)=>cell.setAttribute('aria-pressed',i===n))
+  const r=s.items[n]
+  $('.obRead output',el).textContent=r[0]+'　'+r[1]+' → '+r[2]+s.unit+'　'+(difference(r[1],r[2],s.unit)?'差值 '+difference(r[1],r[2],s.unit):'')
+ }
+ cells.forEach((cell,i)=>cell.onclick=()=>select(i))
+ const order=()=>cells.map((_,i)=>i).sort((a,b)=>sorted?Math.abs(delta(b))-Math.abs(delta(a)):a-b)
+ gap.onclick=()=>{sorted=!sorted;gap.setAttribute('aria-pressed',sorted);gap.textContent=sorted?'恢复原序':'按差值排序';order().forEach((i,k)=>cells[i].style.order=k);if(cells.length)select(order()[0])}
+ all('[data-ob]',el).forEach(btn=>btn.onclick=()=>{const o=order();select(o[(o.indexOf(current)+Number(btn.dataset.ob)+o.length)%o.length])})
+ if(cells.length)select(0)
+}
+
+// Evidence edition. No conversion of the supplied numbers, including units and qualifiers.
+const isExhibit=s=>['metric','scan','switch','refs','compare'].includes(s.type)
+function engravingPlate(t){
+ const paths=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+ const drawing=[
+  ()=>paths(28,i=>`<g transform="rotate(${(i-13.5)*5} 400 556)"><path d="M400 556L379 50L421 50Z" fill="${i%2?'#cb984a':'#ffe698'}" fill-opacity=".15"/><path d="M400 556V50M383 82H417" stroke="#f4c773" opacity=".7"/></g>`),
+  ()=>paths(12,i=>`<path d="M${60+i*61} 50V550" opacity=".16"/>`)+'<path d="M36 38H764V562H36ZM44 46H756V554H44ZM390 40l10 20 10-20" stroke-width="3"/>',
+  ()=>paths(4,i=>`<path stroke-width="4" d="M${i%2?732:12} ${i>1?560:40}h56m-28 -28v56"/>`)+paths(38,i=>`<path d="M${25+20*i} 512v${i%5?10:24}"/>`),
+  ()=>paths(12,i=>`<path stroke="hsl(${178+i*10} 94% 78%)" d="M0 370L305 320L515 285L800 ${108+i*27}" opacity=".47"/>`)+'<path d="M170 510L410 70L655 510ZM410 70L468 153L710 471L655 510M710 471L193 471" stroke-width="2"/>',
+  ()=>paths(16,i=>`<path d="M0 ${445+i*7}Q180 ${265+i*12} 317 ${417+i*7}T580 ${370+i*8}T800 ${408+i*10}" opacity=".36"/>`),
+  ()=>paths(65,i=>`<path stroke-width="2" d="M${16+i*12} 460v${i%8?16:42}"/>`)+paths(4,i=>`<g transform="translate(${i%2?760:40} ${i>1?560:40})"><circle r="13"/><path d="M-9 7L9-7" stroke-width="4"/></g>`),
+  ()=>paths(13,i=>`<path d="M${i*67-30} 12l-44 65h34l44-65Z" fill="currentColor"/>`)+'<path d="M0 100H800M0 468H800M32 486V566H768V486M400 470V566" stroke-width="2"/>',
+  ()=>paths(24,i=>`<path d="M0 ${535+i*3}Q258 ${572-i*6} 434 ${464+i*3}T800 ${80+i*13}" opacity=".65" stroke-width="1.5"/>`),
+  ()=>'<path stroke-width="4" d="M685 137C500 7 30 93 50 317S601 546 727 360S596 49 257 104M100 500Q300 473 663 485M103 510Q305 490 664 487"/>'
+ ][t]()
+ return `<svg class="xEtch" aria-hidden="true" viewBox="0 0 800 600" fill="none" stroke="currentColor">${drawing}</svg>`
+}
+function exhibit(s,i){
+ const t=s.type,r=s.items
+ const pick=arr=>`<div class="xPick">${arr.map((x,j)=>`<button data-step="${j}">${esc(x)}</button>`).join('')}</div>`
+ const tools=t==='refs'?'':pick(t==='scan'?['全览',...hits(s).map(x=>r[x-1]?.[0]||num(x))]:labels(s))
+ const title=`<div class="xTitle"><h2>${esc(s.title)}</h2><p>${esc(s.body)}</p>${tools}</div>`
+ const scene=`<div style="--index:${({scan:25,refs:75,compare:100,switch:50,metric:0})[t]}%" class="xArt"  aria-hidden="true"></div>`
+ const stamp=`<div class="xFolio" aria-hidden="true">${num(i+1)}</div>`
+ const tag=(x,y)=>`<span>${esc(x)}</span><b>${esc(y)}</b>`
+ let content=''
+ if(t==='metric'){
+  const value=`<div class="xValue" aria-live="polite"><strong></strong><small></small></div>`
+  const label='<div class="xCaption"></div>'
+  const etch=engravingPlate(theme)
+  const both=`<div class="xPair">${r.map(([x,y,u],k)=>`<button data-step="${k}">${tag(x,y+u)}</button>`).join('')}</div>`
+  content=`<div class="xNumber">${[
+   etch+value+label,label+value+etch,value+etch+label,etch+label+value,
+   label+etch+value,etch+'<div class="xLCD">'+value+'</div>'+label,
+   etch+label+value,'<i class="xSun"></i>'+value+etch+label,
+   '<div class="xPaper">'+value+label+etch+'</div>'
+  ][theme]}</div>`+both
+ }
+ if(t==='scan'||t==='refs'){
+  const audit=t==='scan',rows=hits(s)
+  content=`<div class="xLedger" style="--lines:${r.length}">${r.map((a,n)=>{
+   const [id,x,y]=audit?a:[num(n+1),...a],target=rows.indexOf(n+1)+1
+   const attrs=audit?`data-proof="${n}"${target?' data-step="'+target+'"':''}`:`data-source="${n}"`
+   return `<button ${attrs} class="xRow" aria-pressed="false"><i>${esc(id)}</i><strong>${esc(x)}</strong><span>${esc(y)}</span></button>`
+  }).join('')}</div>`
+  if(!audit)content+='<div class="xEndmark" aria-hidden="true">'+engravingPlate(theme)+'</div>'
+  if(audit&&theme===8)content+='<button class="xReveal" aria-pressed="false">蓝光逐行显影</button>'
+  if(audit&&theme===6)content+='<div class="xJog"><button data-frame="-1" aria-label="上一条记录">◀</button><output></output><button data-frame="1" aria-label="下一条记录">▶</button></div>'
+ }
+ if(t==='switch'){
+  content=`<div class="xChoice">${r.map(([name,input,result,note],n)=>`<button data-step="${n}"><i>${esc(name)}</i><div>${tag(s.variable,input)}</div><strong>${esc(result)}</strong><p>${esc(note)}</p></button>`).join('')}</div>`
+ }
+ if(t==='compare')content=`<div class="xLight"><div class="diff"><div></div><b></b><input type="range" aria-label="图片对照" min="0" max="100"></div><button class="xCenter" aria-label="还原居中分界线"><output>50 / 50</output>　居中</button><div class="xLegend">${r.map(a=>`<span>${esc(a[1])}</span>`).join('')}</div></div>`
+ return `<section class="exhibit design${theme} x-${t}">${scene+stamp+title+content}</section>`
+}
+function rowFocus(el,n){
+ const rows=all('.xRow',el)
+ rows.forEach((b,i)=>b.setAttribute('aria-pressed',n===i))
+ el.dataset.proof=n
+ const counter=$('.xJog output',el)
+ if(counter)counter.textContent=n<0?'全片':num(n+1)+' / '+num(rows.length)
+}
+function wireExhibit(el,s,print){
+ if(print)return
+ if(s.type==='compare'){
+  const input=$('.diff input',el)
+  const read=()=>$('.xCenter output',el).textContent=input.value+' / '+(100-Number(input.value))
+  input.addEventListener('input',read)
+  $('.xCenter',el).onclick=()=>{input.value=50;input.dispatchEvent(new Event('input',{bubbles:true}));input.focus()}
+ }
+ const mark=n=>rowFocus(el,+el.dataset.proof===n?-1:n)
+ all('.xRow:not([data-step])',el).forEach((b,i)=>b.onclick=()=>mark(+(b.dataset.proof??b.dataset.source)))
+ const lamp=$('.xReveal',el)
+ if(lamp)lamp.onclick=()=>{
+  const on=el.classList.toggle('xUV')
+  lamp.textContent=on?'全部显影':'蓝光逐行显影'
+  lamp.setAttribute('aria-pressed',!!on)
+  if(+el.dataset.proof<0)rowFocus(el,0)
+ }
+ all('[data-frame]',el).forEach(b=>b.onclick=()=>{
+  const total=s.items.length,j=+el.dataset.proof
+  rowFocus(el,(j<0?(+b.dataset.frame>0?0:total-1):(j+ +b.dataset.frame+total)%total))
+ })
+}
+function applyExhibit(el,s,j,print){
+ const dial=$('.rotaryKnob',el)
+ if(theme===5&&dial&&!print){
+  dial.setAttribute('aria-valuemin','0');dial.setAttribute('aria-valuemax','1')
+  dial.setAttribute('aria-valuenow',j);dial.setAttribute('aria-valuetext',s.items[j]?.[0]||'')
+  dial.style.transform='rotate('+(j?68:-68)+'deg)'
+ }
+ if(!print&&!reduced()&&el.isConnected){
+  const focus=({metric:'.xEtch',scan:'.xRow[aria-pressed=true]',switch:'.xChoice button[aria-pressed=true]'})[s.type]
+  const pose=['rotateY(38deg)','rotateY(-55deg)','translateX(-32px) skewX(-6deg)','skewX(8deg)','translateX(42px)','translateY(-13px)','translateY(21px)','rotate(-5deg)','rotate(2deg)'][theme]
+  if(focus)$(focus,el)?.animate([{opacity:.4,transform:pose},{}],{duration:430,easing:'cubic-bezier(.2,.74,.3,1)'})
+ }
+ if(s.type==='metric'){
+  const [label,v,u]=s.items[j]
+  const number=$('.xValue strong',el)
+  number.textContent=v
+  $('.xValue small',el).textContent=u
+  $('.xCaption',el).textContent=label
+  number.style.setProperty('--chars',Math.max(2,String(v).length))
+  if(!print&&!reduced())number.animate([{opacity:.25,translate:theme===5?'0 -22px':'0 18px'},{opacity:1,translate:'0 0'}],{duration:340,easing:'ease-out'})
+ }
+ if(s.type==='scan'){
+  const marked=hits(s)
+  rowFocus(el,j?marked[j-1]-1:-1)
+  if(print)all('.xRow',el).forEach((r,n)=>r.setAttribute('aria-pressed',marked.includes(n+1)))
+ }
+ if(s.type==='compare'){
+  const v=print?50:j?22:78
+  $('.diff',el).style.setProperty('--cut',v+'%')
+  $('.diff input',el).value=v
+  $('.xCenter output',el).textContent=v+' / '+(100-v)
  }
 }
 

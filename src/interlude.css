@@ -1,0 +1,85 @@
+.interlude{position:absolute;inset:0;overflow:hidden;background:var(--paper);color:var(--type);isolation:isolate}
+.interlude i{display:block;background:var(--panorama) var(--crop) center/500% 100%;height:100%}
+.interlude>div:not(.writing),.interlude strong{position:absolute;z-index:-1}
+.interlude .writing{position:absolute;top:49%;transform:translateY(-50%);left:10%;width:48%;max-height:68%;overflow:auto;scrollbar-width:thin}
+.interlude small{font:20px var(--face);letter-spacing:.15em;color:var(--spot)}
+.interlude h2{font:var(--weight) var(--pt)/1.18 var(--face)!important;margin:24px 0;text-wrap:balance}
+.interlude p{font:24px/1.65 var(--face);text-wrap:pretty}
+.returns{margin-top:29px;display:flex;flex-wrap:wrap;gap:8px}
+.returns button{font-size:17px;padding:10px;border-block:1px solid currentColor;max-width:46%}
+.returns button span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.returns button b{font:14px var(--mono);color:var(--spot)}
+.returns button:is(:hover,:focus-visible){color:var(--paper)!important;background:var(--type)}
+.returns button:hover b{color:inherit}
+.set0{--paper:#110f0a;--type:#f8ebcb;--spot:#e8bc6b}
+.triptych{inset:13% 7% 18% 55%;display:flex;gap:11px;perspective:900px}
+.triptych i{flex:1;border:1px solid #ba9457;transform:translateY(calc((var(--j) - 1)*35px)) rotateY(-12deg);background-size:840% 100%;box-shadow:inset 0 0 36px #150900}
+.set0 .writing{width:41%;font-family:var(--song)}
+.set0 .returns button{border:1px solid #c3a060;border-radius:50px}
+.set1{--paper:#f7edda;--type:#221914;--spot:#b72913;background:linear-gradient(90deg,#ecdcc1,transparent 46%,#54301b33 49.9%,#fff8 50%,transparent 54%),var(--paper)}
+.frontis{inset:18% 56% 18% 10%;border:1px solid;padding:11px}
+.frontis strong{right:-20px;bottom:-16px;background:#ac210f;color:white;padding:14px;font:32px var(--song);z-index:1;rotate:-4deg}
+.set1 .writing{left:55%;width:36%}
+.set2{--paper:#0925d2;--type:#fff;--spot:#efff00}
+.set2>strong{font:900 480px/.9 Arial;color:#efff00;right:6%;top:15%;letter-spacing:-.09em}
+.rip{inset:47% -3% 11% 54%;rotate:-9deg;clip-path:polygon(0 3%,38% 0,41% 4%,64% 1%,100% 4%,100% 91%,65% 96%,42% 94%,0 100%)}
+.set2 .writing{left:17%;width:39%}
+.set2 .returns button{border:2px solid;rotate:-3deg}
+.set3{--paper:#0d0b18;--type:#f8edff;--spot:#c99eff}
+.splitRay{inset:12% 0 15% 52%;display:flex;transform:skew(-17deg);gap:9px}
+.splitRay i{width:32%;background-size:860% 100%;mask-image:linear-gradient(transparent,#000 18% 82%,transparent)}
+.splitRay i:nth-child(2){transform:scaleY(-1)}
+.set3 .writing{left:8%;width:42%}
+.set4{--paper:#eeead9;--type:#123e37;--spot:#a42711}
+.rangeView{inset:41% 0 0}
+.rangeView i{background-size:100% 100%;mask-image:linear-gradient(transparent,#000 44%)}
+.set4 .writing{top:34%;left:16%;width:72%;text-align:center}
+.set4 .returns,.set6 .returns{justify-content:center}
+.set5{--paper:#dfdbd0;--type:#191a18;--spot:#c12d07}
+.rack{inset:15% 7% 24%;display:flex;gap:12px;align-items:flex-end}
+.rack strong{position:static;font:bold 134px/1 Arial;background:#242423;color:#ff541d;padding:15px}
+.rack i{height:100%;width:24%;margin-left:auto;border:8px solid #b3afa6}
+.rack i:last-child{width:7%;margin:0}
+.set5 .writing{left:8%;top:35%;width:47%}
+.set5 .returns button{border:0;background:#f5f3eb;box-shadow:0 4px #9e9b91}
+.set6{--paper:#101c28;--type:#ffeed2;--spot:#ffb069}
+.scope{inset:11% 0 49%}
+.scope i{background-size:100% 150%;background-position:center}
+.set6 .writing{top:67%;width:86%;left:7%;text-align:center}
+.set6 h2,.set4 h2{font-size:min(var(--pt),55px)!important;margin:10px 0}
+.set6 .returns{margin-top:10px}
+.set7{--paper:#170201;--type:#ffeac2;--spot:#ff9f53}
+.orbit{width:690px;height:690px;right:-1%;top:7%;border-radius:50%;overflow:hidden;background:#be1206}
+.orbit i{background:var(--plume) center/cover;mix-blend-mode:multiply}
+.set7 .writing{width:43%}
+.set8{--paper:#faf9f0;--type:#15228c;--spot:#b53525;background:radial-gradient(#202db21f 1px,transparent 1px) 0 0/18px 18px,var(--paper)}
+.proof{inset:20% 10% 22% 57%;rotate:5deg;border:2px solid;padding:12px;background:white;box-shadow:6px 9px #161d7c20}
+.proof:before{content:'';position:absolute;width:160px;height:39px;background:#e3d5adbb;top:-15px;left:33%;rotate:-11deg}
+.proof strong{bottom:6%;left:-7%;border:3px solid;border-radius:50%;color:#b53525;font:italic 47px var(--song);padding:8px 17px;rotate:-18deg;z-index:1}
+.set8 .writing{width:43%}
+.set8 .returns button{border:2px dashed}
+.quote .interlude i{background-position-y:65%}
+.end .interlude i{filter:sepia(.32)}
+@media print{.returns{display:none}.interlude .writing{overflow:visible}}
+body #board .interlude .writing :is(h2,p),body #printBook .interlude .writing :is(h2,p){color:var(--type)!important;opacity:1!important}
+.interlude .writing p{font-size:23px!important}
+.set5 .rack strong{position:absolute;bottom:0;left:53%;font-size:72px}
+.set5 .writing{top:46%}
+.set5 .rack i:last-child{margin-left:10px}
+.set7 .orbit i{mix-blend-mode:normal;filter:contrast(1.28);background-position:right}
+.end .triptych{inset:18% 5% 17% 56%;transform:rotate(-7deg)}
+.end .triptych i{transform:rotate(calc((var(--j) - 1)*13deg));transform-origin:50% 105%}
+.end .frontis{border-radius:50%;overflow:hidden;aspect-ratio:1;height:auto}
+.end .set2>strong{color:transparent;-webkit-text-stroke:4px #efff00}
+.end .splitRay{transform:skew(17deg);right:4%}
+.end .rangeView{transform:scaleX(-1)}
+.end .scope i{background-position:bottom}
+.end .proof{rotate:-6deg}
+.end .rack{transform:scaleY(-1)}
+.end .rack strong{transform:scaleY(-1)}
+.set8 .writing h2{text-decoration:underline;text-decoration-color:#224adc38;text-underline-offset:.12em;text-decoration-thickness:6px}
+body[data-theme="2"] .cover .poster h1{transform:rotate(-5deg);font-weight:950;letter-spacing:-.05em}
+body[data-theme="1"] .cover .poster h1{border-block:2px solid;padding-block:18px;width:fit-content}
+body[data-theme="6"] .cover .poster h1{text-shadow:0 2px #fff9;font-family:var(--song);letter-spacing:.08em}
+body[data-theme="5"] .cover .poster h1{border-left:14px solid #d32d08;padding-left:26px}
+body[data-theme="8"] .cover .poster h1{width:fit-content;border-bottom:4px dashed #fff9;padding-bottom:12px}

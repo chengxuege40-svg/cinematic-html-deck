@@ -54,8 +54,20 @@ function run(html,fixtures){
      for(let i=0;i<doc.slides.length;i++){
       const s=doc.slides[i],markup=layout(s,i)
       assert.ok(!markup.includes('undefined')&&!markup.includes('NaN'),s.type+' '+n)
+      if(s.type==='metric'){assert.ok(markup.includes('xNumber'));assert.ok(!markup.includes('class="dial"'))}
+      if(s.type==='switch')assert.ok(markup.includes('xChoice'))
+      if(['refs','scan'].includes(s.type))assert.equal((markup.match(/class="xRow"/g)||[]).length,s.items.length)
+      if(s.type==='compare')assert.ok(markup.includes('xCenter'))
       if(s.type==='index')assert.equal((markup.match(/data-place=/g)||[]).length,5)
-      if(s.type==='bars')assert.equal((markup.match(/data-measure=/g)||[]).length,s.items.length)
+      if(s.type==='bars'){
+       assert.equal((markup.match(/data-measure=/g)||[]).length,s.items.length)
+       for(const token of ['obMode','data-guide','data-gap','obGraph','obRead','design'+n])assert.ok(markup.includes(token),token)
+       assert.equal((markup.match(/class="obGuide"/g)||[]).length,s.items.length)
+      }
+      if(s.type==='summary'){
+       assert.ok(markup.includes('obAll'))
+       assert.equal((markup.match(/data-step=/g)||[]).length,s.items.length)
+      }
       if(s.type==='steps')assert.equal((markup.match(/data-step=/g)||[]).length,s.items.length)
      }
     }

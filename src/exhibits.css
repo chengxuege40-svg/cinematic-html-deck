@@ -1,0 +1,296 @@
+/* Each proscenium is framed inside the existing 1440-unit stage. */
+.exhibit{position:absolute;inset:0;isolation:isolate;overflow:hidden;background:var(--paper);color:var(--fg);font-family:var(--face);--rule:color-mix(in srgb,var(--fg) 25%,transparent);--wash:color-mix(in srgb,var(--spot) 10%,var(--paper))}
+.exhibit :is(button,strong,span,p,i,b){overflow-wrap:anywhere}
+.exhibit button{color:inherit;transition:background .32s,color .25s,transform .44s var(--fast),opacity .35s}
+.exhibit button:is(:hover,:focus-visible){outline:2px solid var(--spot);outline-offset:3px;color:var(--fg)!important}
+.xTitle,.xArt,.xNumber,.xPair,.xFolio,.xLedger,.xChoice,.xLight{position:absolute}
+.xTitle{left:8%;width:34%;top:25%;z-index:1}
+body .exhibit .xTitle h2{font:var(--weight) 57px/1.22 var(--face)!important;color:var(--fg)!important;text-wrap:balance;letter-spacing:-.02em}
+body .exhibit .xTitle p{font:24px/1.55 var(--face)!important;margin-top:21px;color:var(--fg)!important;text-wrap:pretty}
+.xPick{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.xPick button,.xReveal,.xJog button{font-size:19px;border:1px solid var(--rule);padding:11px 20px}
+.xPick button[aria-pressed=true],.exhibit .xReveal[aria-pressed=true]{background:var(--spot);color:var(--paper)!important}
+.xArt{inset:0;pointer-events:none;z-index:-2}
+.xFolio{display:none;pointer-events:none}
+.xNumber{inset:13% 6% 16% 43%;display:grid;place-items:center;isolation:isolate}
+.xEtch{position:absolute;inset:0;width:100%;height:100%;color:var(--spot);z-index:-1}
+.xValue{display:flex;align-items:baseline;gap:14px;line-height:1;white-space:nowrap}
+.xValue strong{font:500 min(var(--size,250px),calc(690px / var(--chars)))/.95 var(--face);letter-spacing:-.05em}
+.xValue small{font:30px var(--face)}
+.xCaption{position:absolute;top:77%;font-size:24px;letter-spacing:.12em}
+.xPair{display:none;gap:20px;left:8%;bottom:20%;font-size:20px}
+.xPair button{display:flex;flex-flow:column;align-items:flex-start;border-left:2px solid var(--spot);padding-left:16px}
+.xPair b{font:27px var(--mono)}
+.xLedger{inset:19% 8% 20% 45%;display:grid;grid-template-rows:repeat(var(--lines),minmax(0,1fr))}
+.xLedger .xRow{display:grid;grid-template-columns:18% 54% 24%;gap:2%;text-align:left;align-items:center;justify-content:stretch;border-top:1px solid var(--rule);font-size:24px;padding:0 16px;position:relative;min-height:0}
+.xLedger .xRow:last-child{border-bottom:1px solid var(--rule)}
+.xLedger i{color:var(--spot);font:22px var(--mono)}
+.xLedger strong{font-weight:550}
+.xLedger span{font-size:21px}
+.x-scan .xLedger span{text-align:right}
+.x-refs .xLedger .xRow{grid-template-columns:10% 22% 64%}
+.xLedger button[aria-pressed=true]{background:var(--wash);box-shadow:inset 4px 0 var(--spot)}
+.xChoice{inset:19% 8% 19% 44%;display:flex;gap:22px}
+.xChoice button{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;text-align:left;gap:22px;padding:22px 25px;border-block:1px solid var(--rule);opacity:.62}
+.xChoice button[aria-pressed=true]{background:var(--wash);border-color:var(--spot);opacity:1;transform:translateY(-10px)}
+.xChoice i{font:24px var(--face)}
+.xChoice div{display:flex;flex-wrap:wrap;gap:10px;font:19px var(--face)}
+.xChoice strong{font:600 56px/1.14 var(--face);color:var(--spot)}
+body .exhibit .xChoice p{font:21px/1.5 var(--face)!important;margin:0;color:inherit!important}
+.xLight{width:51%;right:7%;top:49%;transform:translateY(-50%)}
+.exhibit .xLight .diff{border-radius:0;box-shadow:none;outline:1px solid var(--rule);max-height:49vh}
+#board .exhibit .diff,#printBook .exhibit .diff{max-height:none}
+.xLegend{display:flex;justify-content:space-between;gap:30px;font-size:20px;padding:17px 0;border-bottom:1px solid var(--rule)}
+.xLight:focus-within{outline:3px solid var(--spot)}
+/* Gilt facets */
+.design0.exhibit{--paper:#110f0c;--fg:#fff2ce;--spot:#e9bd68}
+.design0 .xArt{background:var(--art) right center/cover;opacity:.49;mask-image:linear-gradient(105deg,transparent 9%,#000 80%)}
+.design0.x-metric .xNumber{inset:13% 5% 11% 39%;clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%);background:#151008ad}
+.design0 .xValue{color:#ffe0a0;text-shadow:0 4px 17px #0d0802;transform:translateY(-35px)}
+.design0 .xValue strong{font-family:Georgia,serif;--size:230px}
+.design0 .xCaption{top:66%;padding:6px 16px;background:#8d260f;color:#fff7df}
+.design0 .xPick button{border-radius:50px}
+.design0 .xLedger{background:#120e09ed;inset:17% 14% 20% 42%;padding-inline:28px;border-inline:1px solid var(--spot)}
+.design0 .xLedger .xRow[aria-pressed=true]{box-shadow:none;background:linear-gradient(90deg,#e3b45b3b,transparent);border-color:var(--spot)}
+.design0 .xChoice{right:14%;perspective:1300px}
+.design0 .xChoice button{background:#15110bf5;border:1px solid #d9ad64;transform:rotateY(-17deg);opacity:.82}
+.design0 .xChoice button[aria-pressed=true]{transform:rotateY(0);background:#2d2113}
+.design0 .xLight{width:47%;right:11%;padding:12px;background:var(--paper);border:1px solid var(--spot)}
+/* Stitched leaves */
+.design1.exhibit{background:linear-gradient(90deg,#e9dbbb,transparent 9% 47%,#9b804645 49.9%,#fff9 50%,transparent 54%),var(--paper)}
+.design1 .xTitle{left:55%;top:27%;width:34%}
+.design1 .xArt{inset:17% 50.2% 17% 49.1%;border-inline:1px solid var(--rule);background:radial-gradient(ellipse,#583013 25%,transparent 32%) center/100% 25%}
+.design1 .xNumber{inset:15% 53% 16% 6%;background:#efe4c691}
+.design1 .xValue{color:var(--spot);transform:rotate(-5deg);background:var(--paper);padding:8px 25px;border:9px double;outline:3px solid;outline-offset:5px}
+.design1 .xValue strong{font-family:var(--song);font-weight:700;--size:188px}
+.design1 .xCaption{top:83%;background:var(--paper);padding-inline:12px}
+.design1 .xLedger,.design1 .xChoice{inset:18% 53% 18% 6%;border-block:4px double var(--fg)}
+.design1 .xLedger .xRow{padding:0 7px}
+.design1 .xLedger .xRow[aria-pressed=true]{box-shadow:none}
+.design1 .xLedger .xRow[aria-pressed=true]:before{content:'';position:absolute;right:-8px;width:26%;height:58%;border:3px solid var(--spot);border-radius:50%;rotate:-7deg}
+.design1.x-refs .xLedger .xRow{grid-template-columns:11% 19% 66%}
+.design1 .xChoice{flex-direction:column;gap:0}
+.design1 .xChoice button{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+.design1 .xChoice button[aria-pressed=true]{transform:none}
+.design1 .xChoice strong{grid-row:1/3;grid-column:2;text-align:center;font-family:var(--song)}
+.design1 .xChoice p{grid-column:span 2}
+.design1 .xLight{width:41%;left:6%;outline:4px double;padding:12px}
+/* Register, trim, overprint */
+.design2 .xTitle{left:17%;width:31%;top:24%}
+.design2 .xArt{inset:0 0 0 65%;background:radial-gradient(#fbff672e 1.8px,transparent 2px) 0 0/8px 8px;transform:skew(-12deg)}
+.design2 .xNumber{inset:14% 5% 14% 45%}
+.design2 .xValue strong{font-family:Arial,sans-serif;font-weight:1000;--size:336px;letter-spacing:-.095em;text-shadow:9px 8px #fa3831,-9px -5px #0dd1e1}
+.design2 .xValue{rotate:-9deg;color:var(--spot)}
+.design2 .xCaption{top:76%;color:var(--paper);background:var(--spot);padding:8px 26px;rotate:-6deg;font-weight:bold}
+.design2 .xPick button{border:2px solid var(--fg)}
+.design2 .xLedger{inset:19% 6% 19% 50%;rotate:-2deg;background:#fffbe9;color:#14152a;--fg:#14152a;--spot:#142ad5;--rule:#111;--wash:#eaff00;box-shadow:-14px 16px #e52e28}
+.design2 .xLedger .xRow{border-top:3px solid;letter-spacing:-.02em}
+.design2 .xLedger i{font-weight:bold}
+.design2 .xChoice{inset:23% 6% 21% 50%;gap:0;rotate:4deg}
+.design2 .xChoice button{border:3px solid;opacity:1}
+.design2 .xChoice button[aria-pressed=true]{background:var(--spot);color:var(--paper)!important;transform:translateY(-22px) rotate(-6deg);box-shadow:8px 9px #fa492d}
+.design2 .xChoice button[aria-pressed=true] strong{color:inherit}
+.design2 .xLight{width:44%;right:6%;padding:13px;background:#fffded;color:#1922a2;rotate:-2deg;box-shadow:10px 13px #eeff00}
+/* Optical bench */
+.design3 .xArt{inset:8% 40% 10% 0;background:var(--art) right/cover;opacity:.67;mask-image:linear-gradient(90deg,#000,transparent)}
+.design3 .xNumber{inset:15% 5% 12% 40%}
+.design3 .xEtch{filter:drop-shadow(0 0 9px #ce79ff)}
+.design3 .xValue strong{font-family:Arial;font-weight:200;--size:174px;color:#fff;text-shadow:-3px 0 #a86bad,3px 0 #55a0bf}
+.design3 .xCaption{top:73%;color:var(--a)}
+.design3 .xTitle{top:28%;width:31%}
+.design3 .xLedger{inset:18% 8% 18% 43%;border-left:1px solid #82ddfe;padding-left:15px}
+.design3 .xLedger .xRow[aria-pressed=true]{box-shadow:none;background:linear-gradient(98deg,#74c5ff40,#ce89ff29,transparent);border-color:var(--a)}
+.design3 .xChoice{flex-direction:column;gap:7px}
+.design3 .xChoice button{display:grid;grid-template-columns:46% 54%;gap:12px;transform:skewX(-8deg);background:linear-gradient(90deg,#74c5ff22,transparent)}
+.design3 .xChoice button>*{transform:skewX(8deg)}
+.design3 .xChoice strong{grid-column:2;grid-row:1/3;color:var(--a);font-weight:300}
+.design3 .xChoice p{grid-column:span 2}
+.design3 .xLight{border-left:4px solid #acccfe;padding-left:20px}
+/* Continuous mountains */
+.design4 .xArt{background:var(--panorama) center/100% 100%;inset:44% 0 0;mask-image:linear-gradient(transparent,black 60%)}
+.design4 .xTitle{left:12%;top:21%;width:39%}
+.design4 .xNumber{inset:13% 9% 12% 52%;background:linear-gradient(90deg,transparent 9%,#f6eedb 9% 91%,transparent 91%);mask-image:linear-gradient(#000 80%,transparent)}
+.design4 .xEtch{color:#126e56;opacity:.63}
+.design4 .xValue{transform:translateY(-46px);color:#164b3d}
+.design4 .xValue strong{font-family:var(--song);--size:209px}
+.design4 .xCaption{writing-mode:vertical-rl;right:16%;top:13%;background:#9e2a15;color:#fff7dd;padding:13px 6px}
+.design4 .xLedger,.design4 .xChoice{inset:17% 9% 25% 51%;background:#f6efdbed;padding:0 16px;border-inline:3px double var(--fg)}
+.design4 .xChoice button{justify-content:center;transform:none}
+.design4 .xChoice i{border-bottom:2px solid var(--spot);padding-bottom:7px}
+.design4 .xLight{width:44%;right:7%;padding:14px;background:#f6efdb;border-inline:5px double}
+.design4.x-refs .xLedger{inset:34% 9% 27% 12%;display:flex;gap:15px;padding:20px}
+.design4.x-refs .xRow{display:flex;flex:1;flex-direction:column;align-items:flex-start;justify-content:center;gap:17px;border:0;border-left:1px solid}
+.design4.x-refs .xTitle{top:14%;width:74%}
+/* Machined decimal register */
+.design5 .xTitle{top:24%;left:8%;width:32%}
+.design5 .xNumber{inset:18% 7% 24% 45%;background:linear-gradient(160deg,#f4f3eb,#c4c2b9);box-shadow:inset 1px 2px white,0 8px #92918c,0 14px 20px #0003;border:1px solid #999}
+.design5 .xEtch{color:#34342e}
+.xLCD{background:#22231e;color:#ff7142;box-shadow:inset 0 8px 18px #000,0 2px 1px #fff;padding:11px 36px;transform:translateY(-25px)}
+.xLCD strong{font-family:var(--mono);--size:175px;letter-spacing:.04em}
+.design5 .xCaption{top:65%;background:#efede4;padding:5px 16px;font:20px var(--mono)}
+.design5 .xLedger{inset:16% 7% 24% 44%;background:#cecec6;padding:12px;gap:6px}
+.design5 .xLedger .xRow{background:#f5f4ed;box-shadow:0 3px #aaa;border:none}
+.design5 .xLedger .xRow[aria-pressed=true]{background:#222;color:#fff!important;--spot:#ff6944}
+.design5 .xChoice{inset:19% 7% 25% 43%}
+.design5 .xChoice button{background:#fbfaf1;box-shadow:0 8px #999}
+.design5 .xChoice button[aria-pressed=true]{transform:translateY(6px);background:#292927;color:#fff!important;--spot:#ff8052;box-shadow:0 2px #111}
+.design5 .xLight{top:46%;border:10px solid #b7b6ac;box-shadow:inset 0 5px #0003;padding:9px}
+/* 35 mm */
+.design6 .xArt{inset:10% 0 22%;background:var(--art) center/cover;opacity:.8}
+.design6 .xNumber{inset:16% 8% 26% 48%;background:#0e171d;rotate:3deg;box-shadow:0 12px 25px #0006}
+.design6 .xEtch{color:#fff6dd}
+.design6 .xValue strong{font-family:var(--mono);--size:183px}
+.design6 .xCaption{top:83%;left:11%;font:22px var(--mono)}
+.design6 .xTitle{top:20%;width:37%;color:#0e2632;--fg:#0e2632;--spot:#0e2632;--paper:#fff5dc;background:#fff4dadb;padding:23px}
+.design6 .xLedger{inset:14% 7% 25% 48%;padding:10px 28px;background:#112333f5;border-inline:9px dashed #eadbc1}
+.design6 .xRow[aria-pressed=true]{background:#fecc83;color:#0f2031!important;--spot:#9c2f13}
+.xJog{position:absolute;bottom:22%;left:9%;display:flex;align-items:center;gap:14px;background:#101b28;padding:5px 9px;font:20px var(--mono)}
+.design6 .xChoice{inset:15% 7% 25% 48%;border-block:9px dashed;background:var(--paper);gap:0}
+.design6 .xChoice button{opacity:.85}
+.design6 .xChoice button[aria-pressed=true]{transform:none;background:#f6e6bc;color:#192638!important;--spot:#a1361c}
+.design6 .xLight{width:45%;top:45%;padding:10px 16px;background:var(--paper);border-block:9px dashed}
+/* Lacquer */
+.design7 .xArt{inset:9% 50% 10% 0;background:var(--dusk) center/cover;mask-image:linear-gradient(90deg,#000,transparent);opacity:.74}
+.design7 .xNumber{inset:12% 7% 14% 42%}
+.xSun{position:absolute;height:86%;aspect-ratio:1;background:linear-gradient(160deg,#ff4924,#a60405 61%,#420201);border-radius:50%;z-index:-2}
+.design7 .xValue strong{color:#ffeda9;font-family:Georgia;--size:245px}
+.design7 .xValue{transform:translateY(-32px)}
+.design7 .xEtch{color:#ffd079}
+.design7 .xCaption{top:66%;color:#fff5db}
+.design7 .xLedger{inset:17% 8% 16% 43%;border-block:4px double #dda954}
+.design7 .xLedger .xRow{border-color:#b48a4a;--spot:#ffcf77}
+.design7 .xLedger .xRow[aria-pressed=true]{background:linear-gradient(110deg,#a70804,transparent);box-shadow:none}
+.design7 .xChoice{flex-direction:column;gap:16px}
+.design7 .xChoice button{display:grid;grid-template-columns:1fr 1fr;gap:13px;border-color:#ca8f44;transform:none}
+.design7 .xChoice button[aria-pressed=true]{background:linear-gradient(100deg,#900900,transparent);--spot:#ffcf77}
+.design7 .xChoice strong{grid-column:2;grid-row:1/3}
+.design7 .xChoice p{grid-column:span 2}
+.design7 .xLight{outline:1px solid #f3bd62;outline-offset:10px}
+/* Inspection desk */
+.design8 .xTitle{top:23%;width:35%}
+.design8 .xArt{background:var(--panorama) left/500% 100%;inset:57% 67% 15% 8%;mix-blend-mode:multiply;opacity:.78}
+.design8 .xNumber{inset:18% 9% 17% 44%;background:#dcd3b9;box-shadow:5px 15px 32px #22336729;rotate:3deg}
+.xPaper{position:absolute;inset:16px 18px;background:repeating-linear-gradient(0deg,#fffefa 0 38px,#d3d8eb 39px 40px);display:grid;place-items:center;isolation:isolate;rotate:-6deg;box-shadow:0 1px 4px #11336640}
+.xPaper:before{content:'';position:absolute;top:-10px;width:170px;height:37px;background:#dfd3a6aa;rotate:6deg}
+.xPaper .xEtch{stroke:#ac231d;z-index:1;pointer-events:none}
+.xPaper strong{font-family:var(--mono);--size:195px}
+.design8 .xCaption{top:72%;background:#fffefa}
+.design8 .xFolio{display:block;right:10%;top:18%;font:26px var(--mono);color:#173298;z-index:1}
+.design8 .xLedger{inset:20% 8% 19% 45%;background:#fff;border:2px solid;padding:9px;box-shadow:6px 7px #2840ab23}
+.design8 .xLedger .xRow{border-top:1px dashed}
+.design8 .xLedger .xRow[aria-pressed=true]:after{content:'';position:absolute;right:1%;width:21%;height:67%;border:3px solid #af211a;border-radius:50%;rotate:-6deg}
+.design8 .xLedger .xRow[aria-pressed=true]{color:var(--spot);box-shadow:none}
+.xReveal{position:absolute;left:45%;bottom:12%;background:#1324a3;color:white!important}
+.xUV .xRow[aria-pressed=false] span{visibility:hidden}
+.xUV .xRow[aria-pressed=true]{background:#e7edff}
+.design8 .xChoice{inset:21% 8% 17% 45%}
+.design8 .xChoice button{background:white;border:1px solid;box-shadow:3px 6px #243ba32b;rotate:3deg}
+.design8 .xChoice button[aria-pressed=true]{rotate:-3deg;color:var(--spot)!important}
+.design8 .xLight{background:white;padding:12px;box-shadow:6px 9px #1024931c;border:2px solid}
+#printBook .exhibit :is(.xPick,.xReveal,.xJog){display:none}
+#printBook .xPair{display:flex}
+#printBook .xChoice button{opacity:1}
+@media(prefers-reduced-motion:reduce){.exhibit button{transition:none}}
+/* Evidence is laid out independently of the number plates. */
+.exhibit .xEndmark{display:none;position:absolute;pointer-events:none;z-index:-1}
+.exhibit .xEndmark svg{width:100%;height:100%}
+.x-scan .xLedger .xRow[aria-pressed=true] strong{font-weight:750}
+.x-refs .xRow span{line-height:1.45}
+.exhibit.design0:not(.x-metric) .xArt{background:var(--panorama) var(--index) center/500% 100%;inset:0 59% 0 0;mask-image:linear-gradient(90deg,#000,transparent);opacity:.4}
+.design0.x-refs .xTitle{top:15%;width:77%}
+.design0.x-refs .xLedger{inset:38% 14% 21% 9%;display:flex;gap:17px;padding:0;border:0;background:none;perspective:1350px}
+.design0.x-refs .xRow{flex:1;display:flex;flex-direction:column;gap:21px;align-items:flex-start;text-align:left;justify-content:center;border:1px solid #ad8c4e;background:linear-gradient(90deg,#18150d,#302010);padding:25px;transform:rotateY(-9deg)}
+.design0.x-refs .xRow[aria-pressed=true]{transform:rotateY(0) translateY(-18px);background:#53391b}
+.design0.x-refs .xRow strong{font:38px var(--song)}
+.design0.x-refs .xEndmark{display:block;inset:0 0 0 53%;opacity:.6}
+.design1.x-refs .xTitle{top:19%;width:35%}
+.design1.x-refs .xArt{background:var(--panorama) 75% center/500% 100%;inset:49% 9% 15% 55%;border:9px double var(--paper)}
+.design1.x-refs .xRow strong{writing-mode:vertical-rl;max-height:135px;justify-self:center;color:var(--spot)}
+.design1.x-refs .xRow[aria-pressed=true]:before{left:9%;width:20%;height:72%}
+.design1.x-scan .xTitle{top:20%}
+.design1.x-scan .xArt{inset:62% 9% 18% 55%;background:var(--panorama) center/cover}
+.design2.x-scan .xTitle,.design2.x-refs .xTitle{left:18%;top:15%;width:71%}
+.design2.x-scan .xPick{position:absolute;right:0;top:0;margin:0}
+.design2.x-scan .xLedger,.design2.x-refs .xLedger{inset:35% 8% 16% 18%;rotate:-1deg}
+.design2.x-refs .xRow{grid-template-columns:15% 24% 57%;border-top:6px solid}
+.design2.x-refs .xRow i{font:bold 60px Arial;letter-spacing:-.09em}
+.design2.x-refs .xRow strong{font-size:34px}
+.design2.x-refs .xRow:nth-child(even){background:var(--paper);color:white;--spot:white}
+.design2.x-refs .xRow[aria-pressed=true]{background:#edff00;color:#171620!important;--spot:#142ad5}
+.design3.x-refs .xEndmark{display:block;inset:16% 56% 12% 2%;opacity:.5}
+.design3.x-refs .xArt{opacity:.16}
+.design3.x-refs .xTitle{top:33%;left:9%}
+.design3.x-refs .xLedger{border-left:0;gap:12px}
+.design3.x-refs .xRow{transform:skewX(-11deg);border-left:3px solid var(--a);background:linear-gradient(90deg,#80cefa2e,transparent)}
+.design3.x-refs .xRow>*{transform:skewX(11deg)}
+.design3.x-refs .xRow:nth-child(2){translate:-37px 0}
+.design3.x-refs .xRow:nth-child(3){translate:-74px 0}
+.design3.x-scan .xLedger{inset:15% 9% 18% 9%;grid-template-rows:1fr;grid-template-columns:repeat(var(--lines),1fr);gap:2px;border:0;top:41%}
+.design3.x-scan .xTitle{top:16%;width:77%;left:10%}
+.design3.x-scan .xPick{position:absolute;right:0;top:0}
+.design3.x-scan .xRow{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:34px;border-left:1px solid #acddff;transform:skewX(-6deg);background:#110f20ca}
+.design3.x-scan .xRow>*{transform:skewX(6deg)}
+.design3.x-scan .xRow i{font-size:34px}
+.design3.x-scan .xRow[aria-pressed=true]{transform:skewX(-6deg) translateY(-14px)}
+.design3.x-compare .xArt{background:var(--panorama) 0% center/500% 100%;opacity:.38}
+.design4.x-scan .xLedger{inset:17% 10% 24% 50%;background:#fbf5e9ed}
+.design4.x-scan .xRow i{border:1px solid;width:fit-content;padding:4px 6px}
+.design4.x-scan .xRow[aria-pressed=true] i{background:var(--spot);color:#fff}
+.design4.x-refs .xTitle{top:13%}
+.design4.x-refs .xLedger{top:36%}
+.design4.x-refs .xRow strong{font:32px var(--song)}
+.design5.exhibit .rotaryWidget{background:#f5f4ef;color:#24241e;border:1px solid #a7a69c;width:94%}
+.design5.exhibit .rotaryMeta span{color:#3e3d39}
+.design5 .xPick{margin-top:15px}
+.design5.x-refs .xTitle{top:15%;left:8%;width:70%}
+.design5.x-refs .xLedger{inset:35% 8% 22% 8%;background:transparent;display:flex;padding:0;gap:22px}
+.design5.x-refs .xRow{display:flex;flex:1;flex-direction:column;justify-content:center;align-items:flex-start;padding:28px;gap:24px;border-top:12px solid #1c1c19}
+.design5.x-refs .xRow:nth-child(2){border-top-color:#bd270b}
+.design5.x-refs .xRow:nth-child(3){border-top-color:#d5a322}
+.design5.x-refs .xRow i{font-size:45px}
+.design5.x-refs .xRow strong{font-size:30px}
+.design6.exhibit:not(.x-metric) .xArt{background:var(--panorama) var(--index) center/500% auto;inset:10% 0 19%;opacity:.62}
+.design6.x-refs .xTitle{width:36%;top:28%}
+.design6.x-refs .xLedger{background:#091926ea;inset:13% 6% 21% 46%;border-block:9px dashed #ffe7b2;border-inline:none}
+.design6.x-refs .xRow{grid-template-columns:10% 29% 57%}
+.design6.x-refs .xRow strong{text-align:right;padding-right:11px}
+.design7.x-refs .xArt{background:var(--plume) center/cover;inset:0 0 0 50%;opacity:.55;mask-image:linear-gradient(90deg,transparent,#000)}
+.design7.x-refs .xLedger{inset:33% 24% 17% 10%;background:#1c0503de}
+.design7.x-refs .xTitle{top:13%;width:68%;left:10%}
+.design7.x-refs .xEndmark{display:block;inset:8% -10% 0 52%;opacity:.9}
+.design7.x-scan .xRow[aria-pressed=true]{background:linear-gradient(90deg,#8c1107,transparent);transform:translateX(-24px)}
+.design8.exhibit .xArt{background-position:var(--index) center}
+.design8.x-refs .xLedger{inset:37% 8% 17% 8%;display:flex;border:0;box-shadow:none;background:transparent;gap:22px}
+.design8.x-refs .xRow{display:flex;flex:1;flex-direction:column;align-items:flex-start;justify-content:center;gap:22px;background:#fff;border:1px solid #2032a865;box-shadow:4px 6px #2032a81a;padding:30px;rotate:-2deg}
+.design8.x-refs .xRow:nth-child(2){rotate:3deg}
+.design8.x-refs .xRow:before{content:'';position:absolute;width:110px;height:30px;background:#e2d3a9ad;left:32%;top:-15px;rotate:-7deg}
+.design8.x-refs .xRow[aria-pressed=true]{transform:translateY(-12px)}
+.design8.x-refs .xRow[aria-pressed=true]:after{left:3%;top:15%;width:28%;height:24%}
+.design8.x-refs .xTitle{top:15%;width:66%}
+.design8.x-refs .xArt{inset:12% 8% 67% 76%}
+.design8.x-scan .xFolio,.design8.x-refs .xFolio{display:none}
+.design8.x-scan .xArt{inset:62% 72% 16% 8%}
+#printBook .exhibit .xPair{font-size:17px;bottom:18%}
+#printBook .design1 .xPair{left:55%;bottom:24%}
+#printBook .design2 .xPair{left:17%}
+#printBook .design4 .xPair{left:12%;background:#f6efdf;padding:9px}
+#printBook .design5 .xPair{bottom:26%}
+#printBook .design6 .xPair{bottom:27%;background:#10263b;padding:8px}
+#printBook .design8 .xPair{bottom:20%;background:#fff;padding:12px}
+.xCenter{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);padding:7px 10px;font-size:16px;z-index:2;background:var(--paper);color:var(--fg)!important;border:1px solid var(--rule)}
+.xCenter output{font:16px var(--mono)}
+.xLegend span{max-width:34%}
+.xLegend span:last-child{text-align:right}
+.design2 .xCenter,.design4 .xCenter,.design8 .xCenter,.design6 .xCenter,.design5 .xCenter,.design0 .xCenter,.design1 .xCenter{bottom:22px}
+.design2 .xCenter{--fg:#13229b;--paper:#fffded}
+.design8 .xReveal:hover{color:#fff!important}
+.design0.exhibit:not(.x-metric) .xArt{opacity:.29}
+.design7 .xChoice button{opacity:.83}
+.design6 .xChoice button{padding:17px}
+.design5 .rotaryMeta strong{color:#222}
+.design8 .xFolio{font-size:21px}
+#printBook .exhibit .xCenter{display:none}
+@media print{.exhibit button{transform:none}.exhibit .xChoice button{opacity:1}}
+/* Keep the divider reset target fixed through pointer-down. */
+.exhibit .xCenter,.exhibit .xCenter:active{translate:-50% 0;transform:none}
+.xCenter output,.xLegend{pointer-events:none}

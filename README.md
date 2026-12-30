@@ -1,4 +1,10 @@
-# Cinematic HTML Deck
+# Cinematic HTML Deck · V3
+
+[免费下载完整 ZIP](https://github.com/chengxuege40-svg/cinematic-html-deck/archive/refs/heads/main.zip) · [MIT 许可证](LICENSE) · [第三方许可](THIRD-PARTY-NOTICES.md)
+
+解压后用 Chrome 打开 `templates/Cinematic-Deck.html`。无需安装依赖、注册或付费。作为 Skill 使用时请保留整个目录，安装方式见下文。
+
+V3 让同一份讲稿在九个主题中呈现不同的数字页、扫描表、条件对照、双图和参考资料。试试蓝手电逐条显影、晴海逐帧回看、磁力拨盘切换读数。双图可拖动分界线，用方向键微调或一键居中。数据页支持成对读数，章节页可直接跳转到正文。
 
 打开 templates/Cinematic-Deck.html，点「九套试映」。选「沿用当前讲稿」可以在相同内容下比较不同主题的目录、步骤和图表。选「各自的示例」可打开九份虚构演示。用 E 编辑，G 选页，V 展开长卷。运行 node scripts/gallery.cjs 即可重新生成九份离线单文件和 index.html。
 
